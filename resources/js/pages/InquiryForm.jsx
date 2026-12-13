@@ -1,3 +1,4 @@
+import { Button } from '../components/Actions';
 export default function InquiryForm({ form, collections, today, status, contact }) {
     const errors = { ...form.errors, reply: form.errors.email || form.errors.phone };
     function field(name) {
@@ -58,9 +59,9 @@ export default function InquiryForm({ form, collections, today, status, contact 
             {error('message')}
         </div>
         <div className="send">
-            <button className="pill" type="submit" disabled={form.processing}>
+            <Button type="submit" busy={form.processing}>
                 {form.processing ? 'Sending…' : 'Send Inquiry'}
-            </button>
+            </Button>
             {status && !form.isDirty && <p role="status">{status}</p>}
         </div>
     </form>;

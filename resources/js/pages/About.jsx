@@ -1,3 +1,4 @@
+import { SiteLink } from '../components/Actions';
 import { Head, useForm } from '@inertiajs/react';
 import { useEffect, useRef } from 'react';
 import { ArrowRight, BriefcaseBusiness, Building2, Camera, Clock3, GraduationCap } from 'lucide-react';
@@ -38,9 +39,9 @@ function Services({ services, inquire }) {
                         <p>{service.categories.join(', ')}</p>
                     </div>
                     <ul>{service.details.map(detail => <li key={detail}>{detail}</li>)}</ul>
-                    <a href="#inquiry" onClick={() => inquire(service.categories[0])}>
+                    <SiteLink href="#inquiry" onClick={() => inquire(service.categories[0])}>
                         Inquire <ArrowRight size={17} aria-hidden="true" />
-                    </a>
+                    </SiteLink>
                 </article>;
             })}
         </div>
@@ -70,8 +71,8 @@ export default function About({ clients, services, email, phone, startAtInquiry,
                     <span className="response-time"><Clock3 size={16} /> Typically replies within 24 hours</span>
                     <div className="studio-info">
                         <small>Direct Email</small>
-                        <a href={'mailto:' + email}>{email}</a>
-                        {phone && <a href={'tel:' + phone}>{phone}</a>}
+                        <SiteLink href={'mailto:' + email}>{email}</SiteLink>
+                        {phone && <SiteLink href={'tel:' + phone}>{phone}</SiteLink>}
                         <small>Studio Hours</small>
                         <span>Mon – Sat, 09:00 – 19:00 IST</span>
                     </div>

@@ -1,3 +1,4 @@
+import { Button, SiteLink } from '../components/Actions';
 import { useState } from 'react';
 import { ArrowDown, ArrowRight } from 'lucide-react';
 import PortfolioLayout from './PortfolioLayout';
@@ -11,12 +12,12 @@ function Collections({ collections }) {
         </div>
         <div id="categories" role="group" aria-label="Filter collections">
             {['All', ...collections.map(item => item.title)].map(title =>
-                <button key={title} aria-pressed={filter === title} onClick={() => select(title)}>{title}</button>
+                <Button variant="filter" key={title} aria-pressed={filter === title} onClick={() => select(title)}>{title}</Button>
             )}
         </div>
         <div className="grid" aria-live="polite">
             {collections.filter(item => filter === 'All' || item.title === filter).map(item =>
-                <a className="card" key={item.title} href={item.project ?? item.url}>
+                <SiteLink variant="plain" className="card" key={item.title} href={item.project ?? item.url}>
                     <img src={item.cover} srcSet={item.thumbnail + ' 720w, ' + item.cover + ' 1440w'}
                         sizes="(max-width: 760px) 100vw, 60vw" loading="lazy" alt="" />
                     <div>
@@ -24,7 +25,7 @@ function Collections({ collections }) {
                         <small>{item.count} {item.count === 1 ? 'Shot' : 'Shots'}</small>
                     </div>
                     <span className="circle"><ArrowRight /></span>
-                </a>
+                </SiteLink>
             )}
         </div>
     </section>;
@@ -43,11 +44,11 @@ export default function Home({ collections, contact }) {
                     <p className="desktop">Gallery-grade commercial, editorial, and institutional photography crafted with architectural precision, controlled studio lighting, and quiet confidence.</p>
                     <p className="mobile">Gallery-grade commercial &amp; editorial photography.</p>
                     <div className="actions">
-                        <a className="pill" href="#portfolio">Explore Portfolio</a>
-                        <a className="pill outline desktop" href={contact}>Get in Touch</a>
+                        <SiteLink variant="primary" href="#portfolio">Explore Portfolio</SiteLink>
+                        <SiteLink variant="secondary" className="desktop" href={contact}>Get in Touch</SiteLink>
                     </div>
                 </div>
-                <a className="scroll desktop" href="#portfolio">Scroll<ArrowDown size={16} /></a>
+                <SiteLink variant="plain" className="scroll desktop" href="#portfolio">Scroll<ArrowDown size={16} /></SiteLink>
             </section>
             <Collections collections={collections} />
             <section className="stats desktop">
@@ -61,7 +62,7 @@ export default function Home({ collections, contact }) {
             <section className="wrap desktop" id="contact">
                 <h2>Have a campaign or shoot in mind?</h2>
                 <p>Available for commercial commissions, executive portraiture, and institutional assignments.</p>
-                <a className="pill" href={contact}>Request a Quote</a>
+                <SiteLink variant="primary" href={contact}>Request a Quote</SiteLink>
             </section>
         </main>
     </PortfolioLayout>;

@@ -21,30 +21,20 @@ body { background: #0b0b0d; font: 16px/1.55 Alata, sans-serif }
 }
 h1, h2, h3, .brand, strong { font: 500 40px/1.2 Playfair, Georgia, serif; letter-spacing: -.015em }
 p, small { color: var(--muted) }
-a { color: inherit; text-decoration: none }
-button { font: inherit; color: inherit; cursor: pointer; background: transparent; padding: 0 }
-a, button { transition: background .2s, color .2s, border-color .2s }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px }
 .wrap { width: min(100%, 1360px); margin: auto; padding-inline: clamp(28px, 4vw, 56px) }
 header { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb,var(--bg) 93%,transparent); backdrop-filter: blur(16px); border-bottom: 1px solid var(--line) }
 .bar, nav, .actions, .intro, .card, .stats .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px }
 .bar { height: 80px }
 .brand { display: inline-flex; flex-direction: column; text-transform: uppercase; font-size: 23px; letter-spacing: .12em }
 .brand small, .scroll { font: 11px/1.6 Alata, sans-serif; letter-spacing: .11em; text-transform: uppercase }
-nav, .pill, #categories, footer { font-size: 14px; letter-spacing: .025em }
+nav, footer { font-size: 14px; letter-spacing: .025em }
 nav { gap: clamp(14px, 2.5vw, 36px) }
 nav a, footer a:not(.brand) { color: var(--muted) }
-nav a:first-child, nav a:hover, footer a:hover { color: var(--ink) }
-.bar nav a:hover { box-shadow: 0 1px var(--accent) }
-.circle, .pill, #categories button { border: 1px solid var(--line); border-radius: 999px; display: inline-flex; align-items: center; justify-content: center }
-.circle { width: 40px; height: 40px; flex: none }
-.circle svg { width: 19px; stroke-width: 1.6 }
-.circle:hover, #categories button:hover { border-color: var(--accent) }
+nav .text-link:first-child, nav .text-link:hover, footer a:hover { color: var(--ink) }
 .actions { justify-content: flex-start }
-.pill, #categories button[aria-pressed=true] { padding: 12px 26px; background: var(--accent); color: #0b0b0d; border-color: transparent }
-.pill:hover, .card:hover .circle { background: #dfbf91; color: #0b0b0d }
+.card:hover .circle { background: #dfbf91; color: #0b0b0d }
 .hero, .card { position: relative; isolation: isolate; color: #f5f5f2; background: #0b0b0d; overflow: hidden }
-.hero { display: flex; align-items: center; min-height: clamp(660px, 88svh, 760px); border-bottom: 1px solid #26262c; padding-block: 80px 104px; --accent: #c8a97e }
+.hero { --highlight: #c8a97e; display: flex; align-items: center; min-height: clamp(660px, 88svh, 760px); border-bottom: 1px solid #26262c; padding-block: 80px 104px; --accent: #c8a97e }
 .hero img, .hero::before, .card img, .card::before { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2 }
 .hero img { object-position: 68% 35% }
 .hero::before, .card::before { content: ''; z-index: -1 }
@@ -52,7 +42,7 @@ nav a:first-child, nav a:hover, footer a:hover { color: var(--ink) }
 h1 { max-width: min(670px, 55%); text-wrap: balance; font-size: clamp(48px,5vw,64px); letter-spacing: -.019em; line-height: 1.095 }
 .hero p { font-size: 18px; max-width: min(540px,48%); color: #c4c4ca; margin: 24px 0 34px }
 .hero .pill { padding-inline: 32px }
-.outline { color: inherit; border-color: #ffffff66; background: transparent }
+.hero .outline { border-color: #ffffff66 }
 .scroll { position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%); display: grid; justify-items: center; gap: 5px; color: #bbb }
 .scroll::before { content: ''; width: 1px; height: 22px; background: var(--accent); grid-row: 2 }
 #portfolio, #categories { scroll-margin-top: 88px }
@@ -60,7 +50,6 @@ h1 { max-width: min(670px, 55%); text-wrap: balance; font-size: clamp(48px,5vw,6
 .intro { align-items: flex-end }
 .intro p { max-width: 48%; text-align: right }
 #categories { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 32px; padding-bottom: 24px; border-bottom: 1px solid var(--line) }
-#categories button, #categories button[aria-pressed=true] { padding: 9px 17px }
 .grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px }
 .card { min-height: clamp(325px,32vw,420px); padding: 30px; border-radius: 5px; align-items: end }
 .card:is(:first-child,:nth-child(4),:nth-child(8)) { grid-column: span 2 }
@@ -121,7 +110,6 @@ footer h3 { font-size: 22px; margin-bottom: 12px }
     .intro { display: block }
     .intro p { display: none }
     #categories { margin: 12px -16px 20px; padding: 5px 16px 16px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; gap: 8px }
-    #categories button { flex: none; white-space: nowrap }
     .grid { grid-template-columns: 1fr; gap: 16px }
     .grid .card { grid-column: auto; aspect-ratio: 4/5; min-height: 0; width: 100%; padding: 22px }
     .card h3 { font-size: 27px }

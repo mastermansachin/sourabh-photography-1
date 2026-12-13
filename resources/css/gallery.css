@@ -7,12 +7,6 @@
     justify-content: flex-start; overflow-x: auto; scrollbar-width: none;
     margin-right: 60px; gap: 8px; height: 76px;
 }
-.switcher a {
-    flex: none; color: var(--muted); background: var(--panel);
-    padding: 7px 16px; font-size: 13px; border: 1px solid var(--line); border-radius: 40px;
-}
-.switcher a:hover, .density:hover { border-color: var(--accent); color: var(--ink) }
-.switcher a[aria-current], .density[aria-pressed=true] { background: var(--accent); color: #0b0b0d; border-color: transparent }
 .density { position: absolute; top: 18px; right: 0 }
 .masonry { border-top: 1px solid var(--line); padding-top: 48px; columns: 3; column-gap: 20px }
 .masonry.paired { columns: 2 }
@@ -65,7 +59,6 @@ html:has(.lightbox[open]) { overflow: hidden }
     .gallery-heading h1 { font-size: 28px }
     .gallery-heading p { font-size: 16px; margin-top: 8px }
     .switcher { height: 64px; margin-right: 52px }
-    .switcher a { padding-block: 9px }
     .density { top: 10px; width: 44px; height: 44px }
     .preview.desktop { display: none }
     .masonry { columns: 1; column-gap: 12px; padding-top: 24px }

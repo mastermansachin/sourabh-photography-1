@@ -1,4 +1,5 @@
-import { Head, Link } from '@inertiajs/react';
+import { Button, IconButton, SiteLink } from '../components/Actions';
+import { Head } from '@inertiajs/react';
 import { ArrowUpRight, ChevronLeft, ChevronRight, Grid2X2, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import PortfolioLayout from './PortfolioLayout';
@@ -41,31 +42,31 @@ function PhotoViewer({ items }) {
     }
 
     const count = [index + 1, items.length].map(n => String(n).padStart(2, '0')).join(' / ');
-    const previous = <button aria-label="Previous photo" onClick={() => move(-1)}><ChevronLeft /></button>;
-    const next = <button aria-label="Next photo" onClick={() => move(1)}><ChevronRight /></button>;
+    const previous = <IconButton label="Previous photo" onClick={() => move(-1)}><ChevronLeft /></IconButton>;
+    const next = <IconButton label="Next photo" onClick={() => move(1)}><ChevronRight /></IconButton>;
 
     return <>
-        <button className="density circle" aria-label="Two-column layout" aria-pressed={twoColumns}
-            onClick={() => setTwoColumns(!twoColumns)}><Grid2X2 /></button>
+        <IconButton className="density" label="Two-column layout" aria-pressed={twoColumns}
+            onClick={() => setTwoColumns(!twoColumns)}><Grid2X2 /></IconButton>
         <section className={'masonry' + (twoColumns ? ' paired' : '')} aria-label="Gallery photos">
             {items.map((item, i) =>
                 <figure key={item.image}>
-                    <button className="photo" aria-label={'View ' + item.title} onClick={() => view(i)}>
+                    <Button variant="plain" className="photo" aria-label={'View ' + item.title} onClick={() => view(i)}>
                         <img src={item.preview} alt={item.title} loading={i < 4 ? 'eager' : 'lazy'} />
                         <span className="caption">
                             <span>{item.title}<small>View Project</small></span>
                             <ArrowUpRight />
                         </span>
-                    </button>
+                    </Button>
                 </figure>
             )}
         </section>
         {preview && <aside className="preview desktop" aria-label="Quick preview">
-            <button className="selected" onClick={() => view(index)}>
+            <Button variant="plain" className="selected" onClick={() => view(index)}>
                 <img src={current.preview} alt="" />{current.title}
-            </button>
+            </Button>
             {previous}<output>{count}</output>{next}
-            <button aria-label="Close preview" onClick={() => showPreview(false)}><X /></button>
+            <IconButton label="Close preview" onClick={() => showPreview(false)}><X /></IconButton>
         </aside>}
         <dialog ref={modal} className="lightbox" aria-label="Photo viewer"
             onClose={() => setOpen(false)}
@@ -76,7 +77,7 @@ function PhotoViewer({ items }) {
             {open && <>
                 <div className="viewer-top">
                     <output>{count}</output>
-                    <button aria-label="Close viewer" onClick={() => modal.current.close()}><X /></button>
+                    <IconButton label="Close viewer" onClick={() => modal.current.close()}><X /></IconButton>
                 </div>
                 <div className="viewer-photo">
                     <img src={current.image} alt={current.title}
@@ -107,7 +108,7 @@ export default function Gallery({ active, items, gallery, collections }) {
         <main className="wrap gallery" data-category={active}>
             <div className="gallery-heading">
                 <h1>{title}</h1>
-                {project && <p><Link href={project}>View case study — Apex Manufacturing ↗</Link></p>}
+                {project && <p><SiteLink inertia href={project}>View case study — Apex Manufacturing ↗</SiteLink></p>}
                 {active === 'Business Portraits' && <>
                     <p className="desktop">Refined executive headshots, leadership branding, and cohesive corporate team imagery crafted for annual reports, press features, and modern digital presence.</p>
                     <p className="mobile">Executive headshots, leadership branding, and cohesive corporate team imagery crafted for annual reports and press.</p>
@@ -117,8 +118,8 @@ export default function Gallery({ active, items, gallery, collections }) {
                 <nav aria-label="Photography categories" className="switcher">
                     {categories.map(category => {
                         const isActive = category.title === (active || 'All');
-                        return <Link key={category.title} href={category.url} ref={isActive ? selected : null}
-                            aria-current={isActive ? 'page' : undefined}>{category.title}</Link>;
+                        return <SiteLink inertia variant="filter" key={category.title} href={category.url} ref={isActive ? selected : null}
+                            aria-current={isActive ? 'page' : undefined}>{category.title}</SiteLink>;
                     })}
                 </nav>
                 <PhotoViewer key={title} items={items} />

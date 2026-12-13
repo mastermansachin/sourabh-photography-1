@@ -1,3 +1,4 @@
+import { SiteLink } from '../components/Actions';
 import { Head } from '@inertiajs/react';
 import { ArrowRight } from 'lucide-react';
 import PortfolioLayout from './PortfolioLayout';
@@ -57,14 +58,14 @@ export default function Apex({ hero, photos, nextProject }) {
                     <Plate photo={photos[3]} number={4} />
                     <Plate photo={photos[4]} number={5} />
                 </div>
-                <a className="next-project" href={nextProject.url}>
+                <SiteLink variant="plain" className="next-project" href={nextProject.url}>
                     <img src={nextProject.image} alt="" loading="lazy" />
                     <div>
                         <small>Next Project</small>
                         <h2>Architectural Interiors<span className="desktop"> — Studio Residence</span></h2>
                     </div>
                     <span className="circle"><ArrowRight /></span>
-                </a>
+                </SiteLink>
             </div>
         </main>
     </PortfolioLayout>;
