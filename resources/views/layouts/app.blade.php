@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ isset($title) ? $title.' · ' : '' }}{{ config('portfolio.name') }}</title>
     <meta name="description" content="{{ config('portfolio.tagline') }}">
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @vite('resources/css/app.css')
 </head>
 <body class="bg-stone-50 text-stone-900 antialiased">
     <header class="sticky top-0 z-30 border-b border-stone-200 bg-stone-50/90 backdrop-blur">

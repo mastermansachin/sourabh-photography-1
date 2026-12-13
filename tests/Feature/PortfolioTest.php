@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Inertia\Testing\AssertableInertia;
 use Tests\TestCase;
 
 class PortfolioTest extends TestCase
@@ -17,16 +18,43 @@ class PortfolioTest extends TestCase
 
     public function test_public_pages_load(): void
     {
-        foreach (['/', '/gallery', '/gallery?category=Food', '/about', '/contact'] as $url) {
+        foreach (['/gallery', '/gallery?category=Unknown', '/about', '/contact'] as $url) {
             $this->get($url)->assertOk()->assertSee(config('portfolio.name'));
+        }
+    }
+
+    public function test_home_serves_nine_collections_with_optimized_photos(): void
+    {
+        $this->get('/')->assertOk()
+            ->assertDontSee('/sample/')
+            ->assertInertia(fn (AssertableInertia $page) => $page
+                ->component('Home')
+                ->has('collections', 9)
+                ->where('collections.0.title', 'Business Portraits')
+                ->where('collections.0.count', 5)
+                ->where('contact', route('contact'))
+            );
+
+        foreach (config('portfolio.collections') as $collection) {
+            foreach ([$collection['thumbnail'], ...$collection['images']] as $image) {
+                $this->assertStringStartsWith('/images/portfolio/', $image);
+                $this->assertSame(IMAGETYPE_WEBP, getimagesize(public_path($image))[2]);
+            }
         }
     }
 
     public function test_gallery_filters_by_category(): void
     {
-        $this->get('/gallery?category=Food')
-            ->assertSee("Chef&#039;s Table", false)
-            ->assertDontSee('Studio Watch');
+        $this->get('/gallery?category=Industrial')
+            ->assertSee('industrial-1.webp')
+            ->assertDontSee('fashion-1.webp');
+    }
+
+    public function test_unknown_category_returns_the_full_gallery(): void
+    {
+        $this->get('/gallery?category=Unknown')
+            ->assertSee('industrial-1.webp')
+            ->assertSee('fashion-1.webp');
     }
 
     public function test_contact_form_stores_message(): void

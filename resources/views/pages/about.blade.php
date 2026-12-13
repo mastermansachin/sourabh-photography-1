@@ -15,7 +15,7 @@
         </div>
     </section>
 
-    <section class="mx-auto max-w-6xl px-6">
+    <section id="services" class="mx-auto max-w-6xl px-6">
         <h2 class="mb-8 text-2xl font-semibold">Services</h2>
         <div class="grid gap-8 md:grid-cols-3">
             @foreach ($services as $service)

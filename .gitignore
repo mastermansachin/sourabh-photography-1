@@ -27,3 +27,6 @@ Homestead.yaml
 Thumbs.db
 /design/
 /public/sample/
+
+/test-results/
+/playwright-report/
