@@ -63,3 +63,31 @@
     .service-heading p { max-width: 45% }
     #inquiry { grid-template-columns: minmax(0,1fr) }
 }
+
+@media (max-width: 760px) {
+    .studio { padding-block: 32px 108px; gap: 32px }
+    .studio section { scroll-margin-top: 68px }
+    .studio-split, .service-list, #booking-form { grid-template-columns: minmax(0, 1fr) }
+    #bio { gap: 24px }
+    .studio h1 { font-size: 28px }
+    .studio .eyebrow { font-size: 12px; margin-bottom: 10px }
+    .studio-split > div > p { font-size: 16px; margin-top: 12px }
+    .collaborations, .studio-info { padding-top: 16px; margin-top: 22px }
+    .collaborations ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 8px; font-size: 11px }
+    .collaborations li:nth-child(odd) { font-size: clamp(11px, 3.3vw, 15px); letter-spacing: .04em }
+    #services, #inquiry { border-top: 1px solid var(--line); padding-top: 32px }
+    .service-heading { display: block; border: none; padding: 0; margin-bottom: 24px }
+    .service-heading p { margin-top: 8px; max-width: none }
+    .service-list { gap: 16px }
+    .service-list article { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; padding: 18px 22px 22px }
+    .service-list article div, .service-list ul { grid-column: 1 / -1 }
+    .service-list li:nth-child(3) { display: none }
+    .service-list a { grid-area: 1 / 2; min-height: 44px; align-items: center }
+    .studio-info a { font-size: 16px }
+    .response-time { margin-top: 18px; padding: 8px 12px; font-size: 13px }
+    #booking-form { padding: clamp(16px, 5vw, 24px); gap: 16px; scroll-margin-top: 80px }
+    #booking-form .send { flex-direction: column; align-items: stretch }
+    #booking-form textarea { height: 110px }
+    #booking-form :is(input, select, textarea, button) { scroll-margin-block: 80px 100px }
+    body:has(#booking-form :is(input, textarea, select):focus) .quick { display: none }
+}

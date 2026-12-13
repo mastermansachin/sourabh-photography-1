@@ -29,3 +29,35 @@ test('contact opens at the inquiry and retains the brief on validation errors', 
     await expect(page.getByLabel('Email / Phone')).toBeFocused();
     await expect(page.getByRole('status')).toHaveCount(0);
 });
+
+test.describe('mobile studio', () => {
+    test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+
+    test('single-column services and form stay usable on small phones', async ({ page }) => {
+        await page.goto('/about');
+        await expect(page.getByRole('heading', { name: 'Commercial Services' })).toBeVisible();
+        await page.evaluate(() => document.fonts.ready);
+        await page.screenshot({ path: test.info().outputPath('studio-mobile.jpg'), fullPage: true });
+        for (const width of [320, 375, 390, 430, 760, 768, 1024]) {
+            await page.setViewportSize({ width, height: 800 });
+            expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+        }
+        await page.setViewportSize({ width: 390, height: 844 });
+        const cards = page.locator('#services article');
+        expect((await cards.nth(1).boundingBox()).y).toBeGreaterThan((await cards.first().boundingBox()).y);
+        await cards.nth(2).getByText('Inquire').tap();
+        await expect(page.getByLabel('Photography Category')).toHaveValue('Interiors');
+        await expect(page.locator('#inquiry')).toBeInViewport();
+        await page.getByLabel('Full Name').tap();
+        await expect(page.getByRole('navigation', { name: 'Quick navigation' })).toBeHidden();
+        await page.getByLabel('Full Name').fill('Phone visitor');
+        await page.getByLabel('Email / Phone').fill('+91 98765 43210');
+        await page.getByLabel('Project Brief').fill('Office interiors.');
+        await page.getByLabel('Estimated Shoot Date').fill('2000-01-01');
+        await expect(page.getByLabel('Estimated Shoot Date')).toHaveJSProperty('willValidate', true);
+        expect(await page.getByLabel('Estimated Shoot Date').evaluate(input => input.validity.rangeUnderflow)).toBe(true);
+        await page.getByLabel('Estimated Shoot Date').fill('');
+        await page.getByLabel('Estimated Shoot Date').blur();
+        await expect(page.getByRole('navigation', { name: 'Quick navigation' })).toBeVisible();
+    });
+});
