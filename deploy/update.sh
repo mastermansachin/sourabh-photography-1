@@ -16,7 +16,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 MARK=deploy/deployed-manifest.txt
-MANIFEST=release/manifest.txt
+MANIFEST=release/manifest.txt # written only after a successful build, so a rejected one cannot be marked
+BUILT=release/manifest.tmp
 STAGE=release/stage
 OUT=release/update
 ZIP=release/update.zip
@@ -45,7 +46,7 @@ else
 fi
 
 echo "==> Staging"
-rm -rf "$STAGE" "$OUT" "$ZIP"
+rm -rf "$STAGE" "$OUT" "$ZIP" "$MANIFEST"
 mkdir -p "$STAGE/saurabh-app" "$STAGE/public_html" "$OUT"
 # From storage/ only the .gitignore placeholders ship: they create the folders on a first install.
 rsync -a --exclude '/.env' --exclude '/public/' \
@@ -53,29 +54,31 @@ rsync -a --exclude '/.env' --exclude '/public/' \
   release/saurabh-app/ "$STAGE/saurabh-app/"
 rsync -a release/saurabh-app/public/ "$STAGE/public_html/"
 cp deploy/public_html/index.php "$STAGE/public_html/index.php"
-manifest_of "$STAGE" > "$MANIFEST"
+manifest_of "$STAGE" > "$BUILT"
 
 echo "==> Comparing with the last marked deployment"
 DELETED=
 if [ ! -s "$MARK" ]; then
   echo "    nothing marked yet: including every file"
-  CHANGED=$(paths_of < "$MANIFEST")
+  CHANGED=$(paths_of < "$BUILT")
 else
-  DELETED=$(LC_ALL=C comm -23 <(paths_of < "$MARK") <(paths_of < "$MANIFEST"))
+  DELETED=$(LC_ALL=C comm -23 <(paths_of < "$MARK") <(paths_of < "$BUILT"))
   if [ "${FULL:-0}" = 1 ]; then
-    CHANGED=$(paths_of < "$MANIFEST")
+    CHANGED=$(paths_of < "$BUILT")
   else
-    CHANGED=$(LC_ALL=C comm -13 "$MARK" "$MANIFEST" | paths_of)
+    CHANGED=$(LC_ALL=C comm -13 "$MARK" "$BUILT" | paths_of)
   fi
 fi
 
 if [ -z "$CHANGED$DELETED" ]; then
+  mv "$BUILT" "$MANIFEST"
   echo "Nothing changed since the last marked deployment."
   exit 0
 fi
 
 [ -z "$CHANGED" ] || printf '%s\n' "$CHANGED" | rsync -a --files-from=- "$STAGE/" "$OUT/"
-[ -z "$DELETED" ] || printf '%s\n' "$DELETED" | sed 's#^\./##' > "$OUT/DELETED-FILES.txt"
+# Always written, so extracting replaces the list left on the server by an earlier update.
+printf '%s\n' "${DELETED:-(nothing to delete)}" | sed 's#^\./##' > "$OUT/DELETED-FILES.txt"
 CHANGED_COUNT=$(printf '%s' "$CHANGED" | count)
 MIGRATIONS=$(printf '%s\n' "$CHANGED" | sed -n 's#^\./saurabh-app/\(database/migrations/.*\.php\)$#     \1#p')
 
@@ -102,6 +105,7 @@ if unzip -Z1 "$ZIP" | grep -E '(^|/)\.env$|^saurabh-app/storage/.*[^/]$|bootstra
   exit 1
 fi
 
+mv "$BUILT" "$MANIFEST"
 echo "Done: $ZIP ($(du -h "$ZIP" | cut -f1 | tr -d ' '), $CHANGED_COUNT files). Steps are in $OUT/UPDATE.txt"
 [ -z "$MIGRATIONS" ] || printf 'Migrations to run at /ops/deploy:\n%s\n' "$MIGRATIONS"
 [ -z "$DELETED" ] || echo "Removed since the last deployment: $(printf '%s\n' "$DELETED" | count) file(s), see DELETED-FILES.txt"

@@ -151,7 +151,7 @@ Production is Hostinger shared hosting and the process assumes **no SSH**: code 
 
 ## Delta deploy
 
-1. Run `deploy/update.sh` (needs Docker). It builds the app and writes `release/update.zip` with **only the files changed since the last marked deploy**. `UPDATE.txt` inside the zip has the steps and new migrations; `DELETED-FILES.txt` lists files to remove, if any.
+1. Run `deploy/update.sh` (needs Docker). It builds the app and writes `release/update.zip` with **only the files changed since the last marked deploy**. `UPDATE.txt` inside the zip has the steps and new migrations; `DELETED-FILES.txt` lists files to remove, if any. A build that fails its safety check cannot be marked.
 2. Back up the database (phpMyAdmin export) and `saurabh-app/.env`.
 3. In hPanel > File Manager, upload the zip to `domains/YOUR-DOMAIN/`, extract it there with overwrite, then delete the zip.
 4. Delete `config.php`, `events.php` and `routes-v7.php` from `saurabh-app/bootstrap/cache/` if present. Stale caches hide new routes and settings.

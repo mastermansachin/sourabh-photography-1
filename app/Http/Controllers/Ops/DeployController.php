@@ -60,7 +60,7 @@ class DeployController extends Controller
         if (function_exists('set_time_limit')) {
             set_time_limit(600);
         }
-        Log::notice('ops.deploy run', ['ip' => $request->ip(), 'action' => $action]);
+        Log::warning('ops.deploy run', ['ip' => $request->ip(), 'action' => $action]);
 
         $log = [];
         $succeeded = true;

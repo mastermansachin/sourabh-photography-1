@@ -7,6 +7,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Testing\TestResponse;
 use Tests\TestCase;
 
@@ -110,10 +111,12 @@ class DeployOpsTest extends TestCase
         $migration = $this->addMigration('');
         $this->runAction('status')->assertOk()->assertJsonPath('migrations.pending', [$migration]);
 
+        Log::spy();
         $this->runAction('migrate')->assertOk()
             ->assertJsonPath('log.0.step', 'migrate')
             ->assertJsonPath('migrations.pending', []);
         $this->assertDatabaseHas('migrations', ['migration' => $migration]);
+        Log::shouldHaveReceived('warning')->with('ops.deploy run', ['ip' => '127.0.0.1', 'action' => 'migrate']);
     }
 
     public function test_failed_migration_is_reported_and_stays_pending(): void
