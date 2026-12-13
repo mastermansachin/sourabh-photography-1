@@ -1,34 +1,25 @@
 # Saurabh Photography
 
-Portfolio website for Saurabh, a commercial photographer. Built with Laravel 13, Blade and Tailwind CSS 4.
-
-## Pages
-
-| URL | What it shows |
-| --- | --- |
-| `/` | Hero, selected work, services |
-| `/gallery` | Full portfolio, filterable by category (`?category=Food`) |
-| `/about` | Bio and services |
-| `/contact` | Enquiry form; messages are saved to the `contact_messages` table |
-
-## Editing content
-
-Site name, tagline, contact details, categories, gallery photos and services live in `config/portfolio.php`.
-The photos are placeholders from picsum.photos: put real images in `public/images/` and point the `image` entries at them (e.g. `/images/watch.jpg`).
-Contact details can also be set in `.env` with `PORTFOLIO_EMAIL`, `PORTFOLIO_PHONE` and `PORTFOLIO_LOCATION`.
+One Laravel 13 application serves the React and Inertia homepage, the existing Blade pages and the MySQL-backed contact form.
 
 ## Running locally
 
-Requires PHP 8.3+, Composer and Node 20+.
+With Docker Compose running, use `./dk setup` to build PHP 8.3 with Node 22, install dependencies, initialize the local environment, compile assets and start the application at [localhost:8102](http://localhost:8102). The app runs pending Laravel migrations when it starts. MySQL 8.4 stores data in the Compose volume.
 
-```bash
-composer install
-cp .env.example .env
-php artisan key:generate
-php artisan migrate
-npm install
-npm run build      # or: npm run dev
-php artisan serve
-```
+| Command | Purpose |
+| --- | --- |
+| `./dk npm run build` | Rebuild frontend assets after UI changes |
+| `docker compose exec app php artisan migrate` | Apply new migrations while the app is running |
+| `./dk test` | Run PHPUnit against the isolated photography_test database |
+| `npm run e2e` | Run browser tests from the host with Node 22 and Chrome |
+| `docker compose down` | Stop the stack and retain database data |
 
-Run the tests with `php artisan test`.
+## Editing content
+
+The homepage links to `/gallery?category=Industrial` and the other collections, `/about` and `/contact`. Enquiries are saved in `contact_messages`. Set `PORTFOLIO_EMAIL`, `PORTFOLIO_PHONE` and `PORTFOLIO_LOCATION` in the environment.
+
+The repository includes ready-to-serve images. To change the selection, put the original files in the ignored `public/sample/` directory, edit `scripts/photos.json` and run `./dk npm run photos`. The script reads the originals and generates WebP images under `public/images/portfolio/` plus the gallery index in `config/photos.json`. Each collection starts with its cover. The second and third business portraits supply the desktop and mobile hero images.
+
+## PHP hosting
+
+Point the web root to `public/`. Ship the application with production Composer dependencies, the compiled `public/build/` assets and the generated WebP images. Exclude `public/sample/`, `design/`, local environment files and development tools. Configure a unique production app key, the site URL, production MySQL credentials, `APP_ENV=production` and `APP_DEBUG=false`. Run `php artisan migrate --force` when deploying. Node and Docker are only needed during development or build.

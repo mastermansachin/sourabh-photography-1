@@ -5,8 +5,8 @@ import '@fontsource/playfair/latin-500.css';
 import '@fontsource/source-code-pro/latin-400.css';
 import '../../css/home.css';
 
-function Brand() {
-    return <a className="brand" href="#top">Saurabh<small>Commercial Photography</small></a>;
+function Brand({ onClick }) {
+    return <a className="brand" href="#top" onClick={onClick}>Saurabh<small>Commercial Photography</small></a>;
 }
 
 function Header({ about, contact, email, light, toggle }) {
@@ -33,7 +33,7 @@ function Header({ about, contact, email, light, toggle }) {
         </div>
         <dialog ref={menu} aria-label="Navigation">
             <div className="bar">
-                <Brand />
+                <Brand onClick={() => menu.current.close()} />
                 <button className="circle" aria-label="Close menu" onClick={() => menu.current.close()}><X /></button>
             </div>
             <nav onClick={() => menu.current.close()}>{links}</nav>
