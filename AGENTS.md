@@ -141,3 +141,48 @@ Before relying on a package's API, confirm its installed version:
 - Run `vendor/bin/phpunit` to call the test runner directly. It accepts the same file path and `--filter=testName` arguments.
 
 </laravel-boost-guidelines>
+
+# Deployment: Hostinger (keep this section when regenerating this file)
+
+Production is Hostinger shared hosting and the process assumes **no SSH**: code goes up as a zip, migrations run from the browser. On the server, both folders sit side by side in `domains/YOUR-DOMAIN/`:
+
+- `saurabh-app/`: the Laravel app, `.env` and `storage/`, outside the web root
+- `public_html/`: the contents of `public/`, with `index.php` replaced by `deploy/public_html/index.php`
+
+## Delta deploy
+
+1. Run `deploy/update.sh` (needs Docker). It builds the app and writes `release/update.zip` with **only the files changed since the last marked deploy**. `UPDATE.txt` inside the zip has the steps and new migrations; `DELETED-FILES.txt` lists files to remove, if any.
+2. Back up the database (phpMyAdmin export) and `saurabh-app/.env`.
+3. In hPanel > File Manager, upload the zip to `domains/YOUR-DOMAIN/`, extract it there with overwrite, then delete the zip.
+4. Delete `config.php`, `events.php` and `routes-v7.php` from `saurabh-app/bootstrap/cache/` if present. Stale caches hide new routes and settings.
+5. Open `https://YOUR-DOMAIN/ops/deploy`, enter `DEPLOY_TOKEN`, solve both captchas and Turnstile, then choose **Run migrations + refresh caches**. Do this even without new migrations, to rebuild the caches.
+6. Delete the files listed in `DELETED-FILES.txt`, then check `/up`, the homepage and the contact form.
+7. **Mark it**: run `deploy/update.sh mark`, then commit `deploy/deployed-manifest.txt`.
+
+### Mark rules
+
+- `deploy/deployed-manifest.txt` (a sha256 per file) is the record of what the server has. The next delta is computed against it.
+- Mark only after the zip is live **and** `/ops/deploy` succeeded. Marking early makes the next delta skip files the server never received.
+- `mark` records the **most recent build**. Do not rebuild between uploading and marking.
+- Agents: never run `mark` or edit the manifest unless the user confirms the deploy is live.
+- `FULL=1 deploy/update.sh` includes every file. Use it when the server state is unknown.
+- `SKIP_BUILD=1 deploy/update.sh` re-zips the previous build without rebuilding, so it misses newer code changes.
+
+## First install
+
+1. In hPanel, select PHP 8.3 or newer, create a MySQL database and enable SSL. Delete Hostinger's placeholder `default.php` from `public_html/`.
+2. Build and upload as above. With nothing marked yet, the zip contains every file.
+3. Copy `saurabh-app/.env.example` to `saurabh-app/.env` (its source is `deploy/env.production.example`) and fill in:
+   - `APP_KEY`: `./dk php artisan key:generate --show`. Never change it on a live site.
+   - `DEPLOY_TOKEN`: `openssl rand -hex 32`
+   - `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY`: from the Cloudflare dashboard. `/ops` refuses to run in production without them.
+   - `APP_URL`, `DB_*` and `PORTFOLIO_*`
+4. Continue from step 5 of the delta deploy.
+
+## Migrations and `/ops`
+
+- Add schema changes as new files in `database/migrations/`. Never edit a migration that has shipped. The next `deploy/update.sh` picks new ones up.
+- `/ops` is a 404 unless `DEPLOY_TOKEN` has at least 32 characters. Five failed attempts lock an IP out for 15 minutes. `DEPLOY_ALLOWED_IPS` optionally restricts access further.
+- `routes/ops.php` stays outside the `web` middleware group and uses only the **file** cache store, because it must work before any table exists. Do not add sessions, CSRF or Inertia to it.
+- Never ship `.env`, stored data or `public/sample/`. `scripts/package-release.sh` copies an allowlist, so a new top-level folder the app needs at runtime must be added there.
+- Tests are in `tests/Feature/DeployOpsTest.php`. Do not call the `optimize` or `all` actions from tests: they write to `bootstrap/cache`.

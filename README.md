@@ -20,6 +20,6 @@ The homepage links to `/case-study/apex-manufacturing`, the gallery collections,
 
 The repository includes ready-to-serve images. To change the selection, put the original files in the ignored `public/sample/` directory, edit `scripts/photos.json` and run `./dk npm run photos`. The script reads the originals and generates WebP images under `public/images/portfolio/` plus the gallery index in `config/photos.json`. Each collection starts with its cover. The second and third business portraits supply the desktop and mobile hero images. The first Industrial photo supplies the Apex hero.
 
-## PHP hosting
+## Deploying to Hostinger
 
-Point the web root to `public/`. Ship the application with production Composer dependencies, the compiled `public/build/` assets and the generated WebP images. Exclude `public/sample/`, `design/`, local environment files and development tools. Configure a unique production app key, the site URL, production MySQL credentials, `APP_ENV=production` and `APP_DEBUG=false`. Run `php artisan migrate --force` when deploying. Node and Docker are only needed during development or build.
+`deploy/update.sh` builds `release/update.zip` with the files changed since the last deployment. Upload and extract it, run the migrations at `/ops/deploy`, then record the deployment with `deploy/update.sh mark`. The full steps, including the first install, are in [AGENTS.md](AGENTS.md#deployment-hostinger-keep-this-section-when-regenerating-this-file). Node and Docker are only needed on the development machine.
