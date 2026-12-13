@@ -43,3 +43,41 @@ test('category navigation resets photos and supports browser history', async ({ 
     await categories.getByText('All', { exact: true }).click();
     await expect(page.locator('figure')).toHaveCount(33);
 });
+
+test.describe('mobile gallery', () => {
+    test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+
+    test('touch controls, swipe, layout and booking work on a phone', async ({ page }) => {
+        await page.goto(portraits);
+        const grid = page.getByRole('region', { name: 'Gallery photos' });
+        const quick = page.getByRole('navigation', { name: 'Quick navigation' });
+        await expect(grid).toHaveCSS('column-count', '1');
+        await expect(page.getByRole('complementary')).toBeHidden();
+        await expect(quick).toBeVisible();
+        await page.evaluate(() => document.fonts.ready);
+        await grid.locator('img').first().evaluate(img => img.decode());
+        await page.screenshot({ path: test.info().outputPath('portrait-mobile.jpg') });
+        await page.getByRole('button', { name: 'Two-column layout' }).tap();
+        await expect(grid).toHaveCSS('column-count', '2');
+        await grid.getByRole('button').first().tap();
+        const viewer = page.getByRole('dialog');
+        await expect(quick).toBeHidden();
+        await expect(viewer).toContainText('01 / 10');
+        const image = viewer.locator('img');
+        await image.evaluate(img => img.decode());
+        await page.screenshot({ path: test.info().outputPath('viewer-mobile.jpg') });
+        await image.dispatchEvent('touchstart', { touches: [{ identifier: 0, clientX: 290, clientY: 300 }] });
+        await image.dispatchEvent('touchend', { changedTouches: [{ identifier: 0, clientX: 70, clientY: 302 }] });
+        await expect(viewer).toContainText('02 / 10');
+        await viewer.getByRole('button', { name: 'Previous photo' }).tap();
+        await expect(viewer).toContainText('01 / 10');
+        await viewer.getByRole('button', { name: 'Close viewer' }).tap();
+        await expect(quick).toBeVisible();
+        for (const width of [320, 375, 430]) {
+            await page.setViewportSize({ width, height: 740 });
+            expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+        }
+        await quick.getByText('Book a Shoot').tap();
+        await expect(page).toHaveURL(/\/contact$/);
+    });
+});

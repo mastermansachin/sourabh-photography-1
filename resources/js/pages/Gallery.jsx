@@ -10,6 +10,7 @@ function PhotoViewer({ items }) {
     const [open, setOpen] = useState(false);
     const [twoColumns, setTwoColumns] = useState(false);
     const modal = useRef(null);
+    const touch = useRef(null);
     const current = items[index];
 
     useEffect(() => {
@@ -20,6 +21,17 @@ function PhotoViewer({ items }) {
 
     function move(step) {
         select(i => (i + step + items.length) % items.length);
+    }
+
+    function endSwipe(event) {
+        const start = touch.current;
+        touch.current = null;
+        if (!start || event.touches.length) return;
+        const end = event.changedTouches[0];
+        const distance = end.clientX - start.clientX;
+        if (Math.abs(distance) > 50 && Math.abs(distance) > Math.abs(end.clientY - start.clientY)) {
+            move(distance < 0 ? 1 : -1);
+        }
     }
 
     function view(i) {
@@ -66,9 +78,14 @@ function PhotoViewer({ items }) {
                     <output>{count}</output>
                     <button aria-label="Close viewer" onClick={() => modal.current.close()}><X /></button>
                 </div>
-                <img src={current.image} alt={current.title} />
+                <div className="viewer-photo">
+                    <img src={current.image} alt={current.title}
+                        onTouchStart={event => { touch.current = event.touches.length === 1 ? event.touches[0] : null; }}
+                        onTouchEnd={endSwipe} />
+                    <span className="mobile" aria-live="polite">{current.title}</span>
+                </div>
                 <div className="viewer-bottom">
-                    {previous}<span aria-live="polite">{current.title}</span>{next}
+                    {previous}<span className="desktop" aria-live="polite">{current.title}</span>{next}
                 </div>
             </>}
         </dialog>
@@ -86,7 +103,7 @@ export default function Gallery({ active, items, gallery, ...layout }) {
 
     return <PortfolioLayout {...layout}>
         <Head title={title + ' · Saurabh Photography'} />
-        <main className="wrap gallery">
+        <main className="wrap gallery" data-category={active}>
             <div className="gallery-heading">
                 <h1>{title}</h1>
                 {active === 'Business Portraits' && <>
