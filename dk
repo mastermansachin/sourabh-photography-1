@@ -1,0 +1,22 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+case "${1:-}" in
+  build) exec docker compose build app ;;
+  setup)
+    ./dk build
+    [ -f .env ] || cp .env.example .env
+    ./dk composer install --no-interaction
+    grep -q '^APP_KEY=.' .env || ./dk php artisan key:generate
+    ./dk npm ci
+    ./dk npm run build
+    docker compose up -d --wait
+    ;;
+  test)
+    docker compose up -d --wait db
+    exec docker compose run --rm --no-deps -e DB_CONNECTION=mysql -e DB_HOST=db \
+      -e DB_DATABASE=photography_test -e DB_USERNAME=tester -e DB_PASSWORD=test-only \
+      -e DB_URL= -e APP_ENV=testing app php artisan test
+    ;;
+  *) exec docker run --rm -v "$PWD:/app" -w /app -e COMPOSER_ALLOW_SUPERUSER=1 -v saurabh-composer:/root/.composer saurabh-dev "$@" ;;
+esac

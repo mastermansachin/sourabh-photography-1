@@ -1,0 +1,7 @@
+design
+public/sample
+.git
+.env*
+storage/logs
+node_modules
+vendor
