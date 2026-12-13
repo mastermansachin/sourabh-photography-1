@@ -44,6 +44,20 @@ class PortfolioTest extends TestCase
         }
     }
 
+    public function test_portraits_gallery_contains_only_the_selected_photos(): void
+    {
+        $this->get('/gallery?category=Business%20Portraits')
+            ->assertOk()
+            ->assertDontSee('public/sample')
+            ->assertInertia(fn (AssertableInertia $page) => $page
+                ->component('Gallery')
+                ->where('active', 'Business Portraits')
+                ->has('items', 10)
+                ->where('items.0.preview', '/images/portfolio/business-portraits-small.webp')
+                ->where('items.9.image', '/images/portfolio/business-portraits-10.webp')
+            );
+    }
+
     public function test_gallery_filters_by_category(): void
     {
         $this->get('/gallery?category=Industrial')

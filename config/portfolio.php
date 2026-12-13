@@ -12,6 +12,21 @@ return [
     'collections' => $collections,
     'categories' => array_column($collections, 'title'),
 
+    'captions' => [
+        'Business Portraits' => [
+            'Executive at the boardroom table',
+            'Office portrait in window light',
+            'Reviewing the brief',
+            'Leadership portrait in navy',
+            'The team — studio portrait',
+            'Seated portrait by the window',
+            'Team strategy session',
+            'Morning coffee and correspondence',
+            'Portrait with a globe',
+            'At the executive desk',
+        ],
+    ],
+
     'services' => [
         ['title' => 'Product & E‑commerce', 'text' => 'Clean, consistent product imagery for catalogues, marketplaces and campaigns.'],
         ['title' => 'Fashion & Lifestyle',   'text' => 'Lookbooks and editorials that put your brand story in front.'],
