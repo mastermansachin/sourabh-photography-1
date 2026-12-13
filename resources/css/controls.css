@@ -54,11 +54,11 @@ textarea.control { min-height: 110px; resize: vertical }
 .field [role=alert] { display: block; margin-top: 6px; color: var(--error); font-size: 14px }
 select.control, .control[type=date] { padding-right: 46px }
 select.control { appearance: none; cursor: pointer; text-overflow: ellipsis }
-.select-icon { position: absolute; top: 50%; transform: translateY(-50%); right: 15px; color: var(--highlight); pointer-events: none }
+.select-icon { position: absolute; top: 50%; transform: translateY(-50%); right: 12px; color: var(--highlight); background: var(--bg); box-shadow: 0 0 0 4px var(--bg); pointer-events: none }
 select.control:open + .select-icon { transform: translateY(-50%) rotate(180deg) }
 @supports (appearance: base-select) {
     select.control, select.control::picker(select) { appearance: base-select }
-    select.control { display: flex; align-items: center; overflow: hidden; white-space: nowrap }
+    select.control { display: block; overflow: hidden; white-space: nowrap }
     select.control::picker-icon { display: none }
     select.control::picker(select) {
         padding: 5px; margin-block: 6px; border-radius: 6px; border: 1px solid var(--line);
@@ -89,3 +89,25 @@ html:has(.calendar[open]) { overflow: hidden }
 .calendar-grid button[aria-current=date] { box-shadow: inset 0 0 0 1px var(--highlight) }
 .calendar-grid button[aria-pressed=true] { background: var(--accent); color: #0b0b0d }
 .calendar .text-link { color: var(--highlight); padding: 10px }
+
+@media (max-width: 760px) {
+    .bar button.circle, .drawer button.circle, .calendar button.circle,
+    .field-box button.calendar-trigger { width: 44px; height: 44px }
+    .field-box .calendar-trigger { inset: 3px 3px auto auto }
+    .control, button, .pill, .filter-chip { scroll-margin-block: 80px 100px }
+    .control[type=date] { text-align: left; appearance: none }
+    .control::-webkit-date-and-time-value { text-align: left }
+    .calendar button, .bar button { -webkit-tap-highlight-color: transparent }
+    .filter-chip, .appearance button, .calendar .text-link { min-height: 44px }
+    .control option { min-height: 46px; white-space: normal }
+    .calendar {
+        margin: auto auto 0; width: min(100%, 460px); max-height: calc(100dvh - 12px);
+        border-radius: 16px 16px 0 0; padding: 18px clamp(8px, 4vw, 22px) max(20px, env(safe-area-inset-bottom));
+        overscroll-behavior: contain;
+    }
+    .calendar-grid { gap: 3px 0 }
+    .calendar-grid button { min-height: 44px }
+    .calendar-row span { font-size: 21px }
+    .calendar-row { gap: 4px }
+    body:has(.calendar[open], .field-box :is(input, textarea, select):focus) .quick { display: none }
+}

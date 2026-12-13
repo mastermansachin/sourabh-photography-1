@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { CalendarDays, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { Button, IconButton } from './Actions';
 
@@ -21,8 +22,9 @@ export default function Calendar({ label, min, value, disabled, onValueChange })
     const days = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
 
     function focusDay(day) {
-        setCursor(day);
-        requestAnimationFrame(() => dialog.current?.querySelector('[tabindex="0"]')?.focus());
+        // Move focus before another keystroke can activate the previous day.
+        flushSync(() => setCursor(day));
+        dialog.current.querySelector('[tabindex="0"]')?.focus();
     }
 
     function open() {

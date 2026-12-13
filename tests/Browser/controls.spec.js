@@ -71,3 +71,61 @@ test('dropdown selection and field styling follow the active palette', async ({ 
     }
     await expect(category).toHaveValue('Kids');
 });
+
+test.describe('phone controls', () => {
+    test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+
+    test('date sheet and long categories fit narrow screens in light mode', async ({ page }) => {
+        await page.goto('/contact');
+        await page.getByLabel('Use light theme').tap();
+        const category = page.getByLabel('Photography Category');
+        await category.selectOption('School & College');
+        const open = page.getByRole('button', { name: 'Open calendar' });
+        const sheet = page.getByRole('dialog', { name: 'Choose date' });
+        const date = page.getByLabel('Estimated Shoot Date');
+        const today = await date.getAttribute('min');
+        for (const width of [320, 390, 430]) {
+            await page.setViewportSize({ width, height: width === 320 ? 568 : 844 });
+            await open.scrollIntoViewIfNeeded();
+            await expect(open).toHaveCSS('height', '44px');
+            await expect(category).toHaveValue('School & College');
+            await page.screenshot({ path: test.info().outputPath('fields-' + width + '.jpg') });
+            await open.tap();
+            await expect(sheet).toBeVisible();
+            await expect(page.getByRole('navigation', { name: 'Quick navigation' })).toBeHidden();
+            await expect(sheet.getByText('Today', { exact: true })).toBeInViewport();
+            await expect(sheet.getByLabel('Close calendar')).toBeInViewport();
+            expect(await sheet.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+            expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+            await page.screenshot({ path: test.info().outputPath('sheet-' + width + '.jpg') });
+            await sheet.locator('[aria-current=date]').tap();
+            await expect(date).toHaveValue(today);
+            await expect(sheet).toBeHidden();
+        }
+        await expect(page.getByRole('navigation', { name: 'Quick navigation' })).toBeVisible();
+    });
+
+    test('a pending enquiry disables the send button and exposes errors after validation', async ({ page }) => {
+        await page.goto('/contact');
+        await page.getByLabel('Full Name').fill('Test visitor');
+        await page.getByLabel('Email / Phone').fill('invalid@');
+        await page.getByLabel('Project Brief').fill('Testing form controls.');
+        const send = page.locator('button[type=submit]');
+        let resume;
+        const pending = new Promise(resolve => { resume = resolve; });
+        await page.route('**/contact', async route => {
+            if (route.request().method() === 'POST') await pending;
+            await route.continue();
+        });
+        await send.tap();
+        try {
+            await expect(send).toBeDisabled();
+            await expect(send).toHaveAttribute('aria-busy', 'true');
+        } finally {
+            resume();
+        }
+        await expect(page.getByRole('alert')).toBeVisible();
+        await expect(page.getByLabel('Email / Phone')).toHaveAttribute('aria-describedby', 'reply-error');
+        await expect(send).toBeEnabled();
+    });
+});

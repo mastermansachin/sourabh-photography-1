@@ -74,6 +74,4 @@
     #booking-form { padding: clamp(16px, 5vw, 24px); gap: 16px; scroll-margin-top: 80px }
     #booking-form .send { flex-direction: column; align-items: stretch }
     #booking-form textarea { height: 110px }
-    #booking-form :is(input, select, textarea, button) { scroll-margin-block: 80px 100px }
-    body:has(#booking-form :is(input, textarea, select):focus) .quick { display: none }
 }
