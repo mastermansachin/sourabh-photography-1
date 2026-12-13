@@ -57,6 +57,6 @@ test.describe('mobile case study', () => {
             expect(await image.evaluate(img => img.currentSrc)).toMatch(/-small.webp$/);
         }
         await page.getByRole('navigation', { name: 'Quick navigation' }).getByText('Book a Shoot').tap();
-        await expect(page.getByRole('button', { name: 'Send message' })).toBeVisible();
+        await expect(page.getByRole('button', { name: 'Send Inquiry' })).toBeVisible();
     });
 });

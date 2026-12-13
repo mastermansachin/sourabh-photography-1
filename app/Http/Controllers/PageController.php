@@ -58,9 +58,4 @@ class PageController extends Controller
             ],
         ]);
     }
-
-    public function about(): Response
-    {
-        return Inertia::render('About', ['services' => config('portfolio.services')]);
-    }
 }

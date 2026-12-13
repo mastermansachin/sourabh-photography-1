@@ -12,9 +12,12 @@ class ContactController extends Controller
 {
     public function show(Request $request): Response
     {
-        return Inertia::render('Contact', [
+        return Inertia::render('About', [
+            'startAtInquiry' => $request->routeIs('contact'),
+            'services' => config('portfolio.services'),
+            'clients' => config('portfolio.clients'),
+            'today' => now('Asia/Kolkata')->toDateString(),
             'phone' => config('portfolio.phone'),
-            'location' => config('portfolio.location'),
             'status' => $request->session()->get('status'),
         ]);
     }
@@ -37,6 +40,6 @@ class ContactController extends Controller
 
         ContactMessage::create($data);
 
-        return redirect()->route('contact')->with('status', 'Thanks! Your message has been sent. Saurabh will get back to you soon.');
+        return redirect()->route('contact')->with('status', 'Inquiry received — Saurabh will respond within 24 hours.');
     }
 }

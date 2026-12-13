@@ -10,12 +10,12 @@ function Brand() {
     return <a className="brand" href="/#top">Saurabh<small>Commercial Photography</small></a>;
 }
 
-function Header({ light, toggle, collections, about, contact }) {
+function Header({ light, toggle, collections, about, contact, studio }) {
     const [expanded, setExpanded] = useState(true);
     const menu = useRef(null);
     const links = <>
         <a href={about}>About</a>
-        <a href={about + '#services'}>Services</a>
+        <a href={studio ? '#services' : about + '#services'}>Services</a>
         <a href={contact}>Contact</a>
     </>;
 
@@ -64,7 +64,7 @@ function Header({ light, toggle, collections, about, contact }) {
     </header>;
 }
 
-export default function PortfolioLayout({ children }) {
+export default function PortfolioLayout({ children, studio = false }) {
     const { collections, contact, about, email } = usePage().props;
     const [light, setLight] = useState(() => localStorage.getItem('theme') === 'light');
     function toggle() {
@@ -73,7 +73,8 @@ export default function PortfolioLayout({ children }) {
     }
 
     return <div id="top" className={light ? 'light' : ''}>
-        <Header {...{ about, contact, collections, light, toggle }} />
+        <Header studio={studio} about={studio ? '#bio' : about} contact={studio ? '#inquiry' : contact}
+            {...{ collections, light, toggle }} />
         {children}
         <footer>
             <div className="wrap">
@@ -98,7 +99,7 @@ export default function PortfolioLayout({ children }) {
         </footer>
         <nav className="mobile quick" aria-label="Quick navigation">
             <a href="/#portfolio">Portfolio</a>
-            <a className="pill" href={contact}>Book a Shoot</a>
+            <a className="pill" href={studio ? '#inquiry' : contact}>Book a Shoot</a>
         </nav>
     </div>;
 }

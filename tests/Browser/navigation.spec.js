@@ -8,7 +8,8 @@ test('the same desktop navigation and footer appear on every page', async ({ pag
             .toHaveText(['Work', 'Categories', 'About', 'Services', 'Contact']);
         await expect(page.locator('footer .links a')).toHaveCount(6);
         await expect(page.locator('footer a[href^="mailto:"]')).toBeVisible();
-        await expect(page.locator('header .pill.desktop')).toHaveAttribute('href', /\/contact$/);
+        const studio = path === '/about' || path === '/contact';
+        await expect(page.locator('header .pill.desktop')).toHaveAttribute('href', studio ? '#inquiry' : /\/contact$/);
     }
 });
 

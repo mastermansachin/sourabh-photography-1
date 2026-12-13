@@ -5,7 +5,7 @@ $collections = json_decode(file_get_contents(__DIR__.'/photos.json'), true, flag
 return [
     'name' => 'Saurabh Photography',
     'tagline' => 'Commercial photography for brands, products and people.',
-    'email' => env('PORTFOLIO_EMAIL', 'studio@saurabhphotography.com'),
+    'email' => env('PORTFOLIO_EMAIL', 'conceptsandcameras@gmail.com'),
     'phone' => env('PORTFOLIO_PHONE', ''),
     'location' => env('PORTFOLIO_LOCATION', 'India'),
 
@@ -35,9 +35,27 @@ return [
         ],
     ],
 
+    'clients' => ['Apex', 'Meridian', 'Kensington', 'Vanguard', 'Northstar'],
     'services' => [
-        ['title' => 'Product & E‑commerce', 'text' => 'Clean, consistent product imagery for catalogues, marketplaces and campaigns.'],
-        ['title' => 'Fashion & Lifestyle',   'text' => 'Lookbooks and editorials that put your brand story in front.'],
-        ['title' => 'Corporate & Events',    'text' => 'Headshots, team portraits and event coverage for businesses.'],
+        [
+            'title' => 'Corporate & Executive',
+            'categories' => ['Business Portraits', 'Corporate Events'],
+            'details' => ['Studio & on-site executive headshots', 'Keynote & summit coverage', 'Consistent team branding sets'],
+        ],
+        [
+            'title' => 'Brand & Editorial',
+            'categories' => ['Fashion', 'Art Photography'],
+            'details' => ['Lookbooks & campaign editorials', 'Conceptual still-life & fine art', 'Custom set lighting & art direction'],
+        ],
+        [
+            'title' => 'Spaces & Industry',
+            'categories' => ['Interiors', 'Industrial'],
+            'details' => ['Architectural & commercial interiors', 'Manufacturing floors & robotics', 'Perspective-corrected print plates'],
+        ],
+        [
+            'title' => 'Institutional & Lifestyle',
+            'categories' => ['School & College', 'Sports', 'Kids'],
+            'details' => ['Campus architecture & prospectus', 'High-speed sports photography', 'Natural-light youth portraits'],
+        ],
     ],
 ];
