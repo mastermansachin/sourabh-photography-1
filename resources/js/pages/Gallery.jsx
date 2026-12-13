@@ -92,16 +92,16 @@ function PhotoViewer({ items }) {
     </>;
 }
 
-export default function Gallery({ active, items, gallery, ...layout }) {
+export default function Gallery({ active, items, gallery, collections }) {
     const title = active || 'All Photography';
-    const categories = [{ title: 'All', url: gallery }, ...layout.collections];
+    const categories = [{ title: 'All', url: gallery }, ...collections];
     const selected = useRef(null);
 
     useEffect(() => {
         selected.current?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
     }, [active]);
 
-    return <PortfolioLayout {...layout}>
+    return <PortfolioLayout>
         <Head title={title + ' · Saurabh Photography'} />
         <main className="wrap gallery" data-category={active}>
             <div className="gallery-heading">

@@ -30,8 +30,8 @@ function Collections({ collections }) {
     </section>;
 }
 
-export default function Home({ collections, contact, about, email }) {
-    return <PortfolioLayout {...{ collections, contact, about, email }}>
+export default function Home({ collections, contact }) {
+    return <PortfolioLayout>
         <main>
             <section className="hero">
                 <picture>

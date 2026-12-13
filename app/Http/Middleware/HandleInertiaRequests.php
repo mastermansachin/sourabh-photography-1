@@ -37,7 +37,18 @@ class HandleInertiaRequests extends Middleware
     {
         return [
             ...parent::share($request),
-            //
+            'collections' => collect(config('portfolio.collections'))->map(fn (array $collection): array => [
+                'title' => $collection['title'],
+                ...($request->routeIs('home') ? [
+                    'count' => count($collection['images']),
+                    'cover' => $collection['images'][0],
+                    'thumbnail' => $collection['thumbnail'],
+                ] : []),
+                'url' => route('gallery', ['category' => $collection['title']]),
+            ]),
+            'email' => config('portfolio.email'),
+            'contact' => route('contact'),
+            'about' => route('about'),
         ];
     }
 }

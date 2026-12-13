@@ -30,7 +30,7 @@ test('mobile menu, theme preference and booking are usable on narrow screens', a
     const bar = await page.getByRole('navigation', { name: 'Quick navigation' }).boundingBox();
     expect(explore.y + explore.height).toBeLessThan(bar.y);
     await page.getByRole('button', { name: 'Open menu' }).click();
-    await page.getByRole('link', { name: 'Categories' }).click();
+    await page.getByRole('dialog').getByRole('link', { name: 'Portfolio', exact: true }).click();
     await expect(page.getByRole('dialog')).toHaveCount(0);
     await expect(page).toHaveURL(/#categories$/);
     await page.getByRole('button', { name: 'Sports' }).click();

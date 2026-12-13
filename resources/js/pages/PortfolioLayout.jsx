@@ -1,19 +1,19 @@
 import { useRef, useState } from 'react';
-import { Menu, Moon, Sun, X } from 'lucide-react';
+import { usePage } from '@inertiajs/react';
+import { ChevronDown, Menu, Moon, Sun, X } from 'lucide-react';
 import '@fontsource/alata/latin-400.css';
 import '@fontsource/playfair/latin-500.css';
 import '@fontsource/source-code-pro/latin-400.css';
 import '../../css/home.css';
 
-function Brand({ onClick }) {
-    return <a className="brand" href="/#top" onClick={onClick}>Saurabh<small>Commercial Photography</small></a>;
+function Brand() {
+    return <a className="brand" href="/#top">Saurabh<small>Commercial Photography</small></a>;
 }
 
-function Header({ about, contact, email, light, toggle }) {
+function Header({ light, toggle, collections, about, contact }) {
+    const [expanded, setExpanded] = useState(true);
     const menu = useRef(null);
     const links = <>
-        <a href="/#portfolio">Work</a>
-        <a href="/#categories">Categories</a>
         <a href={about}>About</a>
         <a href={about + '#services'}>Services</a>
         <a href={contact}>Contact</a>
@@ -22,7 +22,11 @@ function Header({ about, contact, email, light, toggle }) {
     return <header>
         <div className="wrap bar">
             <Brand />
-            <nav aria-label="Primary">{links}</nav>
+            <nav aria-label="Primary">
+                <a href="/#portfolio">Work</a>
+                <a href="/#categories">Categories</a>
+                {links}
+            </nav>
             <div className="actions">
                 <button className="circle" onClick={toggle} aria-label={light ? 'Use dark theme' : 'Use light theme'}>
                     {light ? <Moon /> : <Sun />}
@@ -31,18 +35,37 @@ function Header({ about, contact, email, light, toggle }) {
                 <button className="mobile circle" aria-label="Open menu" aria-haspopup="dialog" onClick={() => menu.current.showModal()}><Menu /></button>
             </div>
         </div>
-        <dialog ref={menu} aria-label="Navigation">
+        <dialog className="drawer" ref={menu} aria-label="Navigation" onClick={event => { if (event.target.closest('a')) menu.current.close(); }}>
             <div className="bar">
-                <Brand onClick={() => menu.current.close()} />
+                <Brand />
                 <button className="circle" aria-label="Close menu" onClick={() => menu.current.close()}><X /></button>
             </div>
-            <nav onClick={() => menu.current.close()}>{links}</nav>
-            <a href={'mailto:' + email}>{email}</a>
+            <nav aria-label="Mobile navigation">
+                <a href="/">Home</a>
+                <div className="drawer-row">
+                    <a href="/#categories">Portfolio</a>
+                    <button className="circle" aria-label="Toggle categories" aria-expanded={expanded}
+                        aria-controls="drawer-categories" onClick={() => setExpanded(!expanded)}><ChevronDown /></button>
+                </div>
+                <div id="drawer-categories" hidden={!expanded}>
+                    {collections.map(item => <a key={item.title} href={item.url}>{item.title}</a>)}
+                </div>
+                {links}
+            </nav>
+            <div className="drawer-row appearance">
+                Appearance
+                <div role="group" aria-label="Color theme">
+                    <button aria-pressed={!light} onClick={() => light && toggle()}><Moon size={15} /> Dark</button>
+                    <button aria-pressed={light} onClick={() => !light && toggle()}><Sun size={15} /> Light</button>
+                </div>
+            </div>
+            <a className="pill" href={contact}>Book a Shoot</a>
         </dialog>
     </header>;
 }
 
-export default function PortfolioLayout({ collections, contact, about, email, children }) {
+export default function PortfolioLayout({ children }) {
+    const { collections, contact, about, email } = usePage().props;
     const [light, setLight] = useState(() => localStorage.getItem('theme') === 'light');
     function toggle() {
         localStorage.setItem('theme', light ? 'dark' : 'light');
@@ -50,7 +73,7 @@ export default function PortfolioLayout({ collections, contact, about, email, ch
     }
 
     return <div id="top" className={light ? 'light' : ''}>
-        <Header {...{ about, contact, email, light, toggle }} />
+        <Header {...{ about, contact, collections, light, toggle }} />
         {children}
         <footer>
             <div className="wrap">

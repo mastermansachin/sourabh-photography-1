@@ -3,33 +3,14 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Illuminate\View\View;
 use Inertia\Inertia;
 use Inertia\Response;
 
 class PageController extends Controller
 {
-    private function portfolioProps(bool $includeCovers = false): array
-    {
-        return [
-            'collections' => collect(config('portfolio.collections'))->map(fn (array $collection): array => [
-                'title' => $collection['title'],
-                ...($includeCovers ? [
-                    'count' => count($collection['images']),
-                    'cover' => $collection['images'][0],
-                    'thumbnail' => $collection['thumbnail'],
-                ] : []),
-                'url' => route('gallery', ['category' => $collection['title']]),
-            ]),
-            'email' => config('portfolio.email'),
-            'contact' => route('contact'),
-            'about' => route('about'),
-        ];
-    }
-
     public function home(): Response
     {
-        return Inertia::render('Home', $this->portfolioProps(includeCovers: true));
+        return Inertia::render('Home');
     }
 
     public function gallery(Request $request): Response
@@ -48,15 +29,14 @@ class PageController extends Controller
             ));
 
         return Inertia::render('Gallery', [
-            ...$this->portfolioProps(),
             'active' => $active,
             'items' => $items,
             'gallery' => route('gallery'),
         ]);
     }
 
-    public function about(): View
+    public function about(): Response
     {
-        return view('pages.about', ['services' => config('portfolio.services')]);
+        return Inertia::render('About', ['services' => config('portfolio.services')]);
     }
 }

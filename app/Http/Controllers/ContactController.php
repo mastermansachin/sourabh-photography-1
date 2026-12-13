@@ -5,13 +5,18 @@ namespace App\Http\Controllers;
 use App\Models\ContactMessage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\View\View;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class ContactController extends Controller
 {
-    public function show(): View
+    public function show(Request $request): Response
     {
-        return view('pages.contact');
+        return Inertia::render('Contact', [
+            'phone' => config('portfolio.phone'),
+            'location' => config('portfolio.location'),
+            'status' => $request->session()->get('status'),
+        ]);
     }
 
     public function store(Request $request): RedirectResponse
