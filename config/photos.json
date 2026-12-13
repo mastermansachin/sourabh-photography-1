@@ -1,0 +1,84 @@
+[
+    {
+        "title": "Business Portraits",
+        "images": [
+            "/images/portfolio/business-portraits-1.webp",
+            "/images/portfolio/business-portraits-2.webp",
+            "/images/portfolio/business-portraits-3.webp",
+            "/images/portfolio/business-portraits-4.webp",
+            "/images/portfolio/business-portraits-5.webp"
+        ],
+        "thumbnail": "/images/portfolio/business-portraits-small.webp"
+    },
+    {
+        "title": "Corporate Events",
+        "images": [
+            "/images/portfolio/corporate-events-1.webp",
+            "/images/portfolio/corporate-events-2.webp",
+            "/images/portfolio/corporate-events-3.webp",
+            "/images/portfolio/corporate-events-4.webp"
+        ],
+        "thumbnail": "/images/portfolio/corporate-events-small.webp"
+    },
+    {
+        "title": "Fashion",
+        "images": [
+            "/images/portfolio/fashion-1.webp",
+            "/images/portfolio/fashion-2.webp",
+            "/images/portfolio/fashion-3.webp"
+        ],
+        "thumbnail": "/images/portfolio/fashion-small.webp"
+    },
+    {
+        "title": "Industrial",
+        "images": [
+            "/images/portfolio/industrial-1.webp",
+            "/images/portfolio/industrial-2.webp",
+            "/images/portfolio/industrial-3.webp"
+        ],
+        "thumbnail": "/images/portfolio/industrial-small.webp"
+    },
+    {
+        "title": "Interiors",
+        "images": [
+            "/images/portfolio/interiors-1.webp",
+            "/images/portfolio/interiors-2.webp",
+            "/images/portfolio/interiors-3.webp"
+        ],
+        "thumbnail": "/images/portfolio/interiors-small.webp"
+    },
+    {
+        "title": "Art Photography",
+        "images": [
+            "/images/portfolio/art-photography-1.webp",
+            "/images/portfolio/art-photography-2.webp"
+        ],
+        "thumbnail": "/images/portfolio/art-photography-small.webp"
+    },
+    {
+        "title": "School & College",
+        "images": [
+            "/images/portfolio/school-college-1.webp",
+            "/images/portfolio/school-college-2.webp",
+            "/images/portfolio/school-college-3.webp"
+        ],
+        "thumbnail": "/images/portfolio/school-college-small.webp"
+    },
+    {
+        "title": "Sports",
+        "images": [
+            "/images/portfolio/sports-1.webp",
+            "/images/portfolio/sports-2.webp",
+            "/images/portfolio/sports-3.webp"
+        ],
+        "thumbnail": "/images/portfolio/sports-small.webp"
+    },
+    {
+        "title": "Kids",
+        "images": [
+            "/images/portfolio/kids-1.webp",
+            "/images/portfolio/kids-2.webp"
+        ],
+        "thumbnail": "/images/portfolio/kids-small.webp"
+    }
+]
