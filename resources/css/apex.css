@@ -50,3 +50,27 @@
     .project-meta dl div:nth-child(odd) { padding-left: 0; border-left: none }
     .project-meta dl div:nth-child(n+3) { border-top: 1px solid var(--line) }
 }
+
+@media (max-width: 760px) {
+    .apex-hero { min-height: 380px }
+    .apex-hero .wrap { padding-block: 32px }
+    .apex-hero h1 { font-size: 32px; line-height: 38px; text-wrap: balance }
+    .apex-hero img { object-position: 55% center }
+    .apex-hero p { margin-bottom: 5px }
+    .apex-hero p, .apex dt, .next-project small { font-size: 11px }
+    .project-meta dl div { padding: 16px 0 16px 10px }
+    .project-meta dl div:nth-child(odd) { padding-right: 10px }
+    .project-meta dd { font-size: 15px; line-height: 1.4 }
+    .story { padding-block: 32px 92px; gap: 32px }
+    .project-text, .project-pair, .project-split { grid-template-columns: minmax(0, 1fr); gap: 32px }
+    .project-text { gap: 24px }
+    .project-text p { font-size: 16px; line-height: 1.55; margin-top: 8px }
+    .story figure div { border: 1px solid var(--line) }
+    .project-split figure div { height: auto; aspect-ratio: 4/3 }
+    .project-split figure:last-child div { aspect-ratio: 3/4 }
+    .story figcaption { margin-top: 8px }
+    .next-project { gap: 12px; padding: 14px }
+    .next-project img { width: 64px; height: 64px }
+    .next-project h2 { font-size: 21px; overflow-wrap: anywhere }
+    .next-project .circle { width: 36px; height: 36px }
+}
