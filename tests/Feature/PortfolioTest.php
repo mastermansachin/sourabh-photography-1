@@ -31,12 +31,13 @@ class PortfolioTest extends TestCase
                 ->component('Home')
                 ->has('collections', 9)
                 ->where('collections.0.title', 'Business Portraits')
-                ->where('collections.0.count', 5)
+                ->where('collections.0.count', 10)
                 ->where('contact', route('contact'))
             );
 
         foreach (config('portfolio.collections') as $collection) {
-            foreach ([$collection['thumbnail'], ...$collection['images']] as $image) {
+            $this->assertCount(count($collection['images']), $collection['previews']);
+            foreach ([...$collection['previews'], ...$collection['images']] as $image) {
                 $this->assertStringStartsWith('/images/portfolio/', $image);
                 $this->assertSame(IMAGETYPE_WEBP, getimagesize(public_path($image))[2]);
             }

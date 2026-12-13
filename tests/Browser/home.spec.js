@@ -16,7 +16,7 @@ test('desktop visitors can filter, reset, and enter a collection', async ({ page
     await expect(page.locator('.card')).toHaveCount(9);
     await page.locator('.card').first().click();
     await expect(page).toHaveURL(/gallery\?category=Business(%20|\+)Portraits/);
-    await expect(page.locator('figure')).toHaveCount(5);
+    await expect(page.locator('figure')).toHaveCount(10);
 });
 
 test('mobile menu, theme preference and booking are usable on narrow screens', async ({ page }) => {

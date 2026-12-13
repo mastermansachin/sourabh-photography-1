@@ -6,7 +6,24 @@
             "/images/portfolio/business-portraits-2.webp",
             "/images/portfolio/business-portraits-3.webp",
             "/images/portfolio/business-portraits-4.webp",
-            "/images/portfolio/business-portraits-5.webp"
+            "/images/portfolio/business-portraits-5.webp",
+            "/images/portfolio/business-portraits-6.webp",
+            "/images/portfolio/business-portraits-7.webp",
+            "/images/portfolio/business-portraits-8.webp",
+            "/images/portfolio/business-portraits-9.webp",
+            "/images/portfolio/business-portraits-10.webp"
+        ],
+        "previews": [
+            "/images/portfolio/business-portraits-small.webp",
+            "/images/portfolio/business-portraits-2-small.webp",
+            "/images/portfolio/business-portraits-3-small.webp",
+            "/images/portfolio/business-portraits-4-small.webp",
+            "/images/portfolio/business-portraits-5-small.webp",
+            "/images/portfolio/business-portraits-6-small.webp",
+            "/images/portfolio/business-portraits-7-small.webp",
+            "/images/portfolio/business-portraits-8-small.webp",
+            "/images/portfolio/business-portraits-9-small.webp",
+            "/images/portfolio/business-portraits-10-small.webp"
         ],
         "thumbnail": "/images/portfolio/business-portraits-small.webp"
     },
@@ -18,6 +35,12 @@
             "/images/portfolio/corporate-events-3.webp",
             "/images/portfolio/corporate-events-4.webp"
         ],
+        "previews": [
+            "/images/portfolio/corporate-events-small.webp",
+            "/images/portfolio/corporate-events-2-small.webp",
+            "/images/portfolio/corporate-events-3-small.webp",
+            "/images/portfolio/corporate-events-4-small.webp"
+        ],
         "thumbnail": "/images/portfolio/corporate-events-small.webp"
     },
     {
@@ -26,6 +49,11 @@
             "/images/portfolio/fashion-1.webp",
             "/images/portfolio/fashion-2.webp",
             "/images/portfolio/fashion-3.webp"
+        ],
+        "previews": [
+            "/images/portfolio/fashion-small.webp",
+            "/images/portfolio/fashion-2-small.webp",
+            "/images/portfolio/fashion-3-small.webp"
         ],
         "thumbnail": "/images/portfolio/fashion-small.webp"
     },
@@ -36,6 +64,11 @@
             "/images/portfolio/industrial-2.webp",
             "/images/portfolio/industrial-3.webp"
         ],
+        "previews": [
+            "/images/portfolio/industrial-small.webp",
+            "/images/portfolio/industrial-2-small.webp",
+            "/images/portfolio/industrial-3-small.webp"
+        ],
         "thumbnail": "/images/portfolio/industrial-small.webp"
     },
     {
@@ -45,6 +78,11 @@
             "/images/portfolio/interiors-2.webp",
             "/images/portfolio/interiors-3.webp"
         ],
+        "previews": [
+            "/images/portfolio/interiors-small.webp",
+            "/images/portfolio/interiors-2-small.webp",
+            "/images/portfolio/interiors-3-small.webp"
+        ],
         "thumbnail": "/images/portfolio/interiors-small.webp"
     },
     {
@@ -52,6 +90,10 @@
         "images": [
             "/images/portfolio/art-photography-1.webp",
             "/images/portfolio/art-photography-2.webp"
+        ],
+        "previews": [
+            "/images/portfolio/art-photography-small.webp",
+            "/images/portfolio/art-photography-2-small.webp"
         ],
         "thumbnail": "/images/portfolio/art-photography-small.webp"
     },
@@ -62,6 +104,11 @@
             "/images/portfolio/school-college-2.webp",
             "/images/portfolio/school-college-3.webp"
         ],
+        "previews": [
+            "/images/portfolio/school-college-small.webp",
+            "/images/portfolio/school-college-2-small.webp",
+            "/images/portfolio/school-college-3-small.webp"
+        ],
         "thumbnail": "/images/portfolio/school-college-small.webp"
     },
     {
@@ -71,6 +118,11 @@
             "/images/portfolio/sports-2.webp",
             "/images/portfolio/sports-3.webp"
         ],
+        "previews": [
+            "/images/portfolio/sports-small.webp",
+            "/images/portfolio/sports-2-small.webp",
+            "/images/portfolio/sports-3-small.webp"
+        ],
         "thumbnail": "/images/portfolio/sports-small.webp"
     },
     {
@@ -78,6 +130,10 @@
         "images": [
             "/images/portfolio/kids-1.webp",
             "/images/portfolio/kids-2.webp"
+        ],
+        "previews": [
+            "/images/portfolio/kids-small.webp",
+            "/images/portfolio/kids-2-small.webp"
         ],
         "thumbnail": "/images/portfolio/kids-small.webp"
     }

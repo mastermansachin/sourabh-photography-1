@@ -20,11 +20,13 @@ await mkdir(output, { recursive: true });
 for (const [title, files] of Object.entries(sources)) {
     const slug = title.toLowerCase().replace(/[^a-z]+/g, '-');
     const images = [];
+    const previews = [];
     for (const [index, file] of files.entries()) {
-        images.push(await resize(file, slug + '-' + (index + 1), 1440));
+        const name = slug + '-' + (index + 1);
+        images.push(await resize(file, name, 1440));
+        previews.push(await resize(file, (index === 0 ? slug : name) + '-small', 720));
     }
-    const thumbnail = await resize(files[0], slug + '-small', 720);
-    collections.push({ title, images, thumbnail });
+    collections.push({ title, images, previews, thumbnail: previews[0] });
 }
 await resize(sources['Business Portraits'][1], 'hero', 2048);
 await resize(sources['Business Portraits'][2], 'hero-mobile', 900);
