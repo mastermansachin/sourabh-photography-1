@@ -44,6 +44,7 @@ class HandleInertiaRequests extends Middleware
                     'cover' => $collection['images'][0],
                     'thumbnail' => $collection['thumbnail'],
                 ] : []),
+                'project' => $collection['title'] === 'Industrial' ? route('case-study.apex') : null,
                 'url' => route('gallery', ['category' => $collection['title']]),
             ]),
             'email' => config('portfolio.email'),

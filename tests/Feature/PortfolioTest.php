@@ -72,6 +72,20 @@ class PortfolioTest extends TestCase
             ->assertSee('fashion-1.webp');
     }
 
+    public function test_industrial_case_study_serves_five_photos_and_links_to_interiors(): void
+    {
+        $this->get('/case-study/apex-manufacturing')
+            ->assertOk()
+            ->assertDontSee('/sample/')
+            ->assertInertia(fn (AssertableInertia $page) => $page
+                ->component('Apex')
+                ->where('collections.3.project', route('case-study.apex'))
+                ->where('hero.image', '/images/portfolio/apex-hero.webp')
+                ->has('photos', 5)
+                ->where('nextProject.url', route('gallery', ['category' => 'Interiors']))
+            );
+    }
+
     public function test_contact_form_stores_message(): void
     {
         $this->post('/contact', [

@@ -35,6 +35,30 @@ class PageController extends Controller
         ]);
     }
 
+    public function apex(): Response
+    {
+        $collections = collect(config('portfolio.collections'))->keyBy('title');
+        $industrial = $collections['Industrial'];
+        $captions = config('portfolio.captions.Industrial');
+
+        return Inertia::render('Apex', [
+            'hero' => [
+                'image' => '/images/portfolio/apex-hero.webp',
+                'preview' => $industrial['previews'][0],
+                'title' => $captions[0],
+            ],
+            'photos' => collect([2, 1, 3, 4, 5])->map(fn (int $index): array => [
+                'image' => $industrial['images'][$index],
+                'preview' => $industrial['previews'][$index],
+                'title' => $captions[$index],
+            ]),
+            'nextProject' => [
+                'image' => $collections['Interiors']['thumbnail'],
+                'url' => route('gallery', ['category' => 'Interiors']),
+            ],
+        ]);
+    }
+
     public function about(): Response
     {
         return Inertia::render('About', ['services' => config('portfolio.services')]);

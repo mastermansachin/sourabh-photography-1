@@ -13,6 +13,14 @@ return [
     'categories' => array_column($collections, 'title'),
 
     'captions' => [
+        'Industrial' => [
+            'Welder at work on the fabrication floor',
+            'Machined steel block with three recessed bores',
+            'Tyre moving along the production line',
+            'Valve assembly and threaded connectors',
+            'Guarded assembly cell and operator controls',
+            'Bench press with a digital control panel',
+        ],
         'Business Portraits' => [
             'Executive at the boardroom table',
             'Office portrait in window light',

@@ -1,6 +1,6 @@
 # Saurabh Photography
 
-One Laravel 13 application serves the React and Inertia homepage, the existing Blade pages and the MySQL-backed contact form.
+One Laravel 13 application serves all React pages through Inertia and stores enquiries in MySQL.
 
 ## Running locally
 
@@ -16,9 +16,9 @@ With Docker Compose running, use `./dk setup` to build PHP 8.3 with Node 22, ins
 
 ## Editing content
 
-The homepage links to `/gallery?category=Industrial` and the other collections, `/about` and `/contact`. Enquiries are saved in `contact_messages`. Set `PORTFOLIO_EMAIL`, `PORTFOLIO_PHONE` and `PORTFOLIO_LOCATION` in the environment.
+The homepage links to `/case-study/apex-manufacturing`, the gallery collections, `/about` and `/contact`. Enquiries are saved in `contact_messages`. Set `PORTFOLIO_EMAIL`, `PORTFOLIO_PHONE` and `PORTFOLIO_LOCATION` in the environment.
 
-The repository includes ready-to-serve images. To change the selection, put the original files in the ignored `public/sample/` directory, edit `scripts/photos.json` and run `./dk npm run photos`. The script reads the originals and generates WebP images under `public/images/portfolio/` plus the gallery index in `config/photos.json`. Each collection starts with its cover. The second and third business portraits supply the desktop and mobile hero images.
+The repository includes ready-to-serve images. To change the selection, put the original files in the ignored `public/sample/` directory, edit `scripts/photos.json` and run `./dk npm run photos`. The script reads the originals and generates WebP images under `public/images/portfolio/` plus the gallery index in `config/photos.json`. Each collection starts with its cover. The second and third business portraits supply the desktop and mobile hero images. The first Industrial photo supplies the Apex hero.
 
 ## PHP hosting
 

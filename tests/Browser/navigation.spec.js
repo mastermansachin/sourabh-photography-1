@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 test('the same desktop navigation and footer appear on every page', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 850 });
-    for (const path of ['/', '/gallery', '/about', '/contact']) {
+    for (const path of ['/', '/gallery', '/about', '/contact', '/case-study/apex-manufacturing']) {
         await page.goto(path);
         await expect(page.getByRole('navigation', { name: 'Primary' }).getByRole('link'))
             .toHaveText(['Work', 'Categories', 'About', 'Services', 'Contact']);

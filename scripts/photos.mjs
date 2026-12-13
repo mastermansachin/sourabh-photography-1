@@ -30,5 +30,6 @@ for (const [title, files] of Object.entries(sources)) {
 }
 await resize(sources['Business Portraits'][1], 'hero', 2048);
 await resize(sources['Business Portraits'][2], 'hero-mobile', 900);
+await resize(sources.Industrial[0], 'apex-hero', 2048);
 await writeFile('config/photos.json', JSON.stringify(collections, null, 4) + '\n');
 console.log(collections.length + ' collections, ' + (total / 1048576).toFixed(2) + ' MiB of WebP images');

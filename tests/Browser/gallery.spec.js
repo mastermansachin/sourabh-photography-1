@@ -41,7 +41,7 @@ test('category navigation resets photos and supports browser history', async ({ 
     await page.goBack();
     await expect(categories.getByText('Business Portraits')).toHaveAttribute('aria-current', 'page');
     await categories.getByText('All', { exact: true }).click();
-    await expect(page.locator('figure')).toHaveCount(33);
+    await expect(page.locator('figure')).toHaveCount(36);
 });
 
 test.describe('mobile gallery', () => {

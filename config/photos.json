@@ -62,12 +62,18 @@
         "images": [
             "/images/portfolio/industrial-1.webp",
             "/images/portfolio/industrial-2.webp",
-            "/images/portfolio/industrial-3.webp"
+            "/images/portfolio/industrial-3.webp",
+            "/images/portfolio/industrial-4.webp",
+            "/images/portfolio/industrial-5.webp",
+            "/images/portfolio/industrial-6.webp"
         ],
         "previews": [
             "/images/portfolio/industrial-small.webp",
             "/images/portfolio/industrial-2-small.webp",
-            "/images/portfolio/industrial-3-small.webp"
+            "/images/portfolio/industrial-3-small.webp",
+            "/images/portfolio/industrial-4-small.webp",
+            "/images/portfolio/industrial-5-small.webp",
+            "/images/portfolio/industrial-6-small.webp"
         ],
         "thumbnail": "/images/portfolio/industrial-small.webp"
     },

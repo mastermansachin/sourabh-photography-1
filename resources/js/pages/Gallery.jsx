@@ -95,6 +95,7 @@ function PhotoViewer({ items }) {
 export default function Gallery({ active, items, gallery, collections }) {
     const title = active || 'All Photography';
     const categories = [{ title: 'All', url: gallery }, ...collections];
+    const project = collections.find(item => item.title === active)?.project;
     const selected = useRef(null);
 
     useEffect(() => {
@@ -106,6 +107,7 @@ export default function Gallery({ active, items, gallery, collections }) {
         <main className="wrap gallery" data-category={active}>
             <div className="gallery-heading">
                 <h1>{title}</h1>
+                {project && <p><Link href={project}>View case study — Apex Manufacturing ↗</Link></p>}
                 {active === 'Business Portraits' && <>
                     <p className="desktop">Refined executive headshots, leadership branding, and cohesive corporate team imagery crafted for annual reports, press features, and modern digital presence.</p>
                     <p className="mobile">Executive headshots, leadership branding, and cohesive corporate team imagery crafted for annual reports and press.</p>

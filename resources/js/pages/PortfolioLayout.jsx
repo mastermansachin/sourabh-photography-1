@@ -48,7 +48,7 @@ function Header({ light, toggle, collections, about, contact }) {
                         aria-controls="drawer-categories" onClick={() => setExpanded(!expanded)}><ChevronDown /></button>
                 </div>
                 <div id="drawer-categories" hidden={!expanded}>
-                    {collections.map(item => <a key={item.title} href={item.url}>{item.title}</a>)}
+                    {collections.map(item => <a key={item.title} href={item.project ?? item.url}>{item.title}</a>)}
                 </div>
                 {links}
             </nav>
@@ -85,7 +85,7 @@ export default function PortfolioLayout({ children }) {
                     <div className="desktop">
                         <h3>Collections</h3>
                         <div className="links">
-                            {collections.slice(0, 6).map(item => <a key={item.title} href={item.url}>{item.title}</a>)}
+                            {collections.slice(0, 6).map(item => <a key={item.title} href={item.project ?? item.url}>{item.title}</a>)}
                         </div>
                     </div>
                     <div className="desktop">

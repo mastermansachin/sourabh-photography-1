@@ -16,7 +16,7 @@ function Collections({ collections }) {
         </div>
         <div className="grid" aria-live="polite">
             {collections.filter(item => filter === 'All' || item.title === filter).map(item =>
-                <a className="card" key={item.title} href={item.url}>
+                <a className="card" key={item.title} href={item.project ?? item.url}>
                     <img src={item.cover} srcSet={item.thumbnail + ' 720w, ' + item.cover + ' 1440w'}
                         sizes="(max-width: 760px) 100vw, 60vw" loading="lazy" alt="" />
                     <div>
