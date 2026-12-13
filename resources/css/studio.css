@@ -40,20 +40,9 @@
 .studio-info { display: grid; gap: 6px; overflow-wrap: anywhere }
 .studio-info small:not(:first-child) { margin-top: 12px }
 .studio-info a { font-size: 18px; justify-self: start }
-#booking-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding: 32px; color-scheme: dark }
-.light #booking-form { color-scheme: light }
-#booking-form label { display: block; font-size: 14px; margin-bottom: 8px; color: var(--muted) }
-#booking-form :is(input, select, textarea) {
-    display: block; width: 100%; min-width: 0; padding: 12px 14px; font: inherit;
-    border-radius: 4px; background: var(--bg); color: var(--ink); border: 1px solid var(--line);
-}
-#booking-form :is(input, select) { height: 50px }
-#booking-form textarea { resize: vertical }
+#booking-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding: 32px }
 #booking-form :is(.brief, .send) { grid-column: 1 / -1 }
 #booking-form .send { display: flex; gap: 16px; align-items: center; font-size: 14px }
-#booking-form button { flex: none }
-#booking-form [role=alert] { display: block; font-size: 14px; color: #ffb6a9; margin-top: 6px }
-.light #booking-form [role=alert] { color: #9c3025 }
 @media (max-width: 1100px) {
     .studio-split { gap: 32px }
     .service-list { grid-template-columns: repeat(2, minmax(0, 1fr)) }

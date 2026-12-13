@@ -1,17 +1,13 @@
 import { Button } from '../components/Actions';
+import { DateField, SelectField, TextField } from '../components/Fields';
+
 export default function InquiryForm({ form, collections, today, status, contact }) {
     const errors = { ...form.errors, reply: form.errors.email || form.errors.phone };
-    function field(name) {
+    function field(name, label) {
         return {
-            name, id: name, value: form.data[name],
+            name, label, error: errors[name], value: form.data[name],
             onChange: event => form.setData(name, event.target.value),
-            'aria-invalid': !!errors[name],
-            'aria-describedby': errors[name] ? name + '-error' : undefined,
         };
-    }
-
-    function error(name) {
-        return errors[name] && <span id={name + '-error'} role="alert">{errors[name]}</span>;
     }
 
     function submit(event) {
@@ -28,36 +24,17 @@ export default function InquiryForm({ form, collections, today, status, contact 
     }
 
     return <form id="booking-form" onSubmit={submit}>
-        <div>
-            <label htmlFor="name">Full Name</label>
-            <input {...field('name')} autoComplete="name" placeholder="Aarav Mehta" required maxLength={120} />
-            {error('name')}
-        </div>
-        <div>
-            <label htmlFor="reply">Email / Phone</label>
-            <input {...field('reply')} autoCapitalize="none" placeholder="aarav@company.com" required maxLength={190} />
-            {error('reply')}
-        </div>
-        <div>
-            <label htmlFor="project_type">Photography Category</label>
-            <select {...field('project_type')}>
-                {collections.map(({ title }) => <option key={title} value={title}>
-                    {title === 'School & College' ? title + ' Photography' : title}
-                </option>)}
-            </select>
-            {error('project_type')}
-        </div>
-        <div>
-            <label htmlFor="shoot_date">Estimated Shoot Date</label>
-            <input {...field('shoot_date')} type="date" min={today} />
-            {error('shoot_date')}
-        </div>
-        <div className="brief">
-            <label htmlFor="message">Project Brief</label>
-            <textarea {...field('message')} required rows={4} maxLength={5000}
-                placeholder="Tell us about your scope, shoot location, and usage requirements..." />
-            {error('message')}
-        </div>
+        <TextField {...field('name', 'Full Name')} autoComplete="name" placeholder="Aarav Mehta" required maxLength={120} />
+        <TextField {...field('reply', 'Email / Phone')} autoCapitalize="none" placeholder="aarav@company.com" required maxLength={190} />
+        <SelectField {...field('project_type', 'Photography Category')}>
+            {collections.map(({ title }) => <option key={title} value={title}>
+                {title === 'School & College' ? title + ' Photography' : title}
+            </option>)}
+        </SelectField>
+        <DateField name="shoot_date" label="Estimated Shoot Date" min={today} value={form.data.shoot_date}
+            error={errors.shoot_date} onValueChange={date => form.setData('shoot_date', date)} />
+        <TextField {...field('message', 'Project Brief')} className="brief" multiline required rows={4} maxLength={5000}
+            placeholder="Tell us about your scope, shoot location, and usage requirements..." />
         <div className="send">
             <Button type="submit" busy={form.processing}>
                 {form.processing ? 'Sending…' : 'Send Inquiry'}
