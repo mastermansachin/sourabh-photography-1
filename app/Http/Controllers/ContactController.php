@@ -23,10 +23,16 @@ class ContactController extends Controller
     {
         $data = $request->validate([
             'name' => ['required', 'string', 'max:120'],
-            'email' => ['required', 'email', 'max:190'],
-            'phone' => ['nullable', 'string', 'max:40'],
+            'email' => ['nullable', 'required_without:phone', 'email', 'max:190'],
+            'phone' => ['nullable', 'required_without:email', 'string', 'max:40', 'regex:/^\+?(?:[ ()-]*[0-9]){7,15}$/'],
             'project_type' => ['nullable', 'string', 'max:80'],
+            'shoot_date' => ['nullable', 'date_format:Y-m-d', 'after_or_equal:'.now('Asia/Kolkata')->toDateString()],
             'message' => ['required', 'string', 'max:5000'],
+        ], [
+            'email.required_without' => 'Enter an email address or phone number.',
+            'phone.required_without' => 'Enter an email address or phone number.',
+            'phone.regex' => 'Enter a phone number with 7 to 15 digits.',
+            'shoot_date.after_or_equal' => 'Choose today or a future shoot date.',
         ]);
 
         ContactMessage::create($data);

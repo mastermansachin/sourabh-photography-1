@@ -98,6 +98,39 @@ class PortfolioTest extends TestCase
         $this->assertDatabaseHas('contact_messages', ['email' => 'asha@example.com']);
     }
 
+    public function test_phone_only_enquiry_saves_requested_shoot_date(): void
+    {
+        $date = now('Asia/Kolkata')->addWeek()->toDateString();
+        $this->post('/contact', [
+            'name' => 'Meera',
+            'phone' => '+91 98765 43210',
+            'email' => null,
+            'project_type' => 'Interiors',
+            'shoot_date' => $date,
+            'message' => 'Photograph our new office.',
+        ])->assertRedirect('/contact')->assertSessionHas('status');
+
+        $this->assertDatabaseHas('contact_messages', [
+            'phone' => '+91 98765 43210',
+            'email' => null,
+            'project_type' => 'Interiors',
+            'shoot_date' => $date,
+        ]);
+    }
+
+    public function test_invalid_contact_and_past_date_do_not_create_an_enquiry(): void
+    {
+        $this->post('/contact', [
+            'name' => 'Asha',
+            'phone' => 'call me',
+            'email' => 'incomplete@',
+            'message' => 'Please send a quote.',
+            'shoot_date' => now('Asia/Kolkata')->subDay()->toDateString(),
+        ])->assertSessionHasErrors(['email', 'phone', 'shoot_date']);
+
+        $this->assertDatabaseCount('contact_messages', 0);
+    }
+
     public function test_contact_form_validates(): void
     {
         $this->post('/contact', [])->assertSessionHasErrors(['name', 'email', 'message']);
