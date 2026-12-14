@@ -22,6 +22,23 @@ About and Contact both save the enquiry before notifying `PORTFOLIO_EMAIL`. Set 
 
 The repository includes ready-to-serve images. To change the selection, put the original files in the ignored `public/sample/` directory, edit `scripts/photos.json` and run `./dk npm run photos`. The script reads the originals and generates WebP images under `public/images/portfolio/` plus the gallery index in `config/photos.json`. Each collection starts with its cover. The second and third business portraits supply the desktop and mobile hero images. The first Industrial photo supplies the Apex hero.
 
+## Public JSON API
+
+All paths below start with `/api/v1`. Reads share a limit of 60 requests per minute per IP and return a `data` field. Drafts and empty galleries are excluded. Admin operations and enquiry records remain private.
+
+| Method | Path | Response |
+| --- | --- | --- |
+| GET | `/galleries` | Categories in display order with covers and photo counts |
+| GET | `/galleries/{id}` | One category with its website and photo feed URLs |
+| GET | `/galleries/{id}/photos?page=1&per_page=24` | Ordered photos, pagination links and metadata. Page size ranges from 1 to 60 |
+| GET | `/case-studies` | Published summaries, featured first |
+| GET | `/case-studies/{slug}` | Story, hero, ordered photos and optional next project |
+| GET | `/studio` | Public studio details, directions and clients |
+| GET | `/services` | Service groups and their categories |
+| POST | `/enquiries` | Confirmation message after saving, with HTTP 201 |
+
+Send enquiries as `application/json` with `name`, `message`, and at least one of `email` or `phone`. Optional fields are `project_type` and `shoot_date` (YYYY-MM-DD, today or later in India). Use the request body for personal details. The contact form and API share five attempts per minute per IP. Invalid fields return 422, unsupported content types return 415, and rate limits return 429 with a `Retry-After` header. A 201 confirms storage even if the notification fails.
+
 ## Deploying to Hostinger
 
 `deploy/update.sh` builds `release/update.zip` with the files changed since the last deployment. Upload and extract it, run the migrations at `/ops/deploy`, then record the deployment with `deploy/update.sh mark`. The full steps, including the first install, are in [AGENTS.md](AGENTS.md#deployment-hostinger-keep-this-section-when-regenerating-this-file). Node and Docker are only needed on the development machine.

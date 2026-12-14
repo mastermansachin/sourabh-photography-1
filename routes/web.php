@@ -15,7 +15,7 @@ Route::get('/case-study/{slug}', [PageController::class, 'study'])->name('case-s
 Route::get('/about', [ContactController::class, 'show'])->name('about');
 Route::get('/contact', [ContactController::class, 'show'])->name('contact');
 Route::post('/contact', [ContactController::class, 'store'])
-    ->middleware('throttle:5,1')
+    ->middleware('throttle:5,1,enquiries-')
     ->name('contact.store');
 
 Route::get('/gallery-media/{upload}/{size}.jpg', [GalleryAdminController::class, 'media'])

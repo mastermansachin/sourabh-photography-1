@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\ContactMessage;
 use App\Services\InquiryNotifier;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -24,9 +25,12 @@ class ContactController extends Controller
         ]);
     }
 
-    public function store(Request $request, InquiryNotifier $notifier): RedirectResponse
+    public function store(Request $request, InquiryNotifier $notifier): RedirectResponse|JsonResponse
     {
-        $data = $request->validate([
+        $api = $request->routeIs('api.v1.enquiries.store');
+        abort_if($api && ! $request->isJson(), 415, 'Send a JSON request body.');
+
+        $data = validator($api ? $request->json()->all() : $request->all(), [
             'name' => ['required', 'string', 'max:120'],
             'email' => ['nullable', 'required_without:phone', 'email', 'not_regex:/[\r\n]/', 'max:190'],
             'phone' => ['nullable', 'required_without:email', 'string', 'max:40', 'regex:/^\+?(?:[ ()-]*[0-9]){7,15}$/'],
@@ -38,7 +42,7 @@ class ContactController extends Controller
             'phone.required_without' => 'Enter an email address or phone number.',
             'phone.regex' => 'Enter a phone number with 7 to 15 digits.',
             'shoot_date.after_or_equal' => 'Choose today or a future shoot date.',
-        ]);
+        ])->validate();
 
         $inquiry = ContactMessage::create($data);
 
@@ -48,6 +52,10 @@ class ContactController extends Controller
             report($exception);
         }
 
-        return redirect()->route('contact')->with('status', 'Inquiry received — Saurabh will respond within 24 hours.');
+        $message = 'Inquiry received — Saurabh will respond within 24 hours.';
+
+        return $api
+            ? response()->json(['message' => $message], 201)
+            : redirect()->route('contact')->with('status', $message);
     }
 }
