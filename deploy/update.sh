@@ -6,9 +6,9 @@
 #   FULL=1 deploy/update.sh         include every file (use this if you lost track of what is live)
 #   SKIP_BUILD=1 deploy/update.sh   reuse release/saurabh-app from the previous run
 #
-# Zip layout, extracted into the folder that contains public_html (on Hostinger: domains/YOUR-DOMAIN/):
-#   saurabh-app/**   the Laravel application, outside the web root
-#   public_html/**   the contents of public/ with deploy/public_html/index.php
+# Zip layout, extracted inside public_html:
+#   index.php, .htaccess, build/**, images/** ...   the contents of public/ with deploy/public_html/index.php
+#   saurabh-app/**   the Laravel application, blocked from the web by both .htaccess files
 #
 # The zip never contains .env, stored data or cached config/routes. Migrations ship as files and run from /ops/deploy.
 # deploy/deployed-manifest.txt (sha256 per file) records what the server has. Commit it after marking.
@@ -47,13 +47,15 @@ fi
 
 echo "==> Staging"
 rm -rf "$STAGE" "$OUT" "$ZIP" "$MANIFEST"
-mkdir -p "$STAGE/saurabh-app" "$STAGE/public_html" "$OUT"
+mkdir -p "$STAGE/saurabh-app" "$OUT/saurabh-app"
 # From storage/ only the .gitignore placeholders ship: they create the folders on a first install.
 rsync -a --exclude '/.env' --exclude '/public/' \
   --include '/storage/' --include '/storage/**/' --include '/storage/**.gitignore' --exclude '/storage/**' \
   release/saurabh-app/ "$STAGE/saurabh-app/"
-rsync -a release/saurabh-app/public/ "$STAGE/public_html/"
-cp deploy/public_html/index.php "$STAGE/public_html/index.php"
+rsync -a release/saurabh-app/public/ "$STAGE/"
+cp deploy/public_html/index.php "$STAGE/index.php"
+cp deploy/saurabh-app/.htaccess "$STAGE/saurabh-app/.htaccess"
+grep -q '^    RewriteRule ^saurabh-app' "$STAGE/.htaccess" || { echo "ERROR: public/.htaccess no longer blocks saurabh-app/."; exit 1; }
 manifest_of "$STAGE" > "$BUILT"
 
 echo "==> Comparing with the last marked deployment"
@@ -78,23 +80,23 @@ fi
 
 [ -z "$CHANGED" ] || printf '%s\n' "$CHANGED" | rsync -a --files-from=- "$STAGE/" "$OUT/"
 # Always written, so extracting replaces the list left on the server by an earlier update.
-printf '%s\n' "${DELETED:-(nothing to delete)}" | sed 's#^\./##' > "$OUT/DELETED-FILES.txt"
+printf '%s\n' "${DELETED:-(nothing to delete)}" | sed 's#^\./##' > "$OUT/saurabh-app/DELETED-FILES.txt"
 CHANGED_COUNT=$(printf '%s' "$CHANGED" | count)
 MIGRATIONS=$(printf '%s\n' "$CHANGED" | sed -n 's#^\./saurabh-app/\(database/migrations/.*\.php\)$#     \1#p')
 
-cat > "$OUT/UPDATE.txt" <<TXT
+cat > "$OUT/saurabh-app/UPDATE.txt" <<TXT
 SAURABH PHOTOGRAPHY UPDATE, built $(date '+%Y-%m-%d %H:%M'), $CHANGED_COUNT file(s)
 
 1. Back up: export the database in phpMyAdmin and download saurabh-app/.env.
-2. hPanel > File Manager > open the folder that contains public_html (domains/YOUR-DOMAIN/).
+2. hPanel > File Manager > open public_html.
    Upload update.zip there, extract it there with overwrite on, then delete the zip.
-   First install only: copy saurabh-app/.env.example to saurabh-app/.env and fill it in.
+   First install only: delete default.php, then copy saurabh-app/.env.example to saurabh-app/.env and fill it in.
 3. In saurabh-app/bootstrap/cache delete config.php, events.php and routes-v7.php if they exist.
 4. Open https://YOUR-DOMAIN/ops/deploy and choose "Run migrations + refresh caches".
    Migrations in this zip (ones already run are skipped):
 ${MIGRATIONS:-     none, but still run it to refresh the caches}
-5. $([ -n "$DELETED" ] && echo "Delete the files listed in DELETED-FILES.txt from the server." || echo "No files to delete.")
-6. Check /up, the homepage and the contact form.
+5. $([ -n "$DELETED" ] && echo "Delete the files listed in saurabh-app/DELETED-FILES.txt from public_html." || echo "No files to delete.")
+6. Check /up, the homepage and the contact form. https://YOUR-DOMAIN/saurabh-app/.env must answer 403.
 7. On your machine: deploy/update.sh mark, then commit deploy/deployed-manifest.txt.
 TXT
 
@@ -106,7 +108,7 @@ if unzip -Z1 "$ZIP" | grep -E '(^|/)\.env$|^saurabh-app/storage/.*[^/]$|bootstra
 fi
 
 mv "$BUILT" "$MANIFEST"
-echo "Done: $ZIP ($(du -h "$ZIP" | cut -f1 | tr -d ' '), $CHANGED_COUNT files). Steps are in $OUT/UPDATE.txt"
+echo "Done: $ZIP ($(du -h "$ZIP" | cut -f1 | tr -d ' '), $CHANGED_COUNT files). Steps are in $OUT/saurabh-app/UPDATE.txt"
 [ -z "$MIGRATIONS" ] || printf 'Migrations to run at /ops/deploy:\n%s\n' "$MIGRATIONS"
-[ -z "$DELETED" ] || echo "Removed since the last deployment: $(printf '%s\n' "$DELETED" | count) file(s), see DELETED-FILES.txt"
+[ -z "$DELETED" ] || echo "Removed since the last deployment: $(printf '%s\n' "$DELETED" | count) file(s), see saurabh-app/DELETED-FILES.txt"
 echo "Once it is live: deploy/update.sh mark"

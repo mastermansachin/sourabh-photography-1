@@ -144,19 +144,19 @@ Before relying on a package's API, confirm its installed version:
 
 # Deployment: Hostinger (keep this section when regenerating this file)
 
-Production is Hostinger shared hosting and the process assumes **no SSH**: code goes up as a zip, migrations run from the browser. On the server, both folders sit side by side in `domains/YOUR-DOMAIN/`:
+Production is Hostinger shared hosting and the process assumes **no SSH**: code goes up as a zip, migrations run from the browser. Hostinger's File Manager refuses extraction above `public_html`, so everything lives inside it:
 
-- `saurabh-app/`: the Laravel app, `.env` and `storage/`, outside the web root
 - `public_html/`: the contents of `public/`, with `index.php` replaced by `deploy/public_html/index.php`
+- `public_html/saurabh-app/`: the Laravel app, `.env` and `storage/`. The rule in `public/.htaccess` and `deploy/saurabh-app/.htaccess` each block web access to it. Never remove either.
 
 ## Delta deploy
 
-1. Run `deploy/update.sh` (needs Docker). It builds the app and writes `release/update.zip` with **only the files changed since the last marked deploy**. `UPDATE.txt` inside the zip has the steps and new migrations; `DELETED-FILES.txt` lists files to remove, if any. A build that fails its safety check cannot be marked.
+1. Run `deploy/update.sh` (needs Docker). It builds the app and writes `release/update.zip` with **only the files changed since the last marked deploy**. `saurabh-app/UPDATE.txt` inside the zip has the steps and new migrations; `DELETED-FILES.txt` lists files to remove, if any. A build that fails its safety check cannot be marked.
 2. Back up the database (phpMyAdmin export) and `saurabh-app/.env`.
-3. In hPanel > File Manager, upload the zip to `domains/YOUR-DOMAIN/`, extract it there with overwrite, then delete the zip.
+3. In hPanel > File Manager, upload the zip to `public_html/`, extract it there with overwrite, then delete the zip.
 4. Delete `config.php`, `events.php` and `routes-v7.php` from `saurabh-app/bootstrap/cache/` if present. Stale caches hide new routes and settings.
 5. Open `https://YOUR-DOMAIN/ops/deploy`, enter `DEPLOY_TOKEN`, solve both captchas and Turnstile, then choose **Run migrations + refresh caches**. Do this even without new migrations, to rebuild the caches.
-6. Delete the files listed in `DELETED-FILES.txt`, then check `/up`, the homepage and the contact form.
+6. Delete the files listed in `DELETED-FILES.txt`, then check `/up`, the homepage and the contact form. `/saurabh-app/.env` must answer 403.
 7. **Mark it**: run `deploy/update.sh mark`, then commit `deploy/deployed-manifest.txt`.
 
 ### Mark rules

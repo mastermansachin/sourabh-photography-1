@@ -5,6 +5,9 @@
 
     RewriteEngine On
 
+    # On shared hosting the application folder sits inside the web root: never serve it
+    RewriteRule ^saurabh-app(/|$) - [NC,F,L]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]

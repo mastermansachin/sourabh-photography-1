@@ -77,10 +77,22 @@ class DeployController extends Controller
             $log[] = ['step' => 'error', 'output' => $exception->getMessage()];
             Log::error('ops.deploy failed', ['action' => $action, 'exception' => $exception]);
         } finally {
+            $this->resetOpcache();
             $lock->release();
         }
 
         return $this->result($action, $log, $succeeded);
+    }
+
+    /**
+     * Without this, PHP can keep serving the previous route and config caches after a deploy.
+     * Hosts may restrict the function, which only raises a warning.
+     */
+    private function resetOpcache(): void
+    {
+        if (function_exists('opcache_reset')) {
+            @opcache_reset();
+        }
     }
 
     /**

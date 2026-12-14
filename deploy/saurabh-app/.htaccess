@@ -1,0 +1,8 @@
+# This folder holds the application code and .env inside the web root. Nothing in it may be served.
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^ - [F,L]
+</IfModule>
