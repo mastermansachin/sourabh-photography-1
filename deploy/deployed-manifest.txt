@@ -24,6 +24,7 @@
 00d63bbe3bc10a9d7c797a391a83df47030e5808ca4d2912658b5ddee75d946e  ./saurabh-app/vendor/egulias/email-validator/src/Result/Reason/CommaInDomain.php
 00f914c3eddae50e42a03756d43fe649a8cdb514107d00467f78346abab7e797  ./saurabh-app/vendor/psy/psysh/src/Readline/Hoa/FileGeneric.php
 01108bae38113c9efb1e89eb538057083005a0b4db2729e0087f738c21454bba  ./saurabh-app/vendor/symfony/console/Output/ConsoleSectionOutput.php
+0116a3924d8c9aa773b2f2e01a47325e21db9168942c2ee914ebabe3a4087513  ./saurabh-app/.env.example
 0129fdfda16ffc55008735c9f189190d6eb4b7f18d73d906d6a2f17916965cf9  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Contracts/Container/SelfBuilding.php
 01474b165754f22b9d12d6ff0b62c713167084b4427bb5be5477777a99452689  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Support/Facades/Exceptions.php
 014b9d2313236a829f6f1796ae3b96f548045e2ff4beb8e82ef54a967d3f01fb  ./saurabh-app/vendor/league/uri-interfaces/Exceptions/MissingFeature.php
@@ -78,7 +79,6 @@
 033fa746d9ff5d3229b1f330a7b3703ed576c9f6095e44d89a7e4fe0d11bef08  ./saurabh-app/vendor/psy/psysh/src/ExecutionLoop/UopzReloader.php
 0351a740b49e88cf379319af9fccab8c8f437cd5d54b2d57b79c1ea72fcc0420  ./saurabh-app/vendor/brick/math/src/Internal/Calculator/GmpCalculator.php
 0362cca26cb6d95087dac39aa3b374d8c38f42de5e8cb9fcd3fc6353a226dbb4  ./saurabh-app/vendor/ramsey/uuid/src/Exception/DateTimeException.php
-0378a94a6c7069d4334fe58f452cd3299b5436bfd0ef1f9f40b65bd3c6c1bfc3  ./build/assets/app-O3jhZJOK.js
 0382d96cd35d6267ec9f949202879beb3107220e3c898536c90fc17f436cd05e  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Auth/Passwords/DatabaseTokenRepository.php
 0390ba3fe1d906f9b6cac3bba04a643cdf8401dcf169e841669bb784ca269f2c  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Support/Testing/Fakes/ChainedBatchTruthTest.php
 03b76367adf5a10ede8753f5c97d1cc0e18a0b046f43866b3e91df2e4517285c  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Collections/helpers.php
@@ -97,7 +97,6 @@
 041ccc6011e1d18f432a4c81aa2b8202f13e90e1428506ddd5a7475e4c2982b2  ./saurabh-app/vendor/psy/psysh/src/Readline/Hoa/Event.php
 042c0689a4b763917bdc92e97f3b6a6437a594df79ba675c8f1ede33d9846d4b  ./saurabh-app/vendor/symfony/routing/Matcher/Dumper/CompiledUrlMatcherDumper.php
 0436689eaf5efed66bfbff1c93006a2b56374276f0b674fd6becd9e902ec4157  ./saurabh-app/vendor/nette/utils/src/Utils/FileInfo.php
-043e8fe2920ef56b1dbe08b88295ea91b35d659fb2022d898f2af6f8fab79847  ./build/assets/app-bGy5lAl8.css
 0446eda84b50871c5d2001772fe47c523873d21ffd64f63be5af2d7f46e7c355  ./saurabh-app/vendor/league/uri-interfaces/Exceptions/OffsetOutOfBounds.php
 0449da72338523c51270ddfe84447cd16fc110b7d4fae2bee1c2790d9f113fb0  ./saurabh-app/vendor/symfony/polyfill-mbstring/bootstrap.php
 04595729fd57e282db4ba17b1305df22e7dcb8b15d837a7ffbca70c13fdf3506  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/pt_AO.php
@@ -113,6 +112,7 @@
 047206f0df5b245cf7dbb37dc148b8f686e64ebdbfd91905e6f91d88f9436047  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Notifications/AnonymousNotifiable.php
 0478c28e5ff23c7629a63d743831abb90a9b8b4ba9290881f6f01ab4712009a5  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/mfe_MU.php
 047d2f893d78f96bdd7da408219e5a72376f13721513a785da9998d5d2db23f1  ./saurabh-app/vendor/tijsverkoyen/css-to-inline-styles/src/Css/Rule/Rule.php
+0491b038f8a8996a205f43b5ed5d62bf9b4af7e9cdbc4a2fc99cc2cb9f37e9c6  ./build/assets/Studies-CK_CDHWt.js
 049fc546d4b0bafb3b8ed14bb139bc04557f3670558013266d6b52e6a22c10d8  ./saurabh-app/vendor/symfony/translation/Provider/AbstractProviderFactory.php
 04a8beb2896b3492f62834e65ccb3002846e5eccafe36d66840277b2422cd90e  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/fi.php
 04ab0ac64e3e3acc53bd58ccc0c6e43f8e291dbb6c62e90f880196ff52feab37  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Redis/Connections/PredisConnection.php
@@ -210,6 +210,7 @@
 08535ddfc943888284d8e18db75a0b9be09646152c99305c841ab3dcaa6d2a32  ./saurabh-app/vendor/league/flysystem/src/UnableToWriteFile.php
 08755acba41a948c7e30eb49531b6b993ef008a49ec11e7feb6db4d1d56a1ad4  ./saurabh-app/vendor/symfony/console/Output/Output.php
 087c367c65a3bd8af48b85d97798461b75b4201babab9b3d3ffdf2ee01d68817  ./saurabh-app/vendor/psy/psysh/src/Readline/Interactive/Input/ClosureKeyBindings.php
+088578f47d01aa67c448f6066c28bfec05c19dd308b3a9f13f3b61ef57fc73b2  ./saurabh-app/app/Http/Controllers/CaseStudyController.php
 089db8179b9c46df5e5243e142a192ce788dbafe93e894d190302851dd4171c6  ./saurabh-app/vendor/symfony/http-foundation/Exception/JsonException.php
 08ae966fb8dfac761481372625aa0f871450837d93436a01ad48e8b4d0da80bf  ./saurabh-app/vendor/league/commonmark/src/Extension/Footnote/Parser/AnonymousFootnoteRefParser.php
 08bf18a02c262c1169ee97bb5734bf2af434da28b1cef1c671f6523a7fbea68a  ./saurabh-app/vendor/psy/psysh/src/Readline/Hoa/Terminfo/78/xterm
@@ -311,6 +312,7 @@
 0ce6536c5ab7ecbe951d86adc2ffb6710799ce1683da7fb21a7188123012f370  ./saurabh-app/vendor/league/commonmark/src/Extension/HeadingPermalink/HeadingPermalinkExtension.php
 0d009e8c5530716a294fc1b919d6d5be81ecfec07af2c361dbf91bce71800806  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Foundation/Console/LangPublishCommand.php
 0d16d5d3642904c003ba30001dcd93f7ca965dd6bc4b1a748d34a876476e0f3f  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Contracts/Process/ProcessResult.php
+0d1871a3ab50e67490b32896a1bc972a7e6a2824d56fa072aa4a5466facbbf81  ./saurabh-app/database/factories/CaseStudyFactory.php
 0d1a5ab3c6c2aa1a1da8ab528e576afe8493ab94dd8a73e3f9350e5cf02076e7  ./saurabh-app/vendor/symfony/process/PhpSubprocess.php
 0d1d047f42162e7d5cbaad7326ddb22df71b78e8644323ca0ce9a1c0cfb94d5c  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Factories/Relationship.php
 0d28fa73ff575370743b3d50f5b355253f377a4665df7ac3a3814b6b2527208e  ./saurabh-app/vendor/carbonphp/carbon-doctrine-types/src/Carbon/Doctrine/CarbonTypeConverter.php
@@ -376,7 +378,6 @@
 0f87eeadcfc137858f75510bb64fae01d088f3e1a04de19d20d60e3f3bb55eed  ./saurabh-app/vendor/psy/psysh/src/Util/Str.php
 0f88b42f611450be8f016116e7098b0d950bbfc49d3afccc70c0f6abc2fbf516  ./saurabh-app/vendor/symfony/console/Descriptor/XmlDescriptor.php
 0fad1d2c5d7021e9f338489b7585eace54cf9e850ad09e328e71f579279dc3e6  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php
-0fb1026fd284fd16e6b7d54996269b2a610b06652deb91ecb2d6689452d43281  ./build/assets/Apex-C_0bqZ_J.css
 0fb55c088552255e2302f29a73e9761521d5353e064abe154626f0c8f0aaf93c  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Support/Facades/Date.php
 0fc6292743ef7f28fe775900248fcd0d4e0429840eeeac96ccc87ed04e0c142a  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Http/Testing/FileFactory.php
 0fd5b3c19bebde557440d544e95e19b24dfe757311adb8997a4ad067be4c234d  ./saurabh-app/vendor/ramsey/uuid/src/Builder/DefaultUuidBuilder.php
@@ -408,6 +409,7 @@
 10ca70646e1ac4dd615f3557a50972ea5d1a8556ff138601b961d0edf4e12f35  ./saurabh-app/vendor/league/commonmark/src/Extension/DescriptionList/Parser/DescriptionStartParser.php
 10d1f4cc50435bd5adcd0338c8bf4c7b8d0011b81f8f79e88f355806880cc1e5  ./saurabh-app/vendor/symfony/http-kernel/EventListener/CacheAttributeListener.php
 10d79883bc08ce46510f9ad8b1830b4d06d586dc56ae2c8bac3b3e491f69a90f  ./saurabh-app/database/migrations/0001_01_01_000000_create_users_table.php
+10dfc91682595f65e77b192b8590af3e1dec041e3f00c484464b4c38d3a26317  ./build/assets/arrow-left-DQoWXItL.js
 10e2498eed7e3fc4f7cd0de0cca411986660289027ba6aa0743b715a6a0ebc7c  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/bas.php
 10e2ba270dedf03b2fd5c6d457b86c043ac816b312100756517cb17de77d5a2b  ./saurabh-app/vendor/psy/psysh/src/Completion/Source/StaticMethodSource.php
 10ef69c94ac474e47e7910aaa668c783b7a51c46651a0c0daaa1c3dd0f264eb1  ./saurabh-app/vendor/monolog/monolog/src/Monolog/JsonSerializableDateTimeImmutable.php
@@ -582,18 +584,19 @@
 17f7fbf6171c423a6190cd690639a9d88db14894cff311381e7fc3b1f18fac52  ./saurabh-app/vendor/symfony/http-kernel/README.md
 1803c525cf189964ec3fea822a46d0fe580c6d9a366d000db49cc432c9700c94  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/ps_AF.php
 180476630ba2092705a84be8b1a2cf8b9b07a6aa5166ad22840a5d37f713eb77  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Database/Connectors/Concerns/ConfiguresPooledConnections.php
-180faf5ba2e08ded7dfbc3a49f035da4faf20cbdfe06585de4def838f5f8b4db  ./saurabh-app/app/Services/InquiryNotifier.php
 1821f9328135563845f6f6a53532400f62a58fe9728b46dbe9f708c1d08ef39d  ./saurabh-app/vendor/symfony/http-foundation/Session/Storage/PhpBridgeSessionStorageFactory.php
 1827b8af319764d513f37c6d1755fbb5fd04f2c39e6ddd99daa92f19406eb122  ./saurabh-app/vendor/symfony/http-kernel/DataCollector/LoggerDataCollector.php
 18291245f82f1b37c00017d592e0ef79e8a60de11cca7ecd32182832b376ff13  ./saurabh-app/vendor/monolog/monolog/src/Monolog/Handler/LogglyHandler.php
 182ee96a5b77bf631925cf2e71b321db7ddd3adbac387e65d94c727d39e2b1ac  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/fo_DK.php
 183a398c4ab4115a8eec33561439af5bca0fc18a8db2da9498040f179c9b925b  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/mi_NZ.php
+1842132c04334291683c6f287ef353e53863afe439b8debc40e15cae2fe28a38  ./saurabh-app/database/factories/GalleryPhotoFactory.php
 184bdc59484ba2230a83e7dd1350a2a62334f363955fbfb208a484e5ea10261e  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Foundation/Bootstrap/RegisterFacades.php
 1852b5929946be5c0cf91d28b9406145e80d852b9cc13ebe28a2ea4460eb231c  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Validation/Rules/RequiredWith.php
 186b914e10a6dde62b4aeea7df5c6b382e3dea641e7dc2d8718f21d6b3138a5f  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Queue/Events/QueuePaused.php
 1881e4aa36d94faf1ae642f2783741aae0eddac3179500c6174eb46f776e65d9  ./saurabh-app/vendor/psy/psysh/src/Exception/ErrorException.php
 18904993636dab6c2c21bd19215620eaf0b9ba04ca0c40a05b5152100605767c  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Routing/Router.php
 1890fecb021c2ceb75bf8c07abbdfe8904825da2b7de4550490da930f3d71a4d  ./saurabh-app/vendor/league/commonmark/src/Extension/Strikethrough/Strikethrough.php
+18977053c0e9d146833dc2c85f4cff3ae0c5357d5a394a6ceb12fa9b5d684cc5  ./saurabh-app/app/Http/Controllers/Api/PortfolioController.php
 189b04dde1ac4e47fa13234313317e75cebefe038919f0c021091c5a9fca2012  ./saurabh-app/vendor/nikic/php-parser/lib/PhpParser/Node/Stmt/TraitUseAdaptation/Precedence.php
 18aa13893ebb7daed991540d5f6db756264350a58cd4e659b6a8a4b8b9cba2a3  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Http/Resources/JsonApi/RelationResolver.php
 18aa4004ac930ea5a6725a6a3e78ce66c22bde1cc0e73bc16349a6b7f12fa1a2  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/WithoutMiddleware.php
@@ -627,7 +630,6 @@
 1943412f8bf138942ae6e37159471b7126fcdcc726d08a23f9a151055d2a7cc5  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Collections/LazyCollection.php
 1944766f74173becee39d40a5b99bb996205b24c357834fb608ff0ae77cea618  ./saurabh-app/vendor/nette/utils/composer.json
 195c90cd323ba302a61b5e33671bc363750045921454657f1c9c636a27cb338f  ./saurabh-app/vendor/psy/psysh/src/ExecutionLoop/InputLoggingListener.php
-19667505408e958da9484122cafd306cf8af897b6f5030b69363300c6317ab27  ./build/assets/Home-Cx9Yfh0_.js
 1969e5a9fc0149935527c4a59277a4d0edfc70988e42c55f458749b253231e3d  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/bs_BA.php
 196a07d4b235af06ca1e6e9cbbd132c1e0c66376132321d1005c73a81be786f5  ./saurabh-app/vendor/symfony/string/Inflector/SpanishInflector.php
 19734290286ca7f87e4079631614a03c2f7439fab3609098aa876b9a6e4c10cc  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Testing/LoggedExceptionCollection.php
@@ -649,7 +651,6 @@
 1a1d97debd8001e4e976467e8c7d7e669377e7c720e98c89d0b4f33c63bd32f8  ./saurabh-app/vendor/symfony/http-foundation/Session/Storage/SessionStorageFactoryInterface.php
 1a3f34d131b4e4af999549ed676a0e842d007427f08785750d45bae82728c772  ./saurabh-app/vendor/doctrine/lexer/LICENSE
 1a3f92c13f1554f5f067ff96d334d33e64ff5a8bf44b88c8e080f16774d8fd25  ./saurabh-app/vendor/symfony/finder/Glob.php
-1a497c8db555a5fc9eeaf99a0bc02110ff050602623925ed1587bc1de52f97fc  ./saurabh-app/vendor/composer/autoload_static.php
 1a49e9fa0430195f479e6d421f2a61c11a4853e246b4592ead21e0fab935c424  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Image/composer.json
 1a51d087409091b14dfbbf062501d33e2ae9ebd87894d6ceb58654f4f43f1e8c  ./saurabh-app/vendor/league/commonmark/src/Extension/FrontMatter/Exception/InvalidFrontMatterException.php
 1a572cd84178f896fc212d1379a48cd7a29d501362932751fd6b6af78751ae59  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Support/Facades/Cookie.php
@@ -688,6 +689,7 @@
 1b7e6399d071d1ee922ec6ee928ae06bfa092b6d932af5faac8fbe65ef9b258d  ./saurabh-app/vendor/brick/math/src/RoundingMode.php
 1b7f7a1bf26126093d55d26f385663fd567c9292f8c25a80de78dc84c0a22ff0  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Auth/CreatesUserProviders.php
 1b83dffd075e6c1ea5e32bced586fe8bd95b5f9b811a077241f9785eebda3b8f  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/sv_AX.php
+1b9083767e2ac42440986fe1b4dee095e0e3be76d5d032f4d7070040a2807dc9  ./build/assets/motion-CtPlXLm0.css
 1b92fc3f0ed34288281fc09efa3237705c7421d918a03a49b4fddbdc40918683  ./saurabh-app/vendor/psy/psysh/src/Context.php
 1b9ceb9fc6f1ba725383d5372dacd83f600c1be902feb3c9ffa2822ac6b7ac9f  ./saurabh-app/vendor/nikic/php-parser/lib/PhpParser/JsonDecoder.php
 1bc467d0e9879e0996a7c62a910b35a02d0f018c703ce5e8aac41a2198f5ca0a  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/tk.php
@@ -739,7 +741,6 @@
 1d4224a2eac2e62aa1dae7b21d2a164f359ff73d6aebf5db1e6305ba78562ac3  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Support/Queue/Concerns/ResolvesQueueRoutes.php
 1d53a39b909288a26b7e83ef7af6832436c0061db027f4b6636f724b5153bab5  ./saurabh-app/vendor/league/commonmark/src/Extension/CommonMark/Parser/Block/IndentedCodeParser.php
 1d549767b52e68575eff10014f2fb29719f38e36af43e77f3817ecac071ff00d  ./saurabh-app/vendor/nette/schema/src/Schema/JsonSchema.php
-1d610b439517350551b03cf8ea0887a41e6d95aee579ec19c0f7cd2a24aecaf6  ./build/assets/About-D7f7Cl0y.js
 1d6f5b55c0401438f8b27c680810ea63a2eaa0ae5c4e7285606be4409741677c  ./saurabh-app/vendor/psr/event-dispatcher/src/ListenerProviderInterface.php
 1d73b7b5cbb6a5c332e21fdb93b84ede922901152a17af885b3a3e3e3d099c74  ./saurabh-app/vendor/carbonphp/carbon-doctrine-types/src/Carbon/Doctrine/CarbonType.php
 1d7aaa2ff3b7c53d02c47f0f4ebaf8c452ab17388ef55168a3ab4ca59ee6bc99  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Validation/Rules/MissingIf.php
@@ -765,6 +766,7 @@
 1e8c5e78fc2f0ff375039c4d882fb491ee2497ce133efd4998df186b8ef0015c  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Container/Attributes/Log.php
 1e8e0f451a70306b30849f1f137cdaaa5de6cacf600ea3c0deeae809a4a9f82a  ./saurabh-app/vendor/symfony/console/CommandLoader/FactoryCommandLoader.php
 1e8fb96d049fcf0383f2f98e786904b19b51b87ce28d29bddc581a0577763f57  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/bn.php
+1eb4940cefc4592d7a5d95e76bb284870fd2bba08fb6770b018cd8f9985b2cca  ./saurabh-app/app/Services/HeroSlides.php
 1eba821056df840f2523c4552df1159c35164e5cf73abddae8be3e35b1b88174  ./saurabh-app/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/PostDec.php
 1ec559811a542895456ad9d06b66eeadf01474457d0e0266ee4a9c7b8a8539cb  ./saurabh-app/vendor/guzzlehttp/guzzle/src/Handler/CurlShareHandleState.php
 1ec987697ee02cd0952c0ee739792905aa82134a14e217225c5f2b7dab5cfb13  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Concerns/HasUuids.php
@@ -817,6 +819,7 @@
 20c53182916af3f4c1860bc24b6628e622de94a51714d8c6250bb7ab4e127df1  ./saurabh-app/vendor/league/commonmark/src/Extension/Footnote/Renderer/FootnoteBackrefRenderer.php
 20c59a4c39aefcf43eaaa8aaea6546c3d1786af64ca64f8021020b23f4a8fb1a  ./saurabh-app/vendor/guzzlehttp/psr7/AGENTS.md
 20c966bff8a0920043b8cedf535f74214667e9b8967fd510c5d264efa1c8138d  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Http/Client/Pool.php
+20ce83ae35a4190f6ed9d2365d1d35f92eb0afa24a5e75902fa96edc9ba9aba2  ./saurabh-app/app/Http/Controllers/GalleryAdminController.php
 20d94a9556335aa564c387881c1022c565b4068a86e2ebe1be096cb8a457ee55  ./saurabh-app/vendor/league/commonmark/src/Reference/MemoryLimitedReferenceMap.php
 20e78d19afc9ca16c55887e01769c9eaf3a7cf43e8f681f68c1a5eb7fa6cad02  ./saurabh-app/vendor/symfony/http-foundation/RequestMatcher/HeaderRequestMatcher.php
 20e8115862ace6ea300f0317a3116abd000eee62f18ff132e0510c8ad3f8486f  ./saurabh-app/vendor/voku/portable-ascii/src/voku/helper/data/x09b.php
@@ -875,6 +878,7 @@
 23346082e85fa70064be0d005fc272163e3d35eefa35b4f8b4b3b57f2fc448b8  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Foundation/resources/health-up.blade.php
 233bc462ea61e12891d71d580767a0548f1889b5bbfc4b6ae5b7b5a97ca21a1e  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Contracts/Queue/ShouldBeUnique.php
 233f56b5c5fe3563ba259818ac9f91ffc3898f17398e6099d64e6af97872e2a5  ./saurabh-app/vendor/psy/psysh/src/CodeCleaner/AssignThisVariablePass.php
+234613edbc633664b6cdb39ba6a64f89b75862b8758b6790a4dbba019ce06c77  ./saurabh-app/bootstrap/app.php
 23463f107463637ecc1168e6809dbf979c95ee671344fb3aec0a921f1d935587  ./saurabh-app/vendor/psy/psysh/src/Readline/Interactive/Actions/ReverseSearchAction.php
 23492e41b03eb3bf0cbf36ddd9427a40b00b09ae4cffc6486464595db6961b9e  ./saurabh-app/vendor/symfony/console/Attribute/Ask.php
 2358041a7daef0764f3d9ced9d55f4153b9cec5c2df669a1dcee6a9106648509  ./saurabh-app/vendor/symfony/http-kernel/DependencyInjection/RegisterControllerArgumentLocatorsPass.php
@@ -915,6 +919,7 @@
 244b590f7b5d9fc2d545142254c832720607a94d1a003b33290f13c4b804e14a  ./saurabh-app/vendor/symfony/routing/Generator/UrlGeneratorInterface.php
 245f79b66064544c8121797515048f3bdf286096fa3b329bd63dd3c75f8289d7  ./saurabh-app/vendor/symfony/translation-contracts/Test/TranslatorTest.php
 247cd03b8d9b9f9f9d7e2473975829dd1c4ee9e467041aabee1d9a4ff759b4d7  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Contracts/Broadcasting/ShouldBroadcastNow.php
+2491f3a9f04156ee06f2e29e1f9da351186a5a03f38ea5c4d1ca894a8038aa55  ./build/assets/lenis-gsV_eCs-.js
 2492ff9e691cda4cd753d55c0482031b9a17f17f055615dbec42bb73bef3ebc6  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/nso.php
 249da8aa501e5d388ef6bfd95755fba3d11a4d97adae3d7c6e7cc47f78f6e986  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Collections/composer.json
 249faa210b467b778282218c7455448dbbf85370a2856f51e48971b7c8eb4095  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Contracts/Auth/Access/Authorizable.php
@@ -940,7 +945,6 @@
 2584855bbcbb2bd4b66046c3889132dd0f85e0f31afdfc93c89df68c32b0d6e3  ./saurabh-app/vendor/guzzlehttp/guzzle/src/Middleware.php
 258667120658f8de670d8b417db0d235e71f7bcb217202b46a4e9a762c55bf1d  ./saurabh-app/vendor/symfony/var-dumper/Resources/bin/var-dump-server
 2587ba3fdd411176dc95d45d589a8ad2e378540e40771b4c90bcee1c9e445eff  ./saurabh-app/vendor/symfony/var-dumper/Command/Descriptor/DumpDescriptorInterface.php
-258a59e5f9fb372c5febc584951fcda6e7512ec28aa8c1ae537bd5ab1a00444e  ./build/assets/PortfolioLayout-DJjapunD.css
 258d89b05fd7fac492b4998f73347d89be379a62ff88188debac3bfd32c3baf7  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Broadcasting/Channel.php
 2594fb6b3b2f2a17c25d7ac6719aee9fc81352218ab59a9c3db5e66537f8efba  ./saurabh-app/vendor/symfony/http-kernel/Event/RequestEvent.php
 259c3dcc158beaa8bb895ec82e486ff05081661aa301967d7bdc22b447916f6c  ./saurabh-app/vendor/laravel/framework/src/Illuminate/View/Component.php
@@ -973,6 +977,7 @@
 2656c34d5d5ea6e264d50b8018c97718cf5613c9a42426bc327bae94f328d0b6  ./saurabh-app/vendor/league/commonmark/src/Extension/CommonMark/Renderer/Inline/CodeRenderer.php
 2659d99d3bd352ae62321ed5823b8f9f78ef10ae9c2f6455b02b5078450e8d36  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Validation/Rules/ImageFile.php
 265ee8258c0e2b7204c826d13c0897f6dbabe03219460578b064009a46ae9c43  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Contracts/Http/Kernel.php
+2664cf891c09b2e90a272918b9254609d23efc0f908d928496410470cc4e1adb  ./build/assets/Apex-CbalVOEK.js
 26740f9d92a3cb06bd7d2b8ca8a96fbae167162e46a6724c8a5ad1538d9a4b94  ./saurabh-app/vendor/symfony/mailer/Transport/Smtp/Auth/CramMd5Authenticator.php
 267e49a0891a1da96e4ebab60f34aa75884ae374ff4e08215494453b9c53df2d  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Foundation/Console/stubs/channel.stub
 267f140d33e4cf90fd2e76f7c6e572657af681f9fff286200273456694c566da  ./saurabh-app/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/PostInc.php
@@ -998,6 +1003,7 @@
 273e9addecb7ba0994821f516dacd0b9acdac105d3d5cbe5a7275fc6901b1f14  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/tl.php
 274170008b958d87c4464525fcda5786ea51713dc336f08c7140a6a17e6004a7  ./saurabh-app/vendor/symfony/css-selector/Node/MatchingNode.php
 276acf398f84fd600df3edb2f51575a356be35099f87a6694d3bf083d524a88e  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Database/SqlServerConnection.php
+276b13c39fbe7f09e12ca13935c623a317d356093328fadde0fc41e967a36bf3  ./build/assets/trash-CFpAZsd0.js
 27749b57023c149018ecfe47f0fead61588dd65be067541e8bf03ac95a6d2a6a  ./saurabh-app/vendor/psy/psysh/src/Util/Json.php
 2775a5549e49c97cb5b1458bee9a0c19b18b48085f306d129f1254048926a7ef  ./saurabh-app/vendor/nette/utils/src/Utils/Validators.php
 2779faec93d17e40e32a8ebcf0ede9cc875770768cfc05d14825446d24de2873  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Foundation/resources/exceptions/renderer/vite.config.js
@@ -1060,6 +1066,7 @@
 2989be32ef73af23e14e74397fce9d12d46c1bf9351b7ebc634cf76bba354dcf  ./saurabh-app/vendor/symfony/http-kernel/Controller/ArgumentResolver/UidValueResolver.php
 298ce9c2108fe05c02b03c6a70e16b37a2d4d13a84dfeb3b8888b387fb7ca3c6  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Image/Transformations/Contain.php
 29b0273f25fd1f3fff697145e4556d5188c8950aa0035c69956140b64f242548  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Foundation/Exceptions/ReportableHandler.php
+29b0ba8d3db3e93934b0e52b16815376a236ea78de83dd6f7322353bb3b490d7  ./build/assets/Actions-DffNNsZ-.js
 29bef4e40f744f261b3241e3e2b88bd490909e04fc5d248c23d6b4a08e314e92  ./saurabh-app/vendor/league/flysystem/src/PortableVisibilityGuard.php
 29bf9b6dfa38860dcc5c37fd91b2f7caaa0aa6515591451a24ad86f0e47cddee  ./saurabh-app/vendor/psy/psysh/src/Readline/Hoa/IStream.php
 29c76f3f162a8f5b9393432fe66053281161148b33efb003e1fc5970baa49211  ./saurabh-app/vendor/league/commonmark/src/Extension/SmartPunct/EscapedEllipsesParser.php
@@ -1326,6 +1333,7 @@
 32c202cd6cebf35301688445b06c0a7bcf48340e537e162b9e29b318ce3287a9  ./saurabh-app/vendor/psy/psysh/src/ExecutionLoopClosure.php
 32c91230ff714ecbb57a5ac66f642c1b090b3719ec70c8be038bab68e1e1c7ad  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Foundation/Console/DevListCommand.php
 32cbba07044d3f5c0a4dfc6a0b524b14d60332bed605788335dcbfdca8df9671  ./saurabh-app/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Exit_.php
+32cf0ac3685e065c2456cf4af8f65315eda9f4d586c57fcda2dcdf45908ad718  ./build/assets/pencil-Bn-OkVnk.js
 32d29b6a4fa3232899362be86054000390976131346fedc1c41dbde19085b9d5  ./saurabh-app/vendor/league/commonmark/src/Extension/FrontMatter/Output/RenderedContentWithFrontMatter.php
 32d8910b89fee3f06bfefb8e461cb4f402fb23e18064303e4f02092ddc09a361  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Console/View/Components/Factory.php
 32ec341609c4f7d3bd404576c1447b54791bfc596a01a5dbb87b8143438dd788  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/ar_YE.php
@@ -1377,6 +1385,7 @@
 34ce0b40d8a3e91ec889982c89cca955f059bf87dd82b1104cd56aab122f33fb  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/fy_DE.php
 34de60c04e69999a809c1a14482bca807755c79b0e0a17cea1cf281dcbbcbde4  ./saurabh-app/vendor/league/uri/UrlPattern/ComponentResult.php
 34e0a9c4afc5b6376b8ce9bc9e5b2a122a49380bd43a7475da334552e4112008  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePostSize.php
+34e2898742f231b8699082369391c743d44d3611e8f6296f1abf33fe3e684e67  ./build/assets/Home-BrK8HwFU.js
 34ec805eb217d263a27c86fecc57102849e90e5ff2bccecd8f4bfe66e5948b7e  ./saurabh-app/vendor/league/flysystem/src/UrlGeneration/PublicUrlGenerator.php
 34f9b64810a779e674066ceca91d7a7033422ef398f26430c930a7927421df5c  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/rn.php
 34fa0f2e4c49f0e60cc7fe027f5945fb2924016e2cc144ed628a00bab53f49e8  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Foundation/resources/exceptions/renderer/dist/scripts.js
@@ -1441,6 +1450,7 @@
 37587b65e8cdc5c9a8fc8165ef2641f3c6d993333acf42608c5917718393fe66  ./saurabh-app/vendor/symfony/console/Helper/TreeNode.php
 37604a9e13a7cd0eb94d6722195f6ed243b481a4799d7d45031c87bd5f464a68  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Contracts/Events/ShouldBeDiscovered.php
 3767ac5ab631b148fa3be864dbc5913f1e83f20ec6c19a8ada2d9d05f7c0fd18  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Support/Traits/ParsesSqlServerConfigurationUrls.php
+376f5be456e31bba37aa67435cd1f22a16de7f9de1dc6599ea301f5ffa0dbe23  ./build/assets/Fields-D5AFXxo9.js
 3796c6fe03ed02b30ed5554f17824a3c6b0185663ef3b6a68bdc100b03e60522  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/ro.php
 37a342facef057c3a7c820b49489c8d4394eb9b3e294d40ba03eceaf8d482af1  ./saurabh-app/vendor/nunomaduro/termwind/src/Components/Dt.php
 37afb398c4f433a2fdfe6eebda23af76ca7f89d92a7f10d20f9ec6ef427e2567  ./saurabh-app/vendor/inertiajs/inertia-laravel/src/Response.php
@@ -1515,7 +1525,6 @@
 3a31f33955e9186ab924f56b9fb2b367828220b46352cb3597d37e2875cca0c5  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Auth/Console/ClearResetsCommand.php
 3a3344c76231a9a2ac2c8933d59c75894cae245352d46f213bd56c327e7214cd  ./saurabh-app/vendor/symfony/routing/Loader/Configurator/AliasConfigurator.php
 3a351f8f434ff941f4946afb534f7df1185523638b311c22901631d8882f70e1  ./saurabh-app/vendor/monolog/monolog/LICENSE
-3a4fa0bb0dfb747d5fc94919c29155492a5ee4ee93d5cb11f55fa8a438e5d7af  ./saurabh-app/.env.example
 3a52d2c2fbee2fab39ad4e5dd6dc63e489d81306c1c617df7d6f797824f0da9a  ./saurabh-app/vendor/psy/psysh/src/Util/Docblock.php
 3a54116750e664dc958f6c74000af4b84c64109abad8d756fba8f75328ecfffb  ./saurabh-app/vendor/ramsey/uuid/src/Rfc4122/UuidV4.php
 3a61559b79cf2f4cbe6245fd58492243ed30f0f0de56c27ba45a0cb57516863f  ./saurabh-app/vendor/league/commonmark/src/Extension/CommonMark/Node/Block/BlockQuote.php
@@ -1640,7 +1649,6 @@
 3f2f6ea45223a5f76a76d1df4e9309ffad68428966cd526d188ab9d81fd77632  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Foundation/EnvironmentDetector.php
 3f2ff3d9fffb560854de8d5e1b63c94a8d0274eb9a69d349a607baa7908ccbb6  ./saurabh-app/vendor/league/commonmark/src/Extension/SmartPunct/EllipsesParser.php
 3f3b106e8f59d67d5a3449ed775764b7ab52277c76f638447fb334b0046e5156  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/kde.php
-3f4842f8941ab781966346a8b1b285c1cee979cfbb532b4570907dd601d5a57a  ./saurabh-app/routes/web.php
 3f48ca03ecb0ffb82e628ba2736141dd56bde630d771b8a8a91fbcddcf789859  ./saurabh-app/vendor/nunomaduro/termwind/src/Html/PreRenderer.php
 3f53e707d3ab6306716607636ec877339f6ecc8767e9d53c21e64395c17da901  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/rof.php
 3f5e148034c97463f188df293cbcc4541a42631cfa340f16f090de12dd6294f4  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Foundation/Exceptions/views/401.blade.php
@@ -1650,7 +1658,6 @@
 3f669907751c517d477c290e872a5ef0f4148cf76493137afe13a3af1c2486a2  ./saurabh-app/vendor/symfony/polyfill-php83/Resources/stubs/DateMalformedIntervalStringException.php
 3f6ceb3d1fa73168b7fe2239f303bdd38c190d44e41c12f07fcc4934462c828b  ./saurabh-app/vendor/psr/simple-cache/README.md
 3f70a242dc7ba3b71c66604e440345a823ef0162b2f674b09fe3524a8bf6df22  ./saurabh-app/vendor/psy/psysh/src/Readline/Interactive/Renderer/CompletionMenuWidget.php
-3f8060eafc289c77925006061d8f8600f0011bb417b2cc8f17f3e02453b1ffc9  ./build/assets/Gallery-By2F6uTO.js
 3f8f14b92c479a08be7fc296fe186f53280b81ab395bf62073b7c3e851db3569  ./saurabh-app/vendor/symfony/translation/LoggingTranslator.php
 3f9e061a0eeda28fc35d6f70cd1625c74d3002891c2d063ed2bede16155c8549  ./saurabh-app/vendor/brick/math/src/Exception/RoundingNecessaryException.php
 3fa150bf07ced1aaa9443f8700a3f3c56bdffba8d09b97315d947a5a79af3c6c  ./saurabh-app/vendor/laravel/prompts/src/Clear.php
@@ -1662,6 +1669,7 @@
 3ff370d55b0ef88bd974636ae94b1e37a83640a67c1b7182f4a4e0f1d00abc0d  ./saurabh-app/vendor/brick/math/CHANGELOG.md
 3ff7a338ae7027cbe9530cb7c9dad1620f615db57b7cfb3b203eb35a12ff089f  ./saurabh-app/vendor/egulias/email-validator/src/MessageIDParser.php
 3fff3847ef85d19c858273b3a83497a3632075cbe950245f7321541c9db92bcb  ./saurabh-app/vendor/guzzlehttp/psr7/src/DroppingStream.php
+400c4ef2f3f8b7cc39f22c8c52e88912245061978389df19ff1319513dae8e9e  ./build/assets/arrow-up-BOHNko5r.js
 400f9000a285d443c957cbed9a1a99cced34a7732b1c59e7cf089df6a73c9eb0  ./saurabh-app/vendor/inertiajs/inertia-laravel/src/DevTools/EntryStore.php
 4021d907345a5a4e40f1a6f853995c6f3949fc63e078513b6c3f97e858b3da8b  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Foundation/Bus/PendingDispatch.php
 403150740c4b8ca02747049f1f56e9405d3e42297a9ddf0f490d7e24e3c369fc  ./saurabh-app/vendor/dflydev/dot-access-data/CHANGELOG.md
@@ -1790,7 +1798,6 @@
 44cf496807c91f82bbc8b80d28a36b92482161dad3ab86e28ca624a2ba6fb7cb  ./saurabh-app/vendor/laravel/prompts/src/Themes/Contracts/Scrolling.php
 44d21a8df5d09eb9dbeaa92c7a825dbee8e3be4480e5a144b683b36419f8f4cf  ./saurabh-app/vendor/egulias/email-validator/src/Result/Reason/DomainHyphened.php
 44d58275388ede30d97d1ff458bf6e8fdbeecf20e8e85527a8fdf5ecbd6579eb  ./saurabh-app/vendor/egulias/email-validator/src/Result/SpoofEmail.php
-44eb73447c3a8e8bc5fe05e0b9ea837c266b2d0241b865c24a6b99792d38e8bd  ./build/assets/Actions-Di3RTb-T.js
 44f29c4d7927abfdfcefbc6cc9779c6392212a79a4a1adc266f21d812b2678ec  ./saurabh-app/vendor/symfony/var-dumper/Command/ServerDumpCommand.php
 44f53121405d2cf1eada13ff6e640c08bf30e5bb4f759b24d6ae9a2fa29bbe4b  ./saurabh-app/vendor/symfony/error-handler/Resources/views/traces_text.html.php
 44fcdf2d79bd5f12cfd2c9a5465e993e70a7710239a58c50347e1b7fb2abbdde  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Log/Context/ContextLogProcessor.php
@@ -1846,6 +1853,7 @@
 46e09647447639e1638e07de4baa1ed5e35ff6e40e6723667ad87fb49fc9c9eb  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/ee.php
 46e2927acd8d65a8c626abfa5cef4f2c2b8676590b9e935974154edc17c93a2d  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Cache/RedisLock.php
 471defb279e4ce3dd4da9e7ff3733aa8f1b75b8d89975ab5da84d5204e4bcdc2  ./saurabh-app/vendor/laravel/framework/src/Illuminate/View/Compilers/Concerns/CompilesJson.php
+47232fc164fc3d259c304b5c75b6800d6e8097d90d7364fb5ac2feb5d3491af3  ./saurabh-app/app/Models/CaseStudy.php
 4727903abba49c9840ba9d7eec3936afc935f353fa9f33a46f7cc1620e00ff47  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Routing/RoutingServiceProvider.php
 472aa9df71c593a21d5382d4ed9fe05997543d622da5f833ac443b0bf9f719fd  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Contracts/Support/Jsonable.php
 473315cbcbc429637a8bb8c69e70e7a3dcda25462ab987223b2035caad55345e  ./saurabh-app/vendor/guzzlehttp/guzzle/src/Handler/HostValidator.php
@@ -1870,6 +1878,7 @@
 4847b8e2a2b25ec6acaac8a71df827b7c2182320548401a80ad57ec6e9fbc370  ./saurabh-app/vendor/egulias/email-validator/src/Result/Reason/SpoofEmail.php
 486c0e74e15a445c00595a999072fc8b3dbd7ef65867e4bfbb1d68414d5fb2f5  ./saurabh-app/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/StaticPropertyFetch.php
 486c8f13910a456eee2dd6a1991fa61fc79e757867706cf77888ab693d0250fb  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Console/Events/ScheduledTaskFinished.php
+486d51043b45eb8403d3836747e7dc2a90eb10eaed12f3525f3dc355e35774d6  ./saurabh-app/app/Http/Middleware/RequireAdmin.php
 48815a54b6de7a9476f57e490c248945e8d59766fd4fc0d18e20316265bf80d9  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Foundation/Bootstrap/LoadConfiguration.php
 4899ca8144f10978c3cb3120354927701430c2806d123c06bb0c22be5d64ba04  ./saurabh-app/vendor/egulias/email-validator/src/Result/Reason/DotAtEnd.php
 48aa42bf307f8dd8ffac0f9819b505e86297421d884453da5b8f8d2c1b7ec50a  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/nb.php
@@ -1907,6 +1916,7 @@
 4a276c29188fd3c34b295500dd5d647d67a63be4c9866f450ccf8316679fd701  ./saurabh-app/vendor/psy/psysh/src/Command/WhereamiCommand.php
 4a2a44c8f4ed6e646ea8dcc847de5f6c6163a24ffe2cebebbc2561435c880be0  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Routing/ResponseFactory.php
 4a2b79ac6a783cd532dd4c88ce07a7ca4c9e61a3ed8c92df042532e490629945  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Image/ImageServiceProvider.php
+4a4d5ecb0550aa65182b640c25181510b3f0e9d34faf3f3c1775a81c111285ce  ./saurabh-app/app/Http/Resources/CaseStudyResource.php
 4a641cf2b8dc847d35400ea760f5fe68eb1f9f2317eb2b3732bb8bbc95fedaf5  ./saurabh-app/vendor/symfony/http-foundation/RequestMatcher/AttributesRequestMatcher.php
 4a77b4e0579cff51e6996271b749e9bd73c5cd275bfa17159ebd6a011c7b971d  ./saurabh-app/vendor/symfony/mailer/Transport/Smtp/EsmtpTransport.php
 4a7a35021ec0ab25bef91d1e5465797b136f0ee7b7b30bd48b9082448ded86c2  ./saurabh-app/vendor/symfony/console/Helper/InputAwareHelper.php
@@ -1989,6 +1999,7 @@
 4da8b7caa2b89295ff2b254869c05d6cebec7d60653a016624928706a930a1af  ./saurabh-app/vendor/symfony/http-foundation/ChainRequestMatcher.php
 4db337feeba0c15194d66b290f1dd9d7348d189761013611eae8e1d7a8a4cb0f  ./saurabh-app/vendor/guzzlehttp/psr7/composer.json
 4dbf623d3b8073ba69f634b5e6f6ccbb8cff8264822cea02c2b920d092b94fc9  ./saurabh-app/vendor/symfony/clock/composer.json
+4dc1263e6dd3c57fc3a74689773f076bc206f0d422c8dd696690282884211e98  ./saurabh-app/app/Http/Controllers/PageController.php
 4dc61a1a8ec07529bb2fc68c9c940d946e6a67c25f5e64872a39945f09c632c0  ./saurabh-app/vendor/symfony/http-kernel/Attribute/AsController.php
 4dca89b963dc5ed57436b3e08d0221f3bbfc8e95d5ca5d8eca18ba77e77a5664  ./saurabh-app/vendor/symfony/mailer/Transport/AbstractApiTransport.php
 4dcaabe2f7fd503ba1cd2e809190dcc891453b8abca0ad1a0d962eb9c46ba79f  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/en_IL.php
@@ -2000,6 +2011,7 @@
 4e028b31eb81d392f2cd56ad22effd35fade64c2595d000990551e86ef6088c3  ./saurabh-app/vendor/laravel/prompts/src/Themes/Default/Concerns/RendersSegments.php
 4e1fc62eee791e951486e8d34b2f4d3f8454a9ac790d086d62cb687b594bd288  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/az_IR.php
 4e229fda42e44043a23670920250918be808cd1bcd456b5bb15356cb736cd31f  ./saurabh-app/vendor/doctrine/inflector/src/Rules/Turkish/Inflectible.php
+4e288dbb68e54d9c9865da995aca335acf6608dc13dcc7271fddd2c2743e29c3  ./saurabh-app/app/Http/Controllers/SiteContentController.php
 4e2911a91dd3031b27c8d390764053618fe226a9ce0a40f4ad1c08376948d70c  ./saurabh-app/vendor/symfony/mime/Part/AbstractPart.php
 4e2dc383c26ffb16716d90b6b919d5fb9007ee16188b89eca7508cef28d88757  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Contracts/Validation/Factory.php
 4e325f2d340078a8ce181a082f0bd93a9919a6658d088dc0f2c739696bcb494f  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Contracts/Pagination/CursorPaginator.php
@@ -2085,12 +2097,10 @@
 50f8a6fabf848d20ea42a21e01066dd8a75bd822c8251a45f8939616432424dc  ./saurabh-app/vendor/laravel/framework/config/auth.php
 5112c482ca5e2f7de1c2451d18e0bcf3459929af98dc28ec2ffeaeeb734f72bd  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Cache/Events/CacheMissed.php
 511455c4321630daa60d82e9453523877f80c6acfe7f6721a1d13fb7187f4352  ./saurabh-app/vendor/symfony/translation/Exception/NotFoundResourceException.php
-5119d8fa98499700925baa04d51564a76d4fb1cb6c12493bd2f0b7ac9dad2ddd  ./build/assets/NotFound-DMPepApf.js
 511b3e01f59d34dd68924f4161ecb386b9cda7420fd3769c1e13742e07f17d6f  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/lb.php
 511f8e8c8af4460f891d988f2560d029a8cef6356c76f2c7a6e322cfaf10ca83  ./saurabh-app/vendor/league/flysystem/src/StorageAttributes.php
 5125fa5c4baa14d1fd6e0eb3091ec007bb3760bda9f03f9e603d0dd83a2dcf22  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php
 512851792103c356fb12ff6538dd910c381317faee414cd51e9f78cabb92b020  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Concerns/HasUniqueIds.php
-512c99d95c839aea096e44a3fbf3d30915da1704c48b21699fd63ab5e4132a3f  ./build/assets/Apex-B20G37ov.js
 51515e2e4b632d7b6b36e8950f4c6fc657219b3eee8a52429958b1c9c612177f  ./saurabh-app/vendor/voku/portable-ascii/src/voku/helper/data/x074.php
 515386c199c0cafa32f681845deec9997fdb185cb619a0a0f841cb53a4537f4b  ./saurabh-app/vendor/symfony/var-dumper/Cloner/Data.php
 5178ad1454dc67b9e4942add6cf8d17577fe13680a5793039ce335973b62bcc0  ./saurabh-app/vendor/symfony/http-foundation/AcceptHeaderItem.php
@@ -2151,6 +2161,7 @@
 53ce1da589e822e454dd00e098f9b2ab64b145665da5a724d69c7e0df5ce1f64  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/el_GR.php
 53cf838e3ab8e962fe156bdd07c7a4219ad93cbb7fac54a9dba50b06f317e7f9  ./saurabh-app/vendor/symfony/routing/CompiledRoute.php
 53d1541a77ae086fbd2c7e9b357bb9183d49c564c02b21a79974f4519246258a  ./saurabh-app/vendor/psy/psysh/src/Completion/Source/SourceInterface.php
+53d3435090a4c10724d46c1f50c25c7eb6a1e0aa4b22ba9beee04bd435222b39  ./build/assets/Enquiries-DWoN7R7D.css
 53df5e09d4dff9ea3a390146eabb57336026b080ea2d4df8543a8db59b5fd542  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Session/Console/SessionGarbageCollectCommand.php
 53f9f1fa3ae7912fa6cb3a9756eba73a3cc9976c30638ec153ce226d7a69e113  ./saurabh-app/vendor/symfony/translation/Extractor/AbstractFileExtractor.php
 53fe89c77757adf5bc93cc606f61b6fd9f139139d7bf7b30a5655c5585bd1b34  ./saurabh-app/vendor/ramsey/uuid/src/Codec/StringCodec.php
@@ -2240,6 +2251,7 @@
 56e762e45c7d6d7873c19a5dac018ca43f5f9a881f8cd9100d1d08d0182b9544  ./saurabh-app/vendor/symfony/polyfill-php85/LICENSE
 56e762e45c7d6d7873c19a5dac018ca43f5f9a881f8cd9100d1d08d0182b9544  ./saurabh-app/vendor/symfony/polyfill-php86/LICENSE
 56eeebdc923d3c694f90a44add4d43171715da86f4e86659cce1b4cd00d3f266  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Routing/Events/RouteMatched.php
+56fc1063f1a3d592230ac33f3e0e3cafb78f92cbcbe532f0ef3b1b817c99ec4b  ./saurabh-app/database/migrations/2026_12_14_041820_create_portfolio_galleries.php
 570aa1590b7a0c099943c8251fad0a7db3f3937141a01a869ced5c801ee8fd24  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/brx_IN.php
 57175cba582c6dc52971c13adeda505acec716128560ede5551399ddcf80fe80  ./images/portfolio/business-portraits-2-small.webp
 572c893e9945a5ace506fed68a1e73c2e33ae46195abfcf33344bcccd7da5b40  ./saurabh-app/vendor/nette/utils/src/Utils/Paginator.php
@@ -2276,6 +2288,7 @@
 5880af5e530edd5ed407cc642649669c3852e85054dbc21bb7cc2ea7b157e324  ./saurabh-app/vendor/vlucas/phpdotenv/src/Exception/ValidationException.php
 588ee63511c565bf3efc30765eccf3b0a2bcb77ba764b40a98300a115cffb070  ./saurabh-app/vendor/symfony/http-foundation/composer.json
 589563adf432968249f9030c1a50c7b4c8a9b149a751324b145b12d1367a0941  ./saurabh-app/vendor/symfony/event-dispatcher/Debug/TraceableEventDispatcher.php
+58997b892e10599eeb97b9f1644bea447ef7759e39ec49b2243bd58a627496c9  ./saurabh-app/vendor/composer/autoload_static.php
 589a197ae7354d860382299116d2634858af0476da00abde9ee43f5508be98a1  ./saurabh-app/vendor/laravel/framework/config/cache.php
 58a0a2ab5d9dde8f4a50aa6d129b8af49453320a5443e9f5f9322bc5e1c1af71  ./saurabh-app/vendor/guzzlehttp/guzzle/src/Handler/CurlMultiHandler.php
 58aef6fb9bff6e0d1459129c611a15b5cd09747a839e13a6321e9ee2d72a8218  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/br.php
@@ -2301,6 +2314,7 @@
 59a279e374404e8db38afca8548201d8047956c49e8ebebade6ab99d8a221414  ./saurabh-app/vendor/monolog/monolog/src/Monolog/DateTimeImmutable.php
 59d44f011f9ebac807bff8c39a4d15eb58b402d455080af5ec74b8594e51d8ce  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Foundation/Bus/DispatchesJobs.php
 59ee29b040800e5fe08def6db45061ee955415e20daf2a31576d0c3346b2d59c  ./saurabh-app/vendor/psy/psysh/src/ExecutionLoop/ExecutionLoggingListener.php
+59f3967ed52b4a4cc5164760f5f6de7c67d99f032691824a09338df5e859a912  ./build/assets/Apex-SdZx4s8-.css
 59fbd259a80d234266a65f5e460cc5bf33bfd29e23d19753150a59e859fdc798  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/bho.php
 59fc3d67c8533b0d3d40cda0e2758dbe600a911d55ebfe1dc281fd85c6aa9b22  ./saurabh-app/vendor/symfony/http-kernel/Exception/InvalidMetadataException.php
 59fd94c52a466e2fff88902e4d1a39c2928abc11734842b89be7ae06a8717620  ./saurabh-app/vendor/guzzlehttp/guzzle/src/Handler/EasyHandle.php
@@ -2352,6 +2366,7 @@
 5c026ee81131c7c275c06fbc822bb5c6e32219fd235daeb5d0fb9352c5f34e25  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/sw_TZ.php
 5c041bdcfae40f6b8d7e12338300e1dffd52f377a01a946337e7c857466213d6  ./saurabh-app/vendor/laravel/prompts/src/Concerns/HasInfo.php
 5c0eeea14e900d915180ada4cfca172cb49a2ab015ac223becfd9a099b8adc15  ./saurabh-app/vendor/laravel/framework/src/Illuminate/View/Compilers/Concerns/CompilesUseStatements.php
+5c13966b98e35400a154735df6f6bd94e21449922b99ac4945cb7bd4f8c01b96  ./build/assets/AdminLayout-crvMERRJ.css
 5c1c643f094fd1a29c4f894d1219e82c2817801f31053ab1410ec3f1887437d4  ./saurabh-app/vendor/egulias/email-validator/src/Warning/QuotedString.php
 5c1d58bdff4ddfe1d5565eb2e62ff8da7f5575f28cacd997da8fc6a990c42389  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/ar_SS.php
 5c2220a6a8f7b0186d1855836fb9d18814b7ab77daafde66229f043277743f2b  ./saurabh-app/vendor/guzzlehttp/guzzle/src/Handler/RequestFraming.php
@@ -2472,6 +2487,7 @@
 610acd1480a502be11abe433bf9032302620c51bd0d068d3ddc3f946951dbeec  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/cv_RU.php
 610f31ecca5756d9499ba689d153616dae7725150844897cd63c72f3909c0966  ./saurabh-app/vendor/laravel/framework/src/Illuminate/View/Compilers/Concerns/CompilesComments.php
 6115e5cfa49a32debc00110c53424e91f13d007ad507e9435d29b3adf185f860  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Contracts/Broadcasting/ShouldBeUnique.php
+6125525d6fa5b9328272f93b9d6cece495353d368525048ce75e41d09734ff87  ./saurabh-app/app/Services/GalleryImages.php
 61255e64d82102446526da718a0519042f4a785de278e52b3db3d3693efd0614  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Pagination/PaginationServiceProvider.php
 61263e09b80ecc6574e85b489a6da9935c6c904af66f4540481e63402401d1f5  ./saurabh-app/vendor/psy/psysh/src/TabCompletion/Matcher/AbstractContextAwareMatcher.php
 6129431a8a8420907069b555e1e8b03b2ee914797eb3fc8a11bdd6a825af63a1  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Queue/Events/JobProcessing.php
@@ -2688,6 +2704,7 @@
 69295e27b61fe8549fbe7f11f522ade41c4ea6b8b601e01af6cd20fc671a49db  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Auth/Events/Logout.php
 692e9eb3467d7ea962aa24b26bcca303f6b715f905b45d2955cd2cba01b727f1  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Support/Facades/Context.php
 693363c167422a2799bf125ba1df263bcc944337dd4777a5d5bfec0aee6299bf  ./saurabh-app/vendor/doctrine/inflector/src/Rules/Patterns.php
+693399d8330fda8f52ac492e74192189a826f70c20fbb23f8ee2c24cf0bc2232  ./build/assets/Gallery-C_VZGQK-.js
 694c2fdb62890084f8d204320a7c4cab4ff2c9b49c8b972d43791d93faca23df  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TrimStrings.php
 6954a28005ada5538b7c807a6eb875c5577017f42c0664c1dd8236b7510ce86f  ./saurabh-app/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Clone_.php
 695d12a66bfa9f2a5ae1a4f267ab5e6222e2bf30ebeff3128c42097cc3950e50  ./saurabh-app/vendor/nikic/php-parser/lib/PhpParser/Lexer/TokenEmulator/PropertyTokenEmulator.php
@@ -2733,6 +2750,7 @@
 6aea22c57e47cdfe0db06a2b71913c832cbf2fe21783800ad1d9dd20b058827d  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/dav.php
 6afd3af92b19a02e90a4a424ac084ff6e9a6ddfa758416f91051ae330b8f6fe3  ./saurabh-app/vendor/symfony/mailer/Envelope.php
 6b23804ba8bb7226ab80b5a68dd0b3d1e9291f4b999385c44f60c40c6585628f  ./saurabh-app/vendor/psr/http-client/CHANGELOG.md
+6b434e968c27dae601522be9311fceedce70e3df5e367d78c0b075b7fbd9a34b  ./saurabh-app/app/Http/Middleware/HandleInertiaRequests.php
 6b44faa283b0aa9214035af8aec4599de2f72ad685f1e4df979afd5007b47912  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Foundation/Bus/PendingChain.php
 6b55820c5b6835dab71bd5238dae0b7fde0686635594d4dcc47794f6b6af78fd  ./saurabh-app/vendor/fruitcake/php-cors/src/CorsService.php
 6b728329fc0a25c2e606b61a736e8f6857164e9642541d35c17df953d0914496  ./saurabh-app/vendor/psy/psysh/src/Exception/FatalErrorException.php
@@ -2799,7 +2817,6 @@
 6e000196bdee377997fc6de2790ed2a5ec0e7751bbe1579b16e7713a902243dd  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/InteractsWithSession.php
 6e0c708aa93412c2ce0cfb48b4a9ad2ffd185d50ee9eda5cdeb157b8c3643425  ./saurabh-app/vendor/voku/portable-ascii/src/voku/helper/data/x0ff.php
 6e1cdd912421da04d7e5e2d4de3730aaaa6036cc57b3719757439ccb3256a11d  ./saurabh-app/vendor/symfony/http-kernel/Attribute/ValueResolver.php
-6e1e0d0012faa076fd3cf8a5642d498b429ac0cad9a14f28ec2b1f97ceab7d98  ./saurabh-app/app/Http/Controllers/ContactController.php
 6e220eb4494c0bf146244805783c1e13e43cba29dd18afe8a5d2e4e30492eb31  ./saurabh-app/vendor/vlucas/phpdotenv/LICENSE
 6e231fd94dd3ad56e3bc4ab8b7182d54444d517663f503de20c449767292ddd7  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/fa.php
 6e2895840c602bb2d9d6f03e112ddf6ae220fe8c4673e4897a8fa02e83703698  ./saurabh-app/vendor/symfony/http-foundation/File/Exception/CannotWriteFileException.php
@@ -2815,7 +2832,6 @@
 6e9f18b44d8931fab2810f761674ca1b153525bea7eb6d7f4637dfa5adbe31e6  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/zh.php
 6ea5b715e9ca03f82842d44437a4616e18c42480c1f2886dfffac2f3b96ea75d  ./saurabh-app/vendor/symfony/mime/Encoder/Base64ContentEncoder.php
 6ea6bd81b572a28c62c550fe3f25e6928b64b19369246657af1d224c43845ccc  ./saurabh-app/vendor/league/commonmark/src/Extension/CommonMark/Parser/Inline/CloseBracketParser.php
-6ea72a3727e517158c40228edba57bd58bf1bf21d185a93a691854f172bb7d70  ./build/assets/PortfolioLayout-CJfYsjJj.js
 6ea8e388b9e43738d3f84406f5e43f189da22c5ceb3ec33030d16fc887e49869  ./saurabh-app/vendor/nikic/php-parser/lib/PhpParser/BuilderFactory.php
 6eac167a192622a4f169cda89cda01e9613500a36e351f40578023af88d8f277  ./saurabh-app/vendor/symfony/http-kernel/Debug/ErrorHandlerConfigurator.php
 6ef88d4544392a80a285cb1e694d45e8f54d23c483c8a47265cd5f79dd8fb3e1  ./saurabh-app/vendor/league/uri-interfaces/Contracts/UriComponentInterface.php
@@ -2885,7 +2901,6 @@
 717f4076def380f69744c8e36c5748ce239138d1ea62ac596217653c2f41f41e  ./saurabh-app/vendor/league/commonmark/src/Extension/NormalizeHeadings/NormalizeHeadingsExtension.php
 718d02a093edb2e5e3f6bd9ddf16417b27b66c4af62bee7b8aba64ebebfa6da0  ./saurabh-app/vendor/symfony/polyfill-intl-idn/LICENSE
 719f694f2a3f357fd7b998d262cab8b835507189c3879fd5e5e56d724808badb  ./saurabh-app/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/BinaryOp.php
-71c4ddba3fa8dd9c941905a1220fbf4541c29f7314e9134a92fee30dbe02e31d  ./saurabh-app/app/Http/Middleware/HandleInertiaRequests.php
 71caeb476b89a9ddd3f5d355ca528c3d571b02e875e6ddf9fa157ce4008d8d46  ./saurabh-app/vendor/ramsey/collection/src/Tool/ValueToStringTrait.php
 71d043db751207cbee4b354cb36d8409ccfedc677162acb152deac8375442b1e  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/fr_CH.php
 71d62bbc0a256b6abefe0abf122767293d6e00b79cde8e80cd3a694880e1d956  ./saurabh-app/vendor/symfony/error-handler/Internal/TentativeTypes.php
@@ -2981,6 +2996,7 @@
 750ec30eec039f44a68e13f63cfb9cfaea12fd8c87d7f3c64df93e65f5b4b6ab  ./saurabh-app/vendor/ramsey/collection/src/Map/AbstractTypedMap.php
 752e384b396966fb5c99231b2b736e3a8d86398f66df4b9109d50dd7df4498ba  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Concerns/HasUniqueStringIds.php
 7537cdacd86ecaf17cc74cb78481ee3da0d5071b360bbdb33b1fca989cf6a503  ./saurabh-app/vendor/voku/portable-ascii/src/voku/helper/data/x099.php
+753e0decfdb51ee28eff8640037f819aac6e6e5ad15b8981afc00f08ad483b39  ./saurabh-app/app/Models/GalleryPhoto.php
 754fdb5e4fa1bd624e2394badee28cacb562e73a2234429121987bfbd59d395a  ./saurabh-app/vendor/league/flysystem/src/FilesystemWriter.php
 7559ea9b1a2a07be01dba599a4cea9d82e9f8eac9752a6d03c90b74a8f9ea1b3  ./saurabh-app/vendor/symfony/mime/Part/Multipart/MixedPart.php
 755d7360a04bd1a6fd9029a59dad25d6079e78d9d59b5aecac030479b7590e01  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Cookie/CookieValuePrefix.php
@@ -3051,6 +3067,7 @@
 77d2f4e6281e36ebc5e23878ba6e001fabf087d87fdf2c6e75cb26cd8ad1b1a0  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Console/Scheduling/CacheSchedulingMutex.php
 77f34deb86dc716f835019135215b406ecbb950aa459678043bc6cd9b8731985  ./saurabh-app/vendor/league/commonmark/src/Extension/CommonMark/Parser/Block/ListBlockParser.php
 77f61d0941904fab1425d17de588c1bfbcc4a845386a9222ff47a0026c5ef006  ./saurabh-app/vendor/symfony/console/Exception/InvalidArgumentException.php
+77f7c4d6ff5a89560d98f0f9b2512701a80e176114d7c821e8f4f3de3b58882b  ./build/assets/Login-B37SdoIb.js
 77fbca358320c3404af9082e5dc236bb121e5ebff5759b3d2a19c4e3368a0f49  ./saurabh-app/vendor/psy/psysh/src/Shell.php
 780d3eb1b22152cb51aa90d7d61a822d49a00b6e28e1ab6ddd5be629d3bcfe19  ./saurabh-app/vendor/laravel/prompts/src/Prompt.php
 781b634650265af3f517acd83d7098a493575b2e98a91ef108e86d6c370b7068  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Http/Client/Concerns/DeterminesStatusCode.php
@@ -3138,6 +3155,7 @@
 7b1d03b38bdd8137f575fb0a2dac6bdf619e706c75d084e99fdb1ae2b32d3dac  ./saurabh-app/vendor/nikic/php-parser/lib/PhpParser/PrettyPrinterAbstract.php
 7b2c7bf0b45837ae086d87a7c037390de5264b6ace7d772fea32685e5053d410  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Hashing/AbstractHasher.php
 7b3af5251390ce9b678c4ec9332eac3109ea5d40ddc197773390927f8a15ad7c  ./saurabh-app/vendor/nette/schema/src/Schema/Elements/TupleType.php
+7b4b30ad55982762c7c3289ec1242e4f24ebea0f0138c15457a63e03223e9f03  ./build/assets/StudyEditor-B0EHoK__.js
 7b4b9738c2d3043f58073691816706d025586bcbb3686796d43e29b94fc2c5ec  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Routing/UrlGenerator.php
 7b4f9149597fbae2ce689bc9317d1869e17f1b3fa5f01c289998c108f8c37cf7  ./saurabh-app/vendor/laravel/framework/LICENSE.md
 7b4f9149597fbae2ce689bc9317d1869e17f1b3fa5f01c289998c108f8c37cf7  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Auth/LICENSE.md
@@ -3227,6 +3245,7 @@
 7dd351b49189e274c8f5934df8387ad88c6d7e5d392d7f5308c014d789c36b4c  ./saurabh-app/vendor/vlucas/phpdotenv/src/Repository/Adapter/ReplacingWriter.php
 7dd9cecd99823003373c4b2085e47b2e84e6ace0c312cea17ef1f4ddd63bb847  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Foundation/Exceptions/views/403.blade.php
 7de97be3b653016783c1885af79cc790822652ce25d350e30d83f5b71ba8665c  ./saurabh-app/vendor/monolog/monolog/src/Monolog/Handler/ProcessableHandlerTrait.php
+7df57a02847d84f2b65d9bd7f831719e3a0ebf8a763c59dbdfb9ae8fb9a9a14d  ./build/assets/About-BhQAEPfl.js
 7dff4440eb7277d89698a2c27510b03878e43b0559d7fce638f7625416cb68a0  ./saurabh-app/vendor/ramsey/uuid/src/Uuid.php
 7e128488f25860e0ba442f642124849d04f2b47c351eafbd1112ac41391deb44  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Concerns/HasDefaultAttributes.php
 7e17273837f32e548bb67ff7468401110ae7d336f867387ed0e7f5c8c990c350  ./saurabh-app/vendor/symfony/console/Helper/ProcessHelper.php
@@ -3298,7 +3317,6 @@
 8034e902b60f6ef42666287dfe84a3cb067be5753d86d569aebd13830ccefe6f  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/ar_TD.php
 804a50e6fddbd347ef2e58ce1e517bb9b5c0e6e85f3e180aa737a309efa275eb  ./saurabh-app/vendor/symfony/process/Exception/InvalidArgumentException.php
 806679ee332545fa2d7cd14e7c52ab5fb299af56d4d215336229caa664fa5ba9  ./saurabh-app/vendor/nikic/php-parser/lib/PhpParser/Node/DeclareItem.php
-80738c4b9959c913a5f9025fe6237e4e3e7b50f641f2ef2dd0aa77fa0c041d4d  ./build/assets/arrow-right-CsW9-K3K.js
 8083460ace4ce0de8818e530fa8aa01ed36bc08533fec2d13ffa1f732a1c1177  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/fr_CM.php
 8086ba67dadce5ec631f58417acb8704ca10d31b7e79070644a0703526e326cd  ./saurabh-app/vendor/league/commonmark/src/Extension/TableOfContents/TableOfContentsPlaceholderParser.php
 80893a082a3d42aee7edfc9deeb1ebccbcb693ceac5d6ad49996164e4ae43c00  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/fr_BE.php
@@ -3368,6 +3386,7 @@
 82144e83745b10ff2676b3e8ec2c1e33f35de56edd98b317afc330058a92ca34  ./saurabh-app/vendor/inertiajs/inertia-laravel/src/Middleware/EnsureGetOnRedirect.php
 821aaf3a6385dac7eba84761427dc96eef52fed15a1aacf176843a6002a9e5e5  ./saurabh-app/vendor/symfony/event-dispatcher/Attribute/AsEventListener.php
 82221a41e9b8972ed604744fcc3deb08d8088ff8a60ce1fc8433dcaebcecdcd1  ./saurabh-app/vendor/psy/psysh/src/CodeCleaner/ReturnTypePass.php
+825f9b772c5e3940ea539301ad98188926d1c06d2b236f3fd50592c4f5e56153  ./build/assets/plus-Cwx97y1x.js
 8265f37d7cbe75ff90044fe2505b9f7b91efdb9ed3b2a0e0c89b0d8304e40b81  ./saurabh-app/vendor/league/commonmark/src/Parser/Block/BlockContinueParserWithInlinesInterface.php
 8270b787efa507721636e378057192c646750182a2ab8085148ea09b24ce4fa2  ./saurabh-app/vendor/symfony/error-handler/Resources/assets/images/symfony-ghost.svg.php
 828003d23dc1f5bce273d0989d9e138728511c94631e1fbb9fc4f4dc5f3df204  ./saurabh-app/vendor/monolog/monolog/src/Monolog/Handler/SyslogHandler.php
@@ -3474,7 +3493,7 @@
 86a4adfc7f58582fd18b3d064d10fa1d75994aedddc93f0b1e77a835c6d135bc  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Cache/DatabaseStore.php
 86ba4891c8b38e4aec48e0f81f7a6d0151fcbd941893e73dd17f1767584c6a4e  ./saurabh-app/vendor/laravel/framework/src/Illuminate/JsonSchema/Rules/MatchesEnum.php
 86ba7e74920661293bad36134f89a5c667eee48759bed1530383841e25bfd255  ./saurabh-app/vendor/league/flysystem/src/UnableToGeneratePublicUrl.php
-86c47b76a70e8d0d6ce785fd441b71e4218f4e0361d42632856adf3ec38560e1  ./build/assets/Gallery-CBdTxZv3.css
+86c47b76a70e8d0d6ce785fd441b71e4218f4e0361d42632856adf3ec38560e1  ./build/assets/PhotoViewer-CBdTxZv3.css
 86c4a4f38a60fece7f476861d74dd814eceb75066cb4093983c0cb6d445af22d  ./saurabh-app/vendor/voku/portable-ascii/src/voku/helper/data/x06e.php
 86d2acc2619dbbab0e62149b43f264ba9e804bbc520f02a53073d9960ec1c7f9  ./saurabh-app/vendor/nikic/php-parser/lib/PhpParser/PhpVersion.php
 86d7862e6251be2d281c05d2bf149c7fe48ae980aac3b27e3a7af67b8e2fb649  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Image/Transformations/Orient.php
@@ -3493,6 +3512,7 @@
 876d84cbe74356b6ccd157e4d73a1d909ae90ab5fbf72577ac3157410bf82b15  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Contracts/Bus/Dispatcher.php
 87718f20e5197fd2e071efbb3e2c99fd9ab13ac7d2cb1f98bb1e111e369533a7  ./images/portfolio/fashion-3-small.webp
 877cc6aa9841e1dc9cd89e37af0d910653f59f4dfbe0b9cd1d42980d35737aa6  ./saurabh-app/vendor/league/commonmark/src/Extension/CommonMark/Renderer/Block/HtmlBlockRenderer.php
+877d2e4a8c5a2b6ba61f4cb65a4844ffc4c3c9384333a2075850d47dc38ac7a5  ./saurabh-app/app/Http/Resources/PhotoResource.php
 877d806316ac90a9a032453a9fb69e7842c1279627aeb50a59a24084adf3cbe4  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/MigrateCommand.php
 87876e649c24420a2aeac023e15b422d198cbcf770cd94f8e3bb33aff0aaefea  ./saurabh-app/vendor/psy/psysh/src/Completion/Source/MatcherAdapterSource.php
 878824c067b3b131bf6327bb6c71508c8b3418b554ad19682a49d74758adf30b  ./saurabh-app/vendor/inertiajs/inertia-laravel/src/Testing/TestResponseMacros.php
@@ -3505,6 +3525,7 @@
 87adb4d7a0e26413e9909a34a0e6469d00f60c4477e1bc0fb48984d13e29f70c  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Foundation/Console/stubs/api-routes.stub
 87b5e2fb1755a0f69c3791494a5921c13a62aa355e344ce724e503a92862b156  ./saurabh-app/vendor/laravel/prompts/src/Themes/Default/ClearRenderer.php
 87b778c3deed86ec104ac5a311a2bdb745cdb6e76a068c178caef0f873395334  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Broadcasting/Broadcasters/UsePusherChannelConventions.php
+87b856c6ef061d2d26042ded2fedbf66e78bda3332cdce9ff5af32c11cc59720  ./saurabh-app/database/migrations/2026_12_14_041819_add_is_admin_to_users_table.php
 87b96945d318c49613e82db7b218e7cecb141c3e1f7688ae3dc1065022d2aa89  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Auth/Listeners/SendEmailVerificationNotification.php
 87bd890dee4d153cd793ec4ec426763a83168b1193657288412f21b6b34477cf  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/bs_Latn.php
 87c45e4469b0ab8786c0cbbc129ff14f05cc1dea13a11f83014d36be1840ade7  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/tk_TM.php
@@ -3522,6 +3543,7 @@
 8861935f9d1ed234f29affea6112de183f385441d3c702c7e74e2d1e7c23be69  ./saurabh-app/vendor/inertiajs/inertia-laravel/src/DefersProps.php
 88706eac6ee9a8c79b6d7e3770b65ad2d23cd1c06728a70b1856ff4627be8934  ./saurabh-app/vendor/symfony/polyfill-php82/README.md
 8872a5d3fcdd18bcd335f2c5170b6ff9a33e98465356ec1eeb002deae5899858  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/gu.php
+88803a0a352749eda2e877fc0ae913ef9927f77d9aea9d3a2d17153e80145161  ./saurabh-app/app/Http/Controllers/AdminController.php
 88a14d2bd24a0297c2f0b0076e8f73bafa8dcb25bd3534197b8d81fadf899229  ./saurabh-app/vendor/symfony/mime/MimeTypesInterface.php
 88a2a8aa1b5fa78bc539c7fc737a7d6d72f7d0c3881e1f9f8667f3dfec631d28  ./saurabh-app/vendor/symfony/http-foundation/Test/Constraint/ResponseHasHeader.php
 88a31ab4ddd114a3ed5d4bb1311fc802d7e908c729856504fa11c76b0bcfc54d  ./saurabh-app/vendor/nikic/php-parser/lib/PhpParser/Lexer/TokenEmulator/EnumTokenEmulator.php
@@ -3549,6 +3571,7 @@
 89ae582222a4bd71db633510f44618c54b346742c2b9d51055c7a01d91aff32c  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/nnh.php
 89b898d5c0cbae89bbddd1945bb3df6956c0d9569141065cae92d888b0d91bd7  ./saurabh-app/vendor/psy/psysh/src/Readline/Hoa/EventException.php
 89bd7a1e30768f99144f54e0797b731a47bf0a3730acc30555a5c16935e1e0d4  ./saurabh-app/vendor/voku/portable-ascii/src/voku/helper/data/x084.php
+89c31b388de62d284877a506dee9eb69d78934c87e86d8358845a7d4f5f6dbf8  ./saurabh-app/routes/web.php
 89c65ac27238876b9700847a87cfb332bde308924c7b34bc8fa4e7afb13aa761  ./saurabh-app/vendor/vlucas/phpdotenv/src/Exception/InvalidEncodingException.php
 89d6ab2f9b288e931fa641b946f6b7d9fbaa41f417e4c4e59385ce63c03bde85  ./saurabh-app/vendor/voku/portable-ascii/src/voku/helper/data/x053.php
 8a08db6e116c93e16aa0da7f73d08bbb329b049ce28ab86074e56a134fa680b3  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Database/Schema/Grammars/SQLiteGrammar.php
@@ -3683,6 +3706,7 @@
 8ea44b8175a5acddfef26661e590ed945103920bded1192f25a2b49ed29336b2  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Foundation/Console/ConfigPublishCommand.php
 8ea5267b1ee6de3d293b204e3870818ea7d9a84e6055f9ca8fb39661ddccffd9  ./saurabh-app/vendor/league/flysystem/src/PathPrefixer.php
 8eb06980edb8324d69c97ef652e8597b05565e7c32ef63636b9db33a3bc56315  ./saurabh-app/vendor/symfony/mailer/Exception/UnexpectedResponseException.php
+8ec5748db938d4f759c25276d8b075be64417062a2494c5a8e97d49122047b00  ./build/assets/PortfolioLayout-DyC6W4ix.js
 8ec94ec4070b0dead53da8b5f7cc880d516feb2e3f8ecea81e3d25c75f9bb88a  ./saurabh-app/vendor/symfony/uid/README.md
 8ed11ee79aba77ab0138552d7c5ea2439056f20a241d9167ce8053843433508d  ./images/portfolio/interiors-2.webp
 8eedb6f07166d3fa163481b31917a7ae92c39c196801ac64f978e0ccbe052aab  ./saurabh-app/vendor/voku/portable-ascii/src/voku/helper/data/x067.php
@@ -3692,6 +3716,7 @@
 8f42a07bdec25f44bcf88ae50c5a031361367dead42dac47070c7fcc26068c93  ./saurabh-app/vendor/league/commonmark/src/Extension/Highlight/MarkDelimiterProcessor.php
 8f48f32bce261ffb2f356d0bf689ec479ad9a3a22b535ad62ae7974fa9bf5641  ./saurabh-app/vendor/league/commonmark/src/Extension/Footnote/Renderer/FootnoteContainerRenderer.php
 8f4aca6c363b7d6eb96f424a2306f5914d29d5c09f8dbd4e52e313125800b005  ./saurabh-app/vendor/league/commonmark/src/Extension/DescriptionList/Renderer/DescriptionRenderer.php
+8f511b4f08983f92ddaf9c1524031ccc883600d0298968995b883492bb2bf566  ./saurabh-app/database/factories/ContactMessageFactory.php
 8f76d62cbeb57f77955f6e2fd7317490ef752127b91d904934dd0f582fb73af7  ./saurabh-app/vendor/symfony/var-dumper/Caster/ExceptionCaster.php
 8f7a103ff036ce07984a6b8112a25efbe1b8504244421ab710f0436b6d95e88b  ./saurabh-app/vendor/symfony/polyfill-php83/bootstrap81.php
 8f81a6817abec93be2b95f6e65647a0f2a4c42ced597fa7819df33fbf1cfa3ce  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Session/EncryptedStore.php
@@ -3700,6 +3725,7 @@
 8f9aa973ee39cb51217f8f5bdd8990039e30780e894c444095ea47b2a4fd4bee  ./saurabh-app/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Cast/Unset_.php
 8fa3f0fcbbc477a37ab80385ae97d824be099c95f88210db5ec689bc6274ba44  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Foundation/Exceptions/views/404.blade.php
 8fa84fcb287095b60727609d499b60a4166f3f50d8fb368b1792b3ee20b23b25  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Queue/Console/RetryBatchCommand.php
+8fc43d27b1ef3fc48d2b9ee4f93af549232f5d97ccd94467a4ef80a3b810770e  ./build/assets/arrow-down-CBtOE_IH.js
 8fd34d12e6da54e1e231934db17e18cb47492e5f499c39f8ab17cb1991aa3d8c  ./saurabh-app/vendor/doctrine/inflector/src/Rules/Turkish/InflectorFactory.php
 8fd6faa3617dbc62798a4d8b14bd778a35addc49c7753b2886635ebbcaa095d3  ./saurabh-app/vendor/guzzlehttp/guzzle/src/Env.php
 8fdf5cb56ec0a8021db5b090b981fff9250ced89dc2c8bfbaee0fe80b5b644a8  ./saurabh-app/vendor/symfony/polyfill-intl-normalizer/Resources/unidata/compatibilityDecomposition.php
@@ -3728,6 +3754,7 @@
 9145761618fc5a672a91f12c0874e2168fae17e326251be255d3f5bfe485a34e  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/am.php
 9145ea8c6729182f5648563c14bf80485de4aeb3d36dd357c3bc9d2dd4912849  ./saurabh-app/vendor/symfony/routing/Loader/Configurator/Traits/GlobResourceTrait.php
 91498cbef8d66a0494651fc143ec5aa7f9288149aa138ad9e6cf8a6be16c9c40  ./saurabh-app/vendor/inertiajs/inertia-laravel/src/ResolvesCallables.php
+915a4076e548267894f41e2af24214e06bb4591283470e646d82bd606cf2e4c0  ./build/assets/motion-B4YaaZ4y.js
 915e8e97e8d2d324c9311d2155b7bf5c5770a0df22d5973496be06ea2b9b95e8  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Auth/Events/Authenticated.php
 9166c79c2e63e39572b1d3ceab6ec4d16794f5f208fca0ec30ec3459138d7ee2  ./saurabh-app/vendor/symfony/service-contracts/ServiceSubscriberInterface.php
 9177ea69a962e873cfb6e1cd060085c21e7bd3f6044330b146de75f6182862ab  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/az_Cyrl.php
@@ -3792,6 +3819,7 @@
 93dc1a7cf42b269aed79e3a48e7eaf19583fc307f2288a165b728b3a2e542b25  ./saurabh-app/vendor/symfony/css-selector/XPath/Extension/ExtensionInterface.php
 93e075cd13e7c95047ef83bb9c45b778746ad626a3b0003bc9d28015f609cfc3  ./saurabh-app/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/AssignOp/BitwiseXor.php
 93e51de4045fece85d20ca466f11665a4d5f90b737d5d8c95da1cf414598b64a  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Support/UriQueryString.php
+93ef0709400213f2b033f57b0fe83cb8c920db16fd53f3a3589e44c17b5105dd  ./build/assets/Content-C9gLNVAk.js
 93f8a59abd31cc484e39e44ac1284b28938322f2ada4e4f3036834d0ed29e3bf  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Attributes/Connection.php
 93fa7abfeff4c79d3fd8ca6e99ba513fe079dc72f5a29e0c9c520b66c1f12d8b  ./saurabh-app/vendor/symfony/css-selector/Parser/Handler/NumberHandler.php
 940db9e078810d3dae379c1da75e0c296f3ef0dd2aacea9e68d06a8f06ea1da6  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Foundation/Console/RouteClearCommand.php
@@ -3871,7 +3899,6 @@
 963cf7bb9f293f72a6450e1d08c8338627c9af82e9a8929468abc9deacedeb9c  ./saurabh-app/vendor/nette/utils/src/Utils/Process.php
 9642c41a60ef04670d7b513804bb99be00ba8fbe2a4cb67e2d667200d0d00e3d  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Contracts/Events/ShouldHandleEventsAfterCommit.php
 9643ed4bf0d2628810dbf30c81ed2303ecff9e33bc6491147f79be6f6ea3021b  ./saurabh-app/vendor/guzzlehttp/guzzle/src/Cookie/CookieJar.php
-964c1afe61f0e1366fd72eee96eb9ee72816cb5a98157abca8de1f35ddf570ac  ./saurabh-app/bootstrap/app.php
 96528cb35f082daf3ac83e5a2bcfb347856dc68e3e0be54aff2f38f3562db44d  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Container/Attributes/CurrentUser.php
 965bfa48857ffd49bb5f444a132bee332051a7e745f8f33e237a72835a4b085e  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Foundation/resources/exceptions/renderer/scripts.js
 966004b2b86124025ba983b8ab5429408b551c07c6a96ddedfeaf748ef388448  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Support/AggregateServiceProvider.php
@@ -3887,6 +3914,7 @@
 96a44727e5d266b7a0154b949e63c6847837d579af045a3ecd5ac6848b829fab  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/ta_IN.php
 96afd231b802755f5df33a3544f9bf69e3c678e0affd0e5a2db098f708ad92cf  ./saurabh-app/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/ConstFetch.php
 96b4a3ba0732a97bc184996e6260db4a2a0b6af6702682a6dd1da3f629b2a0f0  ./saurabh-app/vendor/voku/portable-ascii/README.md
+96c02058517c72339363a7155042e39bf4cc201e14ade59ac559c79996f2d441  ./build/assets/InquiryForm-O6IOygVT.js
 96cd614e409c84c233e002c69c9a1e0f92a236cc1fc3beff2c68f926ac2d82bf  ./saurabh-app/vendor/league/commonmark/README.md
 96da0702b23ff063c97f3943df9e0372be9ebf3fd653ee0033ec59c5eb5e9c70  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Concerns/HasEvents.php
 96defd8bffd05ebdf7502aa167450a3ed6e6e3d0c9857c16830f26c8fd4aaea0  ./saurabh-app/vendor/laravel/framework/src/Illuminate/View/Middleware/ShareErrorsFromSession.php
@@ -3936,6 +3964,7 @@
 98d006d6621eda75d04fe7956b1019f2bebbd1b7015f7ef6764e4a17aeea944a  ./saurabh-app/vendor/egulias/email-validator/src/EmailLexer.php
 98d463b9e6cdc9300810a7117b3ab0bc01fe99481689347dc9613b9834f771d7  ./saurabh-app/vendor/symfony/event-dispatcher-contracts/ListenerIntrospectionInterface.php
 98d5523c206515edcc63912f6eaa516f163866a4405d7eb14e0a8a06292709fc  ./saurabh-app/vendor/symfony/mailer/Transport/FailoverTransport.php
+98dea0feb072ac7aac39963c41f30c1e4d9c7b15b3001fa5cdbedbc0682ca9c2  ./build/assets/PortfolioLayout-Ds9lmWIT.css
 98eb3a8e8c9705271168e225b1ee23e0b47bacfd268a05f8029988eed882f1f7  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Foundation/Console/stubs/test.stub
 98ec56d22d063dfcba715e6ebc66ef958af63d024b4707b737163b9f86e5c330  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Contracts/Hashing/Hasher.php
 98ef574414b99a43cb3dabb1ec50f3edcdca24b6b7717f00333d4d0af4fa0820  ./saurabh-app/vendor/league/commonmark/src/Event/DocumentPreParsedEvent.php
@@ -4012,6 +4041,7 @@
 9c05da875962679d5ce26f61bd67cfb77fe38d37c49696daf7c835e7d6e6839e  ./saurabh-app/vendor/league/uri-interfaces/Contracts/DataPathInterface.php
 9c06f9e66081f29d81d43ba9414870dd3e5d269aab9259151e9f272e16abb4eb  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Image/Drivers/ImagickDriver.php
 9c0ae591e8084fb62333d827440da0240eb9991cbf7ca8199768008c180bbc48  ./saurabh-app/vendor/psy/psysh/src/Readline/Hoa/ConsoleWindow.php
+9c1488b829e230c421b37ff160cb25a175959c09521e9d9638948ea283e2aa4a  ./build/assets/Enquiries-vkooSkPw.js
 9c1c089a0f75f3ce18663bd741592e31592fefdbec218ab9ed0342eb4d39da75  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Console/ConfirmableTrait.php
 9c1f38c5ebf8e4fd82a4bbb84980d14664d80e3ea2495a7c3b7a48d193c080e5  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Foundation/Console/PackageDiscoverCommand.php
 9c2fbbc384bb735e36af383adde3e41dce53efa81f56922cf01300f6d0579ce4  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/en_NZ.php
@@ -4026,6 +4056,7 @@
 9c6f7f3d2f36a7d57d012d5eadf63bdfb26cae0da5b0ae836c68fc0b806f908b  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/ln_CD.php
 9c72ca5b1d69cb8e090448286942e21af5e0f0cb87033c035edcbe9a0ddeeff2  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Contracts/Validation/ImplicitRule.php
 9c84574c3fea17dcae1008766bd55b9e8df8d85382903425591dc3898277ffb7  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Queue/Jobs/SqsJob.php
+9c89a594b65c7362ffe2cbecdbeb2dd8c52beb0388a50e553113434cee1b9736  ./build/assets/Dashboard-Bl-o6atW.js
 9c8ebc1487bc8cd2a74d1225732e61b8192ac9773a9ce6424a87ae32d6a75433  ./saurabh-app/vendor/symfony/css-selector/Parser/Shortcut/HashParser.php
 9c9328b79b06294e6bd959c828bdaefae2dfee48be8fa13f7b89c496bb20d493  ./saurabh-app/vendor/symfony/mime/Header/HeaderInterface.php
 9ca58480bc225885b5e1d7cf8e66c1a7e6afe82e2a5128541d3a70cbb887323d  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/crh_UA.php
@@ -4127,11 +4158,13 @@ a070a1c1de47ad06b96a7dbfd43ed0031500388d06158802c84457be7054436b  ./saurabh-app/
 a0a5b4316ca5d0081bf571b092137dc9e2378a0843a06ee035cf23e432bd786f  ./saurabh-app/vendor/symfony/mime/Encoder/AddressEncoderInterface.php
 a0a93b32a11b842ff4ea3e540f807704e0e3c19a268a41cc242eea077790040a  ./saurabh-app/vendor/league/commonmark/src/Extension/FrontMatter/Listener/FrontMatterPostRenderListener.php
 a0b02935e707dfee02cc50f010bda684c1c80e98d367216ecf7fb7ad2700b196  ./saurabh-app/vendor/symfony/translation/Exception/RuntimeException.php
+a0b02f9ee1b9458b93643d1f107a68da534190020e9d54acd4932137f049e536  ./build/assets/NotFound-Cs9nGIgS.js
 a0b2441d701f4fcca5fd8d4600d653bcabe7e0dc80820e680c06fa8f2fb02c0b  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/bez.php
 a0b30245f440cca2e8f73cf71c56efc687597048546676ab1004f3d6fc874e64  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/WithoutExceptionHandlingHandler.php
 a0bf80a9ca5d7b44aeafe8f6abd2368e0c4f116e6305259568e0d177ba7fd285  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Foundation/Cloud/SocketHandler.php
 a0bfec75dc1489497488ec5fcc76c7d87a68c3c91b72a6d6d2b03444b5b2e4e4  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/my_MM.php
 a0c6170b134303fc2019497188cec86f562d3dd53e38d3ff3090a6f083613545  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Concerns/QueriesRelationships.php
+a0d479c2789ce73a0498712768a7798b7e3e2e89d3d449453a823238568137fd  ./saurabh-app/database/migrations/2026_12_14_043935_add_enquiry_status_to_contact_messages_table.php
 a0e1e7ed8fb3c49ae4b653db1e4cf33f723ae7f4e58cbc76753d8484149d5945  ./saurabh-app/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/BinaryOp/Equal.php
 a0ead038cde3b2ba8c1e2bbaf87b222fc4a81d5900f09dcc730e81f3900025cc  ./saurabh-app/vendor/guzzlehttp/psr7/src/AppendStream.php
 a0eb9efe65593772daaf7418147e2cf4f2045f9edd91049c11b1a41987583c07  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Http/FileHelpers.php
@@ -4150,6 +4183,7 @@ a16e07d8aa4880f13f38cd889fc95fe283d211f0ff25dab9a73ffbf5c70034fa  ./saurabh-app/
 a17fa3645035bb2b01e8caf9e396b4b6e41e58f04b1580d0d376208c7b2f9292  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Auth/Notifications/ResetPassword.php
 a182980caf31ee0bc1f4cb293878e0d7715ee773534e6f32d696a1af349ad0f1  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/teo.php
 a186a145e649eeee9dade5d32bddfbb264d0afe0dc9c61c9a2c1e908cd367d1b  ./saurabh-app/vendor/egulias/email-validator/src/Result/Reason/ConsecutiveDot.php
+a186cfa610aecd5608c4ba4a668508ed90d810e8cabf95cee15436fc8774907c  ./saurabh-app/app/Http/Controllers/ContactController.php
 a19a08fde1544aa48a21bb9d3d864a102764338a1b93eb30569e8e5bfde85853  ./saurabh-app/vendor/league/commonmark/src/Parser/Inline/InlineParserInterface.php
 a1af5672e28ed77e7eed615ee2009d98305fc51f55da022563021b7dd7494f01  ./saurabh-app/vendor/league/commonmark/src/Node/Inline/Text.php
 a1c6263f6b25fdc08a9710d7ac96d65990c8e67206e9f31d26a19117ba3464eb  ./saurabh-app/vendor/symfony/mime/Crypto/SMimeEncrypter.php
@@ -4303,7 +4337,6 @@ a6fa8a69cd3350655ef48b4be2c5b29b93d5af9d0b1439089c8e529e530e76bc  ./saurabh-app/
 a72eaaf8bd46df9d6697e0b44262bd66983c18f113ac5359e7fbc9e6e7546235  ./saurabh-app/vendor/league/commonmark/src/Parser/InlineParserEngineInterface.php
 a741bc95112fc405d13986e3aaaefa69a8c2a34330b74ded8b119a2bb0625632  ./saurabh-app/vendor/symfony/console/Helper/Helper.php
 a741f4b447665dbda732ece5c376ecbf16021d517067f8305d1524bf4a3c072a  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Routing/Controller.php
-a7517ba0e0630f1c657470e3d6f03e5e250f3e270c712f9d53aba1bc56df6a1b  ./saurabh-app/vendor/composer/installed.php
 a7551cf0affd96716bb58629ab8b644381a01312873dea96a498899f3fa7f1d0  ./saurabh-app/vendor/symfony/http-kernel/Controller/ArgumentResolver/RequestPayloadValueResolver.php
 a756bbecaebde5cf96c4f9cdafdf1bc16331ba4d5ad641191bab500c58343239  ./saurabh-app/vendor/laravel/framework/config/queue.php
 a7743b54d1366d9701c2b1cc936dbc208c7f42c45b2faf3db31cfc231821ef25  ./saurabh-app/vendor/laravel/serializable-closure/src/Support/ClosureStream.php
@@ -4313,12 +4346,14 @@ a798a25c3c1caad3043cd9ca02601effd07d518ed07ea93603d1b8f034c2b181  ./saurabh-app/
 a7a163aa1f98a0ae4cd2135905b6852e29a850beb4296aa72c44c37d22832135  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Notifications/HasDatabaseNotifications.php
 a7a2aa90676e24b1115a10f42aad0b7da37f2957dbc99071725f9548100838ed  ./saurabh-app/vendor/vlucas/phpdotenv/src/Parser/Entry.php
 a7b037d70ba4a2674986057f8c391f39c7ed430c531a376d481d161980a74fd6  ./saurabh-app/vendor/voku/portable-ascii/src/voku/helper/data/x0ce.php
+a7f7b385b41c2d0f91a632c90d25c1bf6449e4d5de18e482f4c6bd706b1a5d99  ./saurabh-app/database/migrations/2026_12_14_134952_add_introductions_to_portfolio_galleries.php
 a7fb32d219dc31d0376e6cf25fcd8afceef9e4206055eac8ac89e979cbb3d6c9  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/sr_Cyrl_BA.php
 a80dfcfde9c50dca4cbb1d2ea92d432fb5298c7f851f9bacad2823ec1310d018  ./saurabh-app/vendor/doctrine/inflector/src/Rules/Esperanto/Uninflected.php
 a8158dc98a36e7d6cd412502fc3e1cbfcd5acfdbe796e75b728cd1f89c43c8b3  ./saurabh-app/vendor/symfony/http-foundation/RequestMatcher/HostRequestMatcher.php
 a8231dc7b1fe712c836550b3b9e66e8196155de576079d1f03755e91c593f932  ./saurabh-app/vendor/symfony/mime/Header/UnstructuredHeader.php
 a82c56ae70bd7413b5c846ad7ad30aa91447d5dc4948355fed5bdfe09e8f7cc0  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Traits/TogglableDetection.php
 a8439f8152acb5fb70248d7b7ed4f15f2948a2d7c4e4b8c1f26654e108590680  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/ak.php
+a84807ae209afaa0ddcd5d7b48b9baaee3fe2fbd3e4f63075b863698efac74d3  ./saurabh-app/vendor/composer/installed.php
 a84aa35fb9626e70698dd18487ffc713d90bf8d14e30030694c243914ab84870  ./saurabh-app/config/portfolio.php
 a84e881ee83809633df103e094ba41a5904df88f5898d04fd3979cb48e2db1e8  ./saurabh-app/vendor/league/config/src/Exception/UnknownOptionException.php
 a8528459715886078ae79d1c4649663ac5feaf0b82538fca2ead6e004e7feaf7  ./saurabh-app/vendor/league/commonmark/src/Node/Node.php
@@ -4616,7 +4651,6 @@ afea73e2aa8103ce2f3ffdca317c7ab7d2c057065e5d7aaa589bf592e4155534  ./saurabh-app/
 afeff7a5643e7d4abdc957d0b7ddc206fdc76eca8e14342cf288f040636bfde7  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/pa_Guru.php
 aff81c685a6c9247a0e38b49fccbcbf4f3d22e28303e75a64dc842039b8ed833  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Foundation/Exceptions/Renderer/Renderer.php
 b0054f6ff0ce2eab047cd5c4cfe0784f94c748e878573b8b3818283650f2137a  ./saurabh-app/vendor/symfony/polyfill-php83/Resources/stubs/SQLite3Exception.php
-b02774d4971d58a5917365859c9a4a90e4ffdfaba898dc67992bd9b61ec1950f  ./saurabh-app/app/Http/Controllers/PageController.php
 b02932126bff2c0e268e3fdfa6f2a5f5de06a338a4e607e9fa9025bf461ac8e3  ./saurabh-app/vendor/voku/portable-ascii/src/voku/helper/data/x059.php
 b02a50d0c349141b108d44cf01f05f94c9d364c175b9a8cf40002331dab73961  ./saurabh-app/vendor/laravel/prompts/src/Concerns/Erase.php
 b02c86ef11798e63f4d558304caf097859afe7ef2f1c5cf40f3effa59b516298  ./saurabh-app/vendor/symfony/mime/Encoder/Base64Encoder.php
@@ -4656,12 +4690,14 @@ b16f9ed99e1ea7bad346e03bdab6e0347ff990bb2ee677da1a69412959f9f571  ./saurabh-app/
 b17862f25269f0cbf49ae4151b2f6671924d9c141c89e36fc1e704f9de601fac  ./saurabh-app/vendor/voku/portable-ascii/src/voku/helper/data/x013.php
 b1817e5d20b871ce642e39a0cd5aad015603b609f03563199ec82ef163574d07  ./saurabh-app/vendor/symfony/http-kernel/Fragment/AbstractSurrogateFragmentRenderer.php
 b18697975cdfdd4dcbd00461e772fea6fb05222ec0fc58e5a749f7eb7b1fe3d4  ./saurabh-app/vendor/league/mime-type-detection/composer.json
+b199b5623c4c04a3b0a96e712bb591e44455ae833b5e013207f07b414f5b42c1  ./build/assets/NewCollection-CyKUw50H.js
 b19b54074a2159f77c668612b6ae89ddbc8c55792d8110cb54f587e98249057f  ./saurabh-app/vendor/league/flysystem/src/UnableToMountFilesystem.php
 b1aae0cc78e38d4a515698c0541097c45bb2ea859aaace53f1c687c6beffe7cb  ./saurabh-app/vendor/psy/psysh/src/Readline/Interactive/Actions/InsertQuoteAction.php
 b1ae73dc6e07502e514cdfc6b1733519698d711176e1575efada12e68c010185  ./saurabh-app/vendor/league/uri/UriTemplate.php
 b1baf8eca7e698fb76b847bbc33117ef20ad5e9495860cf5f2d134b429de26d5  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Collections/Enumerable.php
 b1c06da5bf89edee9fae7f3a801e05a9c22bb98074e135f816e5ae3d79504aaa  ./saurabh-app/vendor/symfony/http-kernel/CacheClearer/ChainCacheClearer.php
 b1c7b1176214f61e171fe7add803e8dc126bdc827d6da16e6f8f470e3ecde3b0  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/tcy_IN.php
+b1cb1bf0ee372917274b17018a5e4882ee3c200aee931c043a5fbb0bee5a4edb  ./saurabh-app/app/Models/ContactMessage.php
 b1d0e3888841f4c2e2c7ef64e273dfcb6203f36e8fe3b43fb0ddc8a766690d88  ./saurabh-app/vendor/symfony/routing/Loader/Configurator/Traits/PrefixTrait.php
 b1e2e85d94d23c33275109f5ba45c8052fad9a7f2bc6be426a48cbaa846e90db  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Redis/RedisManager.php
 b1e9967858681ad025503ea94765931d252fcdd1b221bc10d219cb9adee2e641  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/zh_HK.php
@@ -4810,6 +4846,7 @@ b76d1f1e666be814870022240b38e2ff24de0778d6d49d6d060ff65787315e38  ./saurabh-app/
 b774a925e87cea6642785e10dfc66a913049c9114d9c8894d5d954da5617ad1a  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Routing/Attributes/Controllers/WithoutMiddleware.php
 b78109c0b369596006f1a9442c28b02c3885822ef837ce1f91d1879887b25318  ./saurabh-app/vendor/psy/psysh/src/Command/Config/AbstractConfigCommand.php
 b7858771505e2245ff0e8cf268f1c0da821a20a11955f2678e61d18f6714abc2  ./saurabh-app/vendor/league/uri/UriResolver.php
+b793c147a6f584aaa9a9c8ca316e8ffe68ee676f72195bd386dae0626f24bd16  ./saurabh-app/app/Http/Resources/GalleryResource.php
 b7a03fe8d77edebaf55d5db9183036da24163d3a1864c5b4a6d5608b4f075a47  ./saurabh-app/vendor/egulias/email-validator/src/Result/Reason/AtextAfterCFWS.php
 b7c3e830e8d92f5a9154eec3545f9cc69a2efa3830b40fac708ac1ff99cf4261  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Image/Transformations/Blur.php
 b7c544b087e50863e5cf15f773da3ed6fbc47bf51563ac87511fe30c5bc4c959  ./saurabh-app/vendor/symfony/http-kernel/Bundle/BundleExtension.php
@@ -5057,16 +5094,19 @@ c0c505408d01c44c147563e416271e2760f46511ffa5cb15ba4485b374573928  ./saurabh-app/
 c0ce339c3b78055074a0b3426ba9a45651842efa6db2beeb79ddedae39cf7105  ./saurabh-app/vendor/guzzlehttp/promises/src/AggregateException.php
 c0d1c6ef91155e54d220d12ce09b3d430d12d093cd214ec29d8df780a182a712  ./saurabh-app/vendor/league/commonmark/src/Reference/ReferenceInterface.php
 c0e6b2d0b07183defe4fe96fcacb7457ae32a151536548977a574bc9d75f38ef  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/fr_CA.php
+c0f2cb35e1bd2cea4bc24ee34dc34652fe6544c16551eac640d001f3eee1129a  ./saurabh-app/app/Http/Controllers/EnquiryController.php
 c0f3e7611e998da43e13377d515af332a1c4a73d31fa6b9f77a86d5ecda5d875  ./saurabh-app/vendor/ramsey/collection/src/GenericArray.php
 c102500553fd32757d654452031af6b37de39b72082cb84e3ed2285e3e79201e  ./saurabh-app/vendor/voku/portable-ascii/src/voku/helper/data/x012.php
 c105a3a7b73d53e9f573bb9bb7cc5bc04f39ca7666dc8b70c5600d925824cc0d  ./saurabh-app/vendor/symfony/http-kernel/Controller/ArgumentResolver/RequestAttributeValueResolver.php
 c1062d0211864152bb81362fa91ff9448168223f27d6eaa946bbd5ce92d72069  ./saurabh-app/vendor/laravel/prompts/src/Key.php
 c10dc35ef8784ed9c987ef4a4c7939abcf2be53a9dc5ac66045b54341c3b631b  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Console/resources/views/components/line.php
 c13bf4ac36cc81d644600965123fd25a6e00e16f435ca08841ff82a38b79d292  ./saurabh-app/vendor/ramsey/uuid/src/Nonstandard/Uuid.php
+c14a64251cb832c5b4f815d6c013a0cd887c9538361583f1e57f6b69ff723e7c  ./build/assets/arrow-right-CtCU-qJw.js
 c14d9ddc56e95cb1a9489241952c5896e56d798391cfea890e146fa74d0a5d3b  ./saurabh-app/vendor/league/commonmark/src/Extension/Attributes/Parser/AttributesBlockStartParser.php
 c152b63c2f9c537d2b733f22b0547734e423b5b0b794fb65853a860b7d8bb76e  ./saurabh-app/vendor/psy/psysh/src/Command/TimeitCommand/TimeitVisitor.php
 c1724739bb9d6e0e3da061a4e9e6e7340e329fcecffdb1fa6a6003e233b74582  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Foundation/Console/EnumMakeCommand.php
 c19006bc30a854e2de6eccc2880f8e976a070fc20664b35e8649ed19be6a12d7  ./images/portfolio/interiors-3.webp
+c1901d195ae586f9caa518c2b92cacaabff7805ece180b0cc97ba431903f99c6  ./build/assets/PhotoUpload-CWy6b5a6.js
 c1952c20facc0811df67f632f81863e28e1dcb537034ac3109a3b19b97700838  ./saurabh-app/vendor/psy/psysh/src/CodeCleaner/UseStatementPass.php
 c19694698ef4bbe093087983890bfb16b587d9f41a812aa38cb4420a044e5a09  ./saurabh-app/vendor/inertiajs/inertia-laravel/src/Rescuable.php
 c19d863505d489ba2a7f971495c94c63ad0eae975ea25b7788fa446dea1ee81a  ./saurabh-app/vendor/inertiajs/inertia-laravel/src/Commands/CreateMiddleware.php
@@ -5079,6 +5119,7 @@ c1b5a587e300382f13dfe3780599df833db4ffe77345a91ff3bab3dd893c0ec2  ./saurabh-app/
 c1b71c1a1998f96c4f25d671915f7312e8c0e97ace566a979d85073e833fb6d6  ./saurabh-app/vendor/league/mime-type-detection/src/GeneratedExtensionToMimeTypeMap.php
 c1b823b0f2e3ee3c5851aac93b3ee2b75dd0c591339911019e12f8c1f0832b6b  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/kab_DZ.php
 c1be0430975ccbcbb2bcd7d22bd6ccaf6dd548468b84583bf1b6cc13b4dccfe6  ./saurabh-app/vendor/egulias/email-validator/src/Parser/IDRightPart.php
+c1bede0c780e2ea66c50a570ffa7aa1cc7d8bae408c0e748f4bfbb2a0a71bcd1  ./saurabh-app/routes/api.php
 c1bf88cf040ce5e3a1e65caf6acc91b3e70b07ddf6280c10b961e888f06029dc  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Filesystem/Filesystem.php
 c1c23219f543d12eb105153859d114864feafd5f2a40f3515b028cdb1eda88f5  ./saurabh-app/vendor/monolog/monolog/src/Monolog/Formatter/NormalizerFormatter.php
 c1cc6d70674a41956a46a65ce27b7262286f0e381539828bf1076ce435519c05  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Support/Facades/Auth.php
@@ -5154,6 +5195,7 @@ c3f0386f82f07573eea7a2fe75a46c3abed209fb60744d8a06b772709f5918e3  ./saurabh-app/
 c3f44f06fa6ae27011f95728d04dcf9a73671aa752693d39f25a779a94d7c3b0  ./saurabh-app/vendor/monolog/monolog/src/Monolog/Formatter/FormatterInterface.php
 c3f732896f61f572a8b8ec1056e9f5139faeb2fd36036c0162057a472aecb628  ./saurabh-app/vendor/league/commonmark/src/Extension/Footnote/Parser/FootnoteRefParser.php
 c401e8a6bb4a990a0fb46a0910e62b33b2938ea43f079264d2b20781f0d3bc28  ./saurabh-app/vendor/symfony/http-foundation/File/Exception/FormSizeFileException.php
+c4235d7563532256967492c799b4dcc20650cda2d81c9313e95b5369a121a3b6  ./saurabh-app/vendor/composer/autoload_classmap.php
 c4303f9ccdd63cb1001a887fd64138989abc12524f54636f43afae33394b52a9  ./saurabh-app/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Ternary.php
 c445c9b5a90ce63ea9a4ac7966f98322188c757a821b2c0b906a83fe45540d70  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/cgg.php
 c4472c040e816bbe3be8c2c3bd8fd2f1076f39d8d7bf157d98a32945b3242e41  ./saurabh-app/vendor/monolog/monolog/src/Monolog/Handler/FingersCrossed/ErrorLevelActivationStrategy.php
@@ -5241,7 +5283,6 @@ c730f8c4d0afc63b1deb475b18c7e92ab6c8952eecb0168808a0ad41bf64346c  ./saurabh-app/
 c7400dafd09d7ef4f575311c3fa6de6fdaae7ec704cae9fa43d949975ae2cba6  ./saurabh-app/vendor/symfony/routing/Loader/AttributeServicesLoader.php
 c742ab61aea375c877316a5570d1d44fb0c27a8d4e53c7795e2dcb6f3ff19bc3  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Console/Concerns/HasParameters.php
 c75483f048cf259bddfdf7db1308fdfbd8cb2f09028f9afb0d0c373066cca068  ./saurabh-app/vendor/psy/psysh/src/Readline/Interactive/Suggestion/SuggestionEngine.php
-c76126ffad682bb2daa34c0cd80c866dc5e7d00041f15326502540834abb1d12  ./saurabh-app/vendor/composer/autoload_classmap.php
 c76bbab6b6b84f26c4fe90d78bac3504ac94aa2909dbb2850d42cae00382b2cb  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Routing/Middleware/ThrottleRequests.php
 c771561f0140e8f36cb2ae2e827c9840e850f0f3e3b3a949a4f95726c5e7d99b  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Console/Concerns/InteractsWithIO.php
 c79815f29bab89e541bcaded995a324fab1071c1e65a4a82363cd263e33560bd  ./saurabh-app/vendor/psy/psysh/src/VersionUpdater/GitHubChecker.php
@@ -5256,7 +5297,6 @@ c7c845b76b99d15db7ee6d4c12a39fe42f5b3977db18355d23de1120739e0624  ./saurabh-app/
 c7cae735ec33498015fd76069d4d9ddf36404b5fe76cd832a16a04685e1aa31e  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Database/Concerns/BuildsQueries.php
 c7d2a0d2c68304eb5d09869e98ee2e69bcc8e7c70911ba1ae534ccb870ac0871  ./images/portfolio/industrial-1.webp
 c7d48291b4f68a80e0774fe834e6983ab875377a4035ab73e218aae5ee02e325  ./saurabh-app/vendor/psr/event-dispatcher/.gitignore
-c7e204e9785c9f596d66fb884b493f658f2327f157646bdb4088efd6b3a7773f  ./saurabh-app/config/auth.php
 c7e71526e3e64bb32c03e8b91a042f5c034147421bff90a0587101ec69ed087b  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Database/Query/Processors/MariaDbProcessor.php
 c7f73ff8d3754cb6c6f2b79700e4d2b70246c9dc67573c0c37a0383d1ac96608  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/pa_IN.php
 c7f7b5f9418d813d61d9dcb26ba2334b6f113b681058ac775fdfd526fb56db5e  ./saurabh-app/vendor/league/commonmark/src/Parser/MarkdownParserState.php
@@ -5292,6 +5332,8 @@ c8cf7591416511df06defab4b3839ca841e1c4885271b9ae28e15734d58cd168  ./saurabh-app/
 c8d4c6997d8f3dc84aebacbabc03050a9be5014bb4ebf55c96b915a7706a5943  ./saurabh-app/vendor/symfony/uid/NilUlid.php
 c8db27103e134e0a734ce07fdc9784f8571c503ef5090e3f5d65cf540c72399c  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Database/Eloquent/QueueEntityResolver.php
 c8dbe2819ec49cc249075533fccc77d694f229f7a2d36cfb668a40d77efdb7c6  ./saurabh-app/vendor/egulias/email-validator/src/Result/Result.php
+c8e526290dc905c6c93c1eaa70fd916ccd5812b151fa43642cde5c29964aa3eb  ./saurabh-app/database/migrations/2026_12_14_044528_create_case_studies_table.php
+c8ebbba9eceb812f2f0ab6535c24f8179206a1b4f210b42178b141289b2124e9  ./saurabh-app/database/migrations/2026_12_14_134953_create_site_content_table.php
 c8efdde9b2103a1d8f2b905d67ead3330bcc549441adff010432467de49c4844  ./saurabh-app/vendor/symfony/polyfill-php82/Random/Engine/Secure.php
 c8f7e38b4f6ef5b31b75c4b12386949a02df1c8ef1906f024468c080afa327e0  ./saurabh-app/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/Eval_.php
 c91642c6b7ca8b878d416f8cc032ed416131dc3c79efd833172e6a986bb5696b  ./saurabh-app/app/Services/Deploy/DeployCaptcha.php
@@ -5378,6 +5420,7 @@ cc61cea67969671bcd4e790804e22c0dca8205c4914909d4a841b728ef11ff0d  ./saurabh-app/
 cc75fc17f47d1a35c5bac99eeb27450d286c2f093c19ece0d27d4090778ff9e5  ./saurabh-app/vendor/symfony/http-foundation/Session/Storage/NativeSessionStorage.php
 cc78758b8e34f4c499a0a6113233fd56b16b5b64201f7b34d4f1ba64508a4255  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Testing/TestView.php
 cc7a0459d6990e819e28d77e38933d3992e5988895f1f10558acb30642d0c7f5  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/de.php
+cc82b3b16093c370a84c65e5a4137826de6bc0b1605061814d21153aae2192a1  ./build/assets/app-BnNDDM6c.js
 cc94e6b5affa957be9bdf9b946847de79e745596ecc6bae6c85d497636b7e65d  ./saurabh-app/vendor/psy/psysh/src/VarDumper/DumperBase.php
 cc9ef9a15d997d1f5ea7e889a5f2a14fc9e21e63dfd60f9f7738f643f436835a  ./saurabh-app/vendor/league/commonmark/src/Extension/Autolink/EmailAutolinkParser.php
 cca82cc9f63ea0ff21ce065f33945c42dac3771d0d9a149235fe740472c939d8  ./saurabh-app/vendor/symfony/console/Messenger/RunCommandContext.php
@@ -5507,7 +5550,6 @@ d18889ba19d22e6bd85973068ecbf1f5ab9e31425cb6704c0de9f0079c01d51a  ./saurabh-app/
 d189ee0791bb4df7efa56d7852450a449673430d395f263d7d0eb524b35d4c42  ./saurabh-app/vendor/league/mime-type-detection/LICENSE
 d1aa2e1025bf096e86ae437dfc62dfcf8bff7f56811f885e5233e1766efdd2d5  ./saurabh-app/vendor/ramsey/collection/src/Map/TypedMap.php
 d1ad1defb02b527d0a00e68559cd0fd8b9ab5a8dd178878f572b2ce169523c25  ./saurabh-app/vendor/symfony/mime/Encoder/IdnAddressEncoder.php
-d1ba5d6192a13eef5d9c43e08e52cb6f7ad034fb1f2ed461f660f7507ae79a92  ./build/assets/chevron-right-RLtfOQsP.js
 d1c127d6963019acc8f66b40bc0c3b49aea5a923164b0fce45cb9d013661b755  ./saurabh-app/vendor/symfony/console/Input/InputDefinition.php
 d1c51af618b744efc147536f20201e87519139c9eb12ea0571f0d203299578e8  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Foundation/Cloud/Queue.php
 d1c848be8e40cd932b4c417062a06e344aebe6beefebaf627f4990a05e651653  ./saurabh-app/vendor/symfony/polyfill-intl-idn/bootstrap.php
@@ -5598,6 +5640,7 @@ d4fb0cfb0d37546cada3b9a189d5063fd096d5b44879706a9ebf350c5ea7f836  ./saurabh-app/
 d5232d1b61200e1b19b1441f5303a4882ca0ff81781bc65c7b3f3401f95ff059  ./saurabh-app/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/ArrowFunction.php
 d528ba0779bfb7f1b0a89d09c1ca39d733a20ebf0fc421b226f41dfe11c2c8a6  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Pagination/resources/views/simple-bootstrap-5.blade.php
 d529854d75a8a844cf779dcf900ba95ff6ec37791ea572ee04398c634d1d12d0  ./saurabh-app/vendor/doctrine/inflector/src/Rules/Word.php
+d52b33408c07f332e0b64eab9af4c19b9f87a8518ca329c770c9d3c10ae2427c  ./build/assets/Categories-BT3i2pkO.js
 d53e93548a4e6fa417d364caf67f551e25cd8d1389bd2c805388dca617d2509d  ./saurabh-app/vendor/symfony/css-selector/Node/SelectorNode.php
 d5412d6b5330aa20d71d53f6b2f5db195f51312759b7e1155ad9d2d5703cc988  ./saurabh-app/vendor/league/commonmark/src/Extension/Footnote/Renderer/FootnoteRefRenderer.php
 d54e9e6856f545cc8bb23975dcf1164a4625fbac1eecc8823ac80b4d9989b4b2  ./saurabh-app/vendor/inertiajs/inertia-laravel/src/Testing/AssertableInertia.php
@@ -5695,6 +5738,7 @@ d84150f9a08e77e3ae8bff53b6245eebe18c36d92c5838ab0c4e866d9bdc31a7  ./saurabh-app/
 d85652bbd674ca8c4f0ff13bfe14fb1954ca34321322b816f7ba7d1d8cb68924  ./saurabh-app/vendor/symfony/var-dumper/Server/DumpServer.php
 d8681fba0930033a74cf7f3881c5a0a0002f49ef343bab5a5cd6364ca5525800  ./saurabh-app/vendor/graham-campbell/result-type/src/Result.php
 d873b5755e2fad10f1910be7c3ee91211b463d18dd22e1edc0513addcdac6a6a  ./saurabh-app/vendor/voku/portable-ascii/src/voku/helper/data/x028.php
+d88787c52c5076e94eef10af289f7215858ce88ecb820a7c8af638a72dc9e5bb  ./build/assets/PhotoViewer-1nH1U7s4.js
 d890dbe226cba807315f7c069ef44935b90a790b8c5f5d0d9ef435589e8a22e1  ./saurabh-app/vendor/symfony/http-foundation/Session/Storage/Handler/NativeFileSessionHandler.php
 d89281554453808c4278fff6a10b40aac4d13ae6de8f43b8361b412d24420c7a  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Foundation/Cloud/JsonFormatter.php
 d89cbd496e793f5b572e536dc81ab6d4dbd592e4ef0331df10098e51d04558a6  ./saurabh-app/vendor/monolog/monolog/src/Monolog/Formatter/FlowdockFormatter.php
@@ -5728,6 +5772,7 @@ d9246ecd0bdf02098b8b37c11504b18df35744522525351d177b7559416a516a  ./saurabh-app/
 d924f022691434f1ebae898c0b7242419d4300a71ad97d9c060df5451e401094  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Notifications/Events/BroadcastNotificationCreated.php
 d937e66449205c8aac94ebbb2a45b3208e052f634c85e1dff7a467160febadfd  ./saurabh-app/vendor/nikic/php-parser/lib/PhpParser/NodeFinder.php
 d9403f179036a6bba3f1b72346d8751786cb40cc78fbff2fc025d670ed9c02dd  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Validation/Rules/ExcludeIf.php
+d9491650a4e5f43c0fd1f552b5d68444f0483a8a248a8172250b438e866bcdf8  ./build/assets/app-DEK9IuhQ.css
 d94bed47d1c953d80d3ff76594f216731d40d7a1e60729fd7e7573b453b529a2  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/mni.php
 d971be8ce0b95ba8ca79b7918f75aaf39093b444f3f2a1058e4cfec7d3d90b09  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Queue/Console/PruneFailedJobsCommand.php
 d971e0ed65e6a0481e841cf0f06f0a1b7f435068b29ba7dc35f59b32f0c722f9  ./saurabh-app/vendor/psy/psysh/src/Exception/ThrowUpException.php
@@ -5748,6 +5793,7 @@ da1406281a76f6ee56567773c82486ce50d4a7c72c4734699298e80b97dfbd43  ./saurabh-app/
 da14afc45e10875e5e7b7d2f7a9bbd0f5442f86e126b40bd4c01c01f2c394985  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Contracts/Redis/Factory.php
 da1975568b433d288c3ef49dbc36e8acc4a0b8485b70f35cae87aacf1af0872e  ./index.php
 da1da66d28451d4cc7fdfd0c10d7c141d0ac9195706c74829247ce49b2099096  ./saurabh-app/vendor/symfony/console/Command/DumpCompletionCommand.php
+da27dc6d14bf1543172fcfa31d3cd09588c7f4030fa669aa4bf14bf1a8f48fd9  ./saurabh-app/database/factories/PortfolioGalleryFactory.php
 da2cd72f7727f28088ea329d6e23cdb8167f0170aabf6d1cc59662eb04f6eb3f  ./saurabh-app/vendor/psr/clock/src/ClockInterface.php
 da2ceef2174a2bdfe7e04d862fbfaffb639a070b32eeee801dea2a9bd31da7f0  ./saurabh-app/vendor/symfony/console/Output/OutputInterface.php
 da34546947008fafb237f41c194d70b907f52c3e0ed049631f380346498bf3c4  ./saurabh-app/vendor/monolog/monolog/src/Monolog/Handler/FormattableHandlerInterface.php
@@ -5870,6 +5916,7 @@ de96320c40cf5486fc0f773b0c4f9cf6a123091cc9d73cedcc04fb0da9c92b25  ./saurabh-app/
 de97bf81124a1ed2cdcb29bc3e3e972d67906b714feaaf77e91d3a40099f1b2f  ./saurabh-app/vendor/voku/portable-ascii/src/voku/helper/data/x00c.php
 dea16696aa54979b82c1c6cecb5f08c7050e9c05b5a096c94728cceb97e2b7e4  ./saurabh-app/vendor/doctrine/inflector/src/WordInflector.php
 dea961e0ef68629cc09e1e7b0bbf855c59abdfb0b82612b96b97dcc32b612379  ./saurabh-app/vendor/symfony/css-selector/Node/PseudoNode.php
+deab16e20871e46dfefead8203448658cdec8b686b15050e8cdcb1b1cd6a2037  ./build/assets/chevron-right-CFN32MDH.js
 deacfedabb203b6c2573d5fbbea5e768cc1d2dfb5549eebb6e83fdf976950993  ./saurabh-app/vendor/ramsey/uuid/src/Rfc4122/UuidV5.php
 dead3b13dbe5237d07dc9987ea716e4a77f5b830ad1e325bbe452d23069def39  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Contracts/Pipeline/Hub.php
 debfe82cda9d315a3c883689356e83d1cd604021516d9db65547312336a7e3c4  ./saurabh-app/vendor/ramsey/collection/README.md
@@ -5900,6 +5947,7 @@ df84a73e2d4dbcdc2ac152575402f7738eb6652b6d65845799b17399da138fad  ./saurabh-app/
 df87be47f782ec61b07a23e6f8f6a5fec0e75ba45e20be932622b4255088d1d5  ./saurabh-app/vendor/laravel/tinker/src/ClassAliasAutoloader.php
 df98cf7afa78bc0217aee7cbd13433c77e3119f34209f2345e0766a68006c17f  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Contracts/Support/ValidatedData.php
 df9f42765d787bbddffd0e687e2a71444464e41ebc7497a0af78c77cfad8bde4  ./saurabh-app/vendor/symfony/mailer/EventListener/MessengerTransportListener.php
+dfac24a2c4078ef082a5b96e2180c609757ebcca1ebcb7e98b9d85e3de51d29c  ./build/assets/x-TJnzx4Pi.js
 dfb3ae0f2e66c269902d7a47d139f177f170c82e9d2da2aa558bbc99d8a8d511  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Filesystem/LocalFilesystemAdapter.php
 dfb80e453c39e3f807798adf18a5031c1bafc40f06d59a1004ce4dd980717207  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Validation/Rules/RequiredIfDeclined.php
 dfc2809c543a9a4be67d93de6e365328f6868ec8c26cf5f2e3596c1f79ed7c24  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/tg.php
@@ -5980,6 +6028,7 @@ e2204b5a01b9a532b17d779f896a06d1e009abd318da89a31e601f90acf57257  ./saurabh-app/
 e2256140da2dedc3108725049146b615f6ae9bb3fed6c9c74e0e00bb899c56b8  ./saurabh-app/vendor/symfony/http-foundation/StreamedResponse.php
 e225ab89a2fae61fe6732442f13eabccca2362f351e11b76e8127a8fc6eb16d4  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Foundation/Console/stubs/markdown.stub
 e2335852ff2d70b00d2154f111952f7ca4ac2166723e55171c122ffd455d9bc6  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Foundation/Cloud/AgentAwareLostConnectionDetector.php
+e239ad726547ff912923ac387861615a642941b8c1f4acdb7eeef199ba63a002  ./build/assets/AdminLayout-CpZonOb1.js
 e23d468afffe93c50d3303e972c677fa6786364fa892083f6855e10736f95759  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Notifications/Events/NotificationFailed.php
 e249638db32199a69e79bb8bca7fe5970e635845df94628e4bd10545a1d57089  ./saurabh-app/app/Http/Middleware/VerifyDeployRequest.php
 e250cbbfa8051521c53fe48e030a65b97eb39370c5b080320e8ca12f49fcddc6  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Foundation/Console/stubs/routes.stub
@@ -6065,6 +6114,7 @@ e4b3cc671eba9939eee9a6767f31a6d328fd6875d6fa8779552ede9114d63183  ./saurabh-app/
 e4c932b5e41499d537d450c0af692b45e4fdcf47dc6a9ba6d2eb3df005c02eb2  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Foundation/Events/Terminating.php
 e4cc10a9a8b77d10b842b1995a7336f362471f71aaf84f6f687f949f85641d90  ./saurabh-app/vendor/league/uri/UriTemplate/Template.php
 e4cf1e2c668ed10c629092540f0a1bfb5e0124f67fc5c2b081b597000f77cefd  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Validation/Rules/AcceptedIf.php
+e4f35df8c30a15758cddba02be52af2f744e4122ba6bcf47ba2f891739e30c87  ./saurabh-app/app/Models/PortfolioGallery.php
 e4f43243217b2f31c8ab824a5b3765020344a964bfa549c1526748900883f643  ./saurabh-app/vendor/symfony/http-kernel/Fragment/SsiFragmentRenderer.php
 e4fd938c26e0f8830eee7d0d29d5f95ec0d0d44fee0acc5fe50f533df13cc93f  ./saurabh-app/vendor/symfony/http-kernel/Bundle/BundleInterface.php
 e5073b2e0194e83ea978575fbfd3b180147f84df186baef10eecb8ab2fedac41  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/si.php
@@ -6151,6 +6201,7 @@ e7bd69ee36ea4dc41231a1ab5b41fce2e7767b61d8e79aa81783b59376da304f  ./saurabh-app/
 e7d56455e4fd583ad5e9ef1ec54a65b6a3394a27836dabd396b8bb4774638efc  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/DatabaseTransactions.php
 e7d821dbc4d705bac098ff8226f720663689ea5af3259c5318fac119fabb0ec9  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/aa_ER.php
 e7d8cb9d33695bd43a7a294d3c2f5e1f14b70ec4d220dff5b26664df5cf7cf8b  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/cmn_TW.php
+e7e83161ff76091134a8bfbd645734cca0ad51f8483ac05eef57aed174fbda25  ./saurabh-app/config/auth.php
 e7ec4cdd1408782de70502e97d95338dc0b920d6fb20ad38214fd7b3bbe9f6de  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Support/Traits/ReadsClassAttributes.php
 e7f8333fd6fc3439a2513fc1f99944994f12494f3408d0da41170535557d1b4a  ./saurabh-app/vendor/psy/psysh/src/Command/ThrowUpCommand.php
 e806cf0279f3032b865682bbdfcee2c18ed1d7bc56333019f6a49ec64ae45178  ./saurabh-app/vendor/guzzlehttp/promises/src/TaskQueueInterface.php
@@ -6387,8 +6438,6 @@ f07a8dd7ad4e753434d430ffa3d79285cd1c2cbc1aa4329d65f9c2d087e1d794  ./saurabh-app/
 f0883e73cb5b2ce9f572bde693e196833b7686161cde2cd12e9e6cfe985d522a  ./saurabh-app/vendor/ramsey/uuid/src/Rfc4122/UuidV2.php
 f09b0389d4dc5b4946034c50d80216c2ddd11c25289b7f4328310bba6ebf1ca4  ./saurabh-app/vendor/symfony/translation/Util/XliffUtils.php
 f0a71b242d201622b6491549c595591a28ebec9869da36033e191c29ca828f09  ./saurabh-app/vendor/nunomaduro/termwind/src/Components/Span.php
-f0aba26d4cabc59d251212a171223b7e99402549cb00cf9f91d310260ac4ff7c  ./build/manifest.json
-f0b105002488c4100a5ff0f7074e4a0ec2ac0512d2d1207ec8989f01f69bd0fc  ./build/assets/InquiryForm-DgCh8Mjo.js
 f0c8659f298edc158e74dabc2ad79ea1979243c5dc93b8aca06d1d64ca3f87ce  ./saurabh-app/vendor/symfony/error-handler/Resources/bin/extract-tentative-return-types.php
 f0d17d1b5d84951d869cab06e43a26915d3b4a614bf1d84716ea67fa4cd5ae80  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Contracts/Redis/Connection.php
 f0ef66c00b1671d3b31a05f50bc4ea49a4c73ba25eb97a1f40fa98da66e15547  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Routing/Matching/ValidatorInterface.php
@@ -6411,6 +6460,7 @@ f1911e0247e2a0694d510fc7f1d693b2a844db85671a1d1b19669e4816ff2e2c  ./saurabh-app/
 f1a903c0e003e3ed17b6a5385b8fd877cd908806defbdfe41db226f46adfe236  ./saurabh-app/vendor/league/commonmark/src/Extension/Attributes/Node/AttributesInline.php
 f1aeb693b390fee9ae01cf4aedea39555d6ad6fc8bc8759e284cb3e99b70c630  ./saurabh-app/vendor/egulias/email-validator/src/Result/Reason/DomainAcceptsNoMail.php
 f1b06f1fbc14e3c6205b8ed06560bea3a364bed40e35cd6495dd8ac0e964bdf8  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Support/Traits/InteractsWithData.php
+f1c759defe06e82cd403582d65375be1a063a95844c5306337a9d56b29f6aa2e  ./saurabh-app/app/Services/InquiryNotifier.php
 f1cb6fba007e13a1c5286e076bcab7ea88796248723d84207ee76ea51f100e9d  ./saurabh-app/vendor/symfony/console/Output/ConsoleOutputInterface.php
 f1d405d2012b04e5e4b14b984f43776a58ff9cd3925174e5ec46cad3df9b1346  ./saurabh-app/vendor/symfony/mailer/Messenger/MessageHandler.php
 f1dfb2c78f19b4b77acf44b6719e2e77e37e0e89b0212fccc8d6a167c814fb5e  ./saurabh-app/vendor/symfony/css-selector/Node/NegationNode.php
@@ -6473,6 +6523,7 @@ f42a37ff6c26fe61c0042df5440e0a622e0a4307e97dfbbd6cbd27889b1d8b5b  ./saurabh-app/
 f440e6c6d4e463faa0247ed1ba849ed231056920dc93f2ef424b3e91e5b04421  ./saurabh-app/vendor/laravel/prompts/src/Elements/Link.php
 f443492a4f2577f43f9152f7e6a6b32c856efaacc96729b0756971b2d3e06f0c  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/hsb_DE.php
 f459392591425b08e4600ceec1e914116b8b34111167eaa8567fb0815388ffad  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Database/Schema/IndexDefinition.php
+f45c5703ecd00f5dc96303af6d695f86296e0330699308605c4e18f79f36ec78  ./build/assets/Gallery-BTk5-2Dh.js
 f45f69bc29cdd92481f8aa70d7bf43f4b2aa27a17464c80166b4f65e8a51f0d7  ./saurabh-app/vendor/symfony/css-selector/XPath/XPathExpr.php
 f463d8b59097deceeccb0b085aea22ea3154dd399ef7bc848f9676bcc799dab1  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/CarbonInterval.php
 f4806df715f9dc59a62db5fc98b25215c14b714b6c6c394ebac2a150052d7734  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Console/Attributes/Description.php
@@ -6501,7 +6552,6 @@ f49da205a53c0ac9ca1f0045954812bc7b4f6e871f19b26b326f8b7b1502bda0  ./saurabh-app/
 f4a5641764aaa41b558a156a334c49ad6aaf94b15462323dfe64ff461b89516a  ./saurabh-app/vendor/symfony/polyfill-php82/bootstrap.php
 f4a5d63b3c8ae3ed305e20a986de461f3e3bbf7316307ed19318ddedbc1c4a43  ./saurabh-app/vendor/league/commonmark/src/Extension/Footnote/Node/FootnoteBackref.php
 f4a611c3531869a1347a524421752d80361d17010d2163e13e1f92baa51b2b90  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Redis/Events/CommandExecuted.php
-f4a62d81034a470e9ede344dd788e1bec15774af29afb45f57b03cfc8f46281a  ./saurabh-app/app/Models/ContactMessage.php
 f4a9544dd5c092a1a8873d0e731339ec171491a4adb756f3db758cb749f50153  ./saurabh-app/vendor/symfony/string/CodePointString.php
 f4af08d2cbf8e1e23a08cb99f5b6d1620458d7f59445135595c012c2bcd6713f  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Container/Attributes/Auth.php
 f4b591883c20c4f585f1c7618246f8a1b6ec61ca38b8a7867798baa86324be21  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/mas.php
@@ -6617,6 +6667,7 @@ f872c86200fcfc1525eda157250ea1dc89f80e921c7704f535e1668ac6af1083  ./saurabh-app/
 f873d343a2d3a1d8ff11daa53680d9abf63cee43058b1e63dbdb38da37be604b  ./saurabh-app/vendor/doctrine/inflector/src/Rules/English/Inflectible.php
 f8767b87d9afff5df156c6e4f6162ec53ca21625dc747730c3b32fc04def2cc0  ./saurabh-app/vendor/symfony/http-foundation/File/Exception/PartialFileException.php
 f87c68dcf751f418d3c5ec353766631f48c967f00a3d248f73ecfda0b404b75f  ./saurabh-app/vendor/league/config/src/SchemaBuilderInterface.php
+f8803fa41f2babf224e12a68fddbb9ea255c9da382d9bfb2da00d7b14cecbe99  ./saurabh-app/database/migrations/2026_12_14_044527_add_position_to_portfolio_galleries_table.php
 f88f25f76dbc12167df91b605f022f476f024f7e71338c234f7d089c14dc79a3  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/uz.php
 f8a66f2d8638134407b2d72dc19be9b95f9da01c613b6a301bf03ea3844a2a25  ./saurabh-app/vendor/symfony/uid/UuidV3.php
 f8aeeb454441e9a6305ede675d50c823864ee24b681e00c932bc6008477ff655  ./saurabh-app/vendor/egulias/email-validator/src/Warning/ObsoleteDTEXT.php
@@ -6674,6 +6725,7 @@ fa72a2c35354285eefa5f783b4e0aeca2386f9363847a0c16c11c9e09b9fb921  ./saurabh-app/
 fa7618b07b258fbc3ce99313ca782132ca8cd78ca917b0c4261f52c06c8fe42d  ./saurabh-app/vendor/ramsey/collection/src/AbstractArray.php
 fa7bff1d7fbf9158d01e197063561edb174a1adf3c0963bf9501185efb0629fa  ./saurabh-app/vendor/psy/psysh/src/Command/Config/ConfigSetCommand.php
 fa8dc88c375ceb639be56058b39e0338a4511bf2c56a93a9d46711dfea367a07  ./saurabh-app/vendor/symfony/http-foundation/Exception/LogicException.php
+fa92119a2d0f818f077ba0b046d9ffdd9598bb9732545c48d2fe79221a54d849  ./saurabh-app/app/Services/SiteContent.php
 faa8bd354555e71d568cf1fe80a484ea97ef9321e97b6feee09002e25ad6fae8  ./saurabh-app/vendor/symfony/var-dumper/Cloner/Cursor.php
 faabe3c07d2f6d5e38f36c83117f77e36f4230f27462e791859998a5a3a5d7ec  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Exceptions/UnitNotConfiguredException.php
 fab022824353dc8074ea249d7adee03411020f4cd7cf2a641d390cae3800b8cb  ./saurabh-app/vendor/nikic/php-parser/lib/PhpParser/Lexer/TokenEmulator/ExplicitOctalEmulator.php
@@ -6750,6 +6802,7 @@ fd2d704048994f2512569d2b0064ae8c91ae9c3bbaf7f6a33d627e3229dcbca3  ./saurabh-app/
 fd33ef06ec57163bdd3e3fc13852a9db4a6c1b1770e20cb1c580201a13c9c597  ./saurabh-app/vendor/laravel/framework/src/Illuminate/Testing/Constraints/SoftDeletedInDatabase.php
 fd35c162f6a310320974785122f20eeb290e8b83b0ccd7ac8568c843d30c8e43  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/aa_ET.php
 fd37a51f54344c1b7d593ca13f92bd2f8d92255b8c526969356aae6a3efb85d2  ./saurabh-app/vendor/guzzlehttp/guzzle/src/Handler/DeclaredLengthStream.php
+fd3e64e45c9ab67b6a5ad4e35b9b0ae4d5adb243ef88fcf3d5e36bf48cb4358d  ./build/manifest.json
 fd417a886b64fe487ec22717b8793c84bdf4fbb97b7e635e637c217d6f00dd8e  ./saurabh-app/vendor/guzzlehttp/psr7/docs/psr-17-factories.md
 fd54c0665346831e9a627a3085724ffd8e91c07785fcf58fbbb7644debb5dcbd  ./build/assets/alata-latin-400-normal-CSr4s5ef.woff2
 fd674f48a74e4bf6170f85556acf09dd0e17c474c140b306ec8643bd691f6151  ./saurabh-app/vendor/nesbot/carbon/src/Carbon/Lang/pt_BR.php
