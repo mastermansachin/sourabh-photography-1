@@ -25,3 +25,7 @@ The repository includes ready-to-serve images. To change the selection, put the 
 ## Deploying to Hostinger
 
 `deploy/update.sh` builds `release/update.zip` with the files changed since the last deployment. Upload and extract it, run the migrations at `/ops/deploy`, then record the deployment with `deploy/update.sh mark`. The full steps, including the first install, are in [AGENTS.md](AGENTS.md#deployment-hostinger-keep-this-section-when-regenerating-this-file). Node and Docker are only needed on the development machine.
+
+## Studio administration
+
+Open `/fffzzz/administration` after migrating. To provision the first administrator, set `ADMIN_SETUP_TOKEN` in the server's private `.env` to a separate random secret generated with `openssl rand -hex 32`. Refresh configuration caches and open the admin address over HTTPS. Enter that code, an unused email and a new password. The setup form is disabled once an administrator exists. Clear the token from the environment and refresh caches. No default account is included.

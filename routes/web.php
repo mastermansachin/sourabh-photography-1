@@ -1,7 +1,9 @@
 <?php
 
+use App\Http\Controllers\AdminController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\PageController;
+use App\Http\Middleware\RequireAdmin;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PageController::class, 'home'])->name('home');
@@ -12,5 +14,13 @@ Route::get('/contact', [ContactController::class, 'show'])->name('contact');
 Route::post('/contact', [ContactController::class, 'store'])
     ->middleware('throttle:5,1')
     ->name('contact.store');
+
+Route::prefix('fffzzz/administration')->name('admin.')->group(function (): void {
+    Route::get('/', [AdminController::class, 'index'])->name('index');
+    Route::post('/login', [AdminController::class, 'login'])->middleware('throttle:5,1')->name('login');
+    Route::middleware(RequireAdmin::class)->group(function (): void {
+        Route::post('/logout', [AdminController::class, 'logout'])->name('logout');
+    });
+});
 
 Route::fallback([PageController::class, 'notFound']);

@@ -1,0 +1,28 @@
+import { Head, router, usePage } from '@inertiajs/react';
+import { ArrowUpRight, LogOut, LayoutDashboard } from 'lucide-react';
+import { Button, SiteLink } from './Actions';
+import '@fontsource/alata/latin-400.css';
+import '@fontsource/playfair/latin-500.css';
+import '../../css/home.css';
+import '../../css/controls.css';
+import '../../css/motion.css';
+import '../../css/admin.css';
+
+export default function AdminLayout({ title, login, children }) {
+    const { adminUrl, status } = usePage().props;
+    return <div id="top" className="admin">
+        <Head title={title + ' · Saurabh Studio'}><meta name="robots" content="noindex,nofollow" /></Head>
+        <header><div className="wrap bar">
+            <SiteLink href={adminUrl} variant="plain" className="brand">Saurabh<small>Studio administration</small></SiteLink>
+            <nav>
+                {!login && <SiteLink href={adminUrl}><LayoutDashboard size={16} />Dashboard</SiteLink>}
+                <SiteLink href="/" target="_blank" rel="noopener" inertia={false}>View site <ArrowUpRight size={16} /></SiteLink>
+                {!login && <Button variant="secondary" onClick={() => router.post(adminUrl + '/logout')}>Sign out <LogOut size={16} /></Button>}
+            </nav>
+        </div></header>
+        <main className="wrap">
+            {status && <p role="status">{status}</p>}
+            {children}
+        </main>
+    </div>;
+}

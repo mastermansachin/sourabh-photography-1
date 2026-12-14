@@ -3,6 +3,7 @@
 use App\Models\User;
 
 return [
+    'admin_setup_token' => env('ADMIN_SETUP_TOKEN'),
 
     /*
     |--------------------------------------------------------------------------
