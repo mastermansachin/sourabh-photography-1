@@ -13,6 +13,13 @@ class PageController extends Controller
         return Inertia::render('Home');
     }
 
+    public function notFound(Request $request): \Symfony\Component\HttpFoundation\Response
+    {
+        abort_if($request->expectsJson() || $request->is('api/*', 'ops/*'), 404);
+
+        return Inertia::render('NotFound')->toResponse($request)->setStatusCode(404);
+    }
+
     public function gallery(Request $request): Response
     {
         $category = $request->query('category');

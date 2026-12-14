@@ -176,3 +176,8 @@ html:has(.drawer[open]) { overflow: hidden }
     .drawer { padding-inline: 14px }
     #drawer-categories a { font-size: 14px }
 }
+
+.missing-page .wrap > span { color: var(--highlight); font: 500 clamp(68px, 10vw, 138px)/1.1 Playfair, serif }
+.missing-page .actions { flex-wrap: wrap; gap: 20px }
+.missing-page .actions .pill { width: auto }
+.missing-page .text-link { padding-block: 12px }

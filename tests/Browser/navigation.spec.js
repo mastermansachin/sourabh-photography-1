@@ -51,3 +51,32 @@ test('Home returns to the homepage from the desktop menu and the mobile drawer',
         await expect(page.getByRole('dialog')).toHaveCount(0);
     }
 });
+
+test('missing pages return 404 and offer a route back to the portfolio', async ({ page }) => {
+    for (const width of [1440, 375]) {
+        await page.setViewportSize({ width, height: 820 });
+        const response = await page.goto('/missing/project');
+        expect(response.status()).toBe(404);
+        await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible();
+        await expect(page.locator('main img')).toHaveJSProperty('complete', true);
+        await expect(page.getByText('Back to home')).toHaveAttribute('href', '/');
+        await page.getByText('View portfolio').click();
+        await expect(page.locator('#portfolio')).toBeInViewport();
+    }
+});
+
+test('drawer motion respects preference and close returns focus', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto('/');
+    const open = page.getByLabel('Open menu');
+    const drawer = page.getByRole('dialog');
+    for (const reducedMotion of ['no-preference', 'reduce']) {
+        await page.emulateMedia({ reducedMotion });
+        await open.click();
+        await expect(drawer.locator('nav')).toHaveCSS('animation-name', reducedMotion === 'reduce' ? 'none' : 'portfolio-reveal');
+        await expect(drawer).toHaveCSS('opacity', '1');
+        await drawer.getByLabel('Close menu').click();
+        await expect(open).toBeFocused();
+        await expect(page.locator('.drawer')).toBeHidden();
+    }
+});

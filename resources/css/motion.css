@@ -35,3 +35,28 @@ header.scrolled {
         animation: slide-filter 200ms cubic-bezier(.22, 1, .36, 1);
     }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+    .drawer {
+        opacity: 0;
+        transform: translateX(32px);
+        transition: opacity 160ms ease-out, transform 180ms ease-out,
+            display 180ms allow-discrete, overlay 180ms allow-discrete;
+    }
+    .drawer[open] {
+        opacity: 1;
+        transform: none;
+        transition-duration: 240ms, 320ms, 320ms, 320ms;
+        transition-timing-function: cubic-bezier(.22, 1, .36, 1);
+    }
+    @starting-style {
+        .drawer[open] { opacity: 0; transform: translateX(32px) }
+    }
+    .drawer[open] nav, .drawer[open] .appearance, .drawer[open] > .pill {
+        animation: portfolio-reveal 300ms cubic-bezier(.22, 1, .36, 1) backwards;
+    }
+    .drawer[open] .appearance { animation-delay: 45ms }
+    .drawer[open] > .pill { animation-delay: 75ms }
+    .drawer-row button svg { transition: transform 200ms ease-out }
+    #drawer-categories:not([hidden]) { animation: page-enter 180ms ease-out }
+}

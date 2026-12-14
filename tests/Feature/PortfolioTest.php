@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Inertia\Inertia;
 use Inertia\Testing\AssertableInertia;
 use Tests\TestCase;
 
@@ -14,6 +15,15 @@ class PortfolioTest extends TestCase
     {
         parent::setUp();
         $this->withoutVite();
+    }
+
+    public function test_missing_pages_preserve_http_status_and_json_requests(): void
+    {
+        $this->get('/missing/page')->assertNotFound()->assertSee('NotFound');
+        $this->get('/missing/page', ['X-Inertia' => 'true', 'X-Inertia-Version' => Inertia::getVersion()])->assertNotFound()
+            ->assertJsonPath('component', 'NotFound');
+        $this->getJson('/missing/page')->assertNotFound()->assertJsonStructure(['message']);
+        $this->get('/api/missing')->assertNotFound()->assertJsonStructure(['message']);
     }
 
     public function test_public_pages_load(): void
