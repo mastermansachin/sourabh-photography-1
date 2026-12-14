@@ -1,0 +1,66 @@
+import { randomBytes } from 'node:crypto';
+import { test, expect } from '@playwright/test';
+
+test('desktop administration is separate from the public portfolio', async ({ page }) => {
+    await page.goto('/fffzzz/administration');
+    await expect(page.getByLabel('Email address')).toBeVisible();
+    await expect(page.locator('#password')).toHaveAttribute('type', 'password');
+    await expect(page.getByText('Latest enquiries')).toHaveCount(0);
+    await expect(page.locator('.studio-login img')).toBeVisible();
+});
+
+test('first login, gallery publishing, ordering and logout', async ({ page }) => {
+    test.skip(!process.env.ADMIN_BROWSER_TOKEN, 'Run scripts/test-admin.sh against a disposable database.');
+    test.setTimeout(60000);
+    await page.setViewportSize({ width: 1440, height: 940 });
+    const base = 'http://127.0.0.1:8104';
+    const url = base + '/fffzzz/administration';
+    const password = randomBytes(20).toString('hex');
+    const credentials = async () => {
+        await page.getByLabel('Email address').fill('studio@example.test');
+        await page.locator('#password').fill(password);
+    };
+    await page.goto(url);
+    await page.getByLabel('Setup code').fill(process.env.ADMIN_BROWSER_TOKEN);
+    await credentials();
+    await page.getByLabel('Confirm password').fill(password);
+    await page.getByText('Create account').click();
+    await expect(page.locator('h1')).toHaveText('Dashboard');
+    await expect(page.locator('.admin-row img')).toHaveCount(9);
+    await page.screenshot({ path: test.info().outputPath('dashboard.jpg') });
+    await page.getByRole('button', { name: 'New collection' }).click();
+    await page.getByLabel('Collection name').fill('Studio tests');
+    await page.getByText('Create draft').click();
+    await expect(page.getByLabel('Published')).toBeDisabled();
+    await page.locator('input[type=file]').setInputFiles(['public/images/portfolio/fashion-2.webp', 'public/images/portfolio/industrial-1.webp']);
+    const cards = page.locator('.admin-photos article');
+    await expect(cards).toHaveCount(2);
+    await cards.last().getByLabel('Photo caption').fill('Machine study');
+    await cards.last().getByLabel('Save caption').click();
+    await expect(cards.last().locator('img')).toHaveAttribute('alt', 'Machine study');
+    await cards.last().getByLabel('Make cover').click();
+    await expect(cards.first().locator('img')).toHaveAttribute('alt', 'Machine study');
+    await page.getByLabel('Published').check();
+    await page.getByText('Save collection').click();
+    await expect(page.getByText('View gallery')).toBeVisible();
+    await cards.first().locator('img').evaluate(img => img.decode());
+    await page.screenshot({ path: test.info().outputPath('editor.jpg') });
+    await page.getByText('Sign out').click();
+    await expect(page.getByRole('button', { name: 'Sign in' })).toBeVisible();
+    await page.screenshot({ path: test.info().outputPath('login.jpg') });
+    await page.goto(base);
+    await page.locator('.card').filter({ hasText: 'Studio tests' }).click();
+    await expect(page.locator('figure img').first()).toHaveAttribute('alt', 'Machine study');
+    await page.locator('figure img').first().evaluate(img => img.decode());
+    await page.goto(url);
+    await credentials();
+    await page.getByRole('button', { name: 'Sign in' }).click();
+    await page.locator('.admin-row').filter({ hasText: 'Studio tests' }).click();
+    await page.getByLabel('Published').uncheck();
+    await page.getByText('Save collection').click();
+    await expect(page.getByText('View gallery')).toHaveCount(0);
+    page.once('dialog', dialog => dialog.accept());
+    await page.getByText('Delete collection').click();
+    await expect(page.locator('h1')).toHaveText('Dashboard');
+    await expect(page.getByText('Studio tests')).toHaveCount(0);
+});

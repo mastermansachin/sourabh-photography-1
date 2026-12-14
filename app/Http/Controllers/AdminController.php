@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\ContactMessage;
+use App\Models\PortfolioGallery;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -25,14 +26,15 @@ class AdminController extends Controller
             return Inertia::render('Admin/Login', ['setup' => $this->setupAvailable()]);
         }
 
-        $albums = collect(config('portfolio.collections'));
+        $albums = PortfolioGallery::with('cover')->withCount('photos')->orderBy('id')->get();
 
         return Inertia::render('Admin/Dashboard', [
-            'galleries' => $albums->map(fn (array $album): array => [
-                'title' => $album['title'],
-                'thumbnail' => $album['thumbnail'],
-                'count' => count($album['images']),
-                'url' => route('gallery', ['category' => $album['title']]),
+            'galleries' => $albums->map(fn (PortfolioGallery $album): array => [
+                'title' => $album->title,
+                'published' => $album->published,
+                'thumbnail' => $album->cover?->preview,
+                'count' => $album->photos_count,
+                'url' => route('admin.galleries.edit', $album),
             ]),
             'enquiries' => ContactMessage::count(),
             'recent' => ContactMessage::latest('id')->limit(5)->get(['id', 'name', 'project_type', 'created_at']),

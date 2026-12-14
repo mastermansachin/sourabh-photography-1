@@ -29,3 +29,7 @@ The repository includes ready-to-serve images. To change the selection, put the 
 ## Studio administration
 
 Open `/fffzzz/administration` after migrating. To provision the first administrator, set `ADMIN_SETUP_TOKEN` in the server's private `.env` to a separate random secret generated with `openssl rand -hex 32`. Refresh configuration caches and open the admin address over HTTPS. Enter that code, an unused email and a new password. The setup form is disabled once an administrator exists. Clear the token from the environment and refresh caches. No default account is included.
+
+The gallery migration imports the bundled images by reference once. The dashboard edits MySQL collections, and the first image is the cover. New uploads require PHP GD with JPEG support. Back up `storage/app/private/gallery` together with MySQL. The editor prepares batches of up to six images and stores only resized JPEGs (1920px maximum) and previews (720px maximum). Unpublishing hides a collection and restricts its new uploads. Existing bundled files and the separate Apex case study remain accessible at their original URLs.
+
+After building the frontend and Docker image, run `scripts/test-admin.sh` with the project's Node version and Chrome available. This starts a temporary container on port 8104 with a disposable SQLite database and temporary upload storage. Laravel feature tests run against isolated MySQL via `./dk test`.

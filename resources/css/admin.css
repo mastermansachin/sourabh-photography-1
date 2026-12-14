@@ -20,3 +20,29 @@
 .admin-row { padding: 14px 4px; border-top: 1px solid var(--line); overflow-wrap: anywhere }
 .admin-row img { width: 76px; height: 56px; object-fit: cover; border-radius: 4px }
 .admin-row span, .admin-row p { color: var(--muted); font-size: 14px; margin-left: auto; white-space: nowrap }
+.admin-heading, .admin-settings, .admin-tools form { display: flex; align-items: center; justify-content: space-between; gap: 20px }
+.admin-heading { margin-bottom: 26px; overflow-wrap: anywhere }
+.admin-heading h1, .admin-heading h2 { margin-bottom: 4px }
+.admin-heading .pill { flex-shrink: 0 }
+.admin-thumb { width: 76px; height: 56px; flex: none; display: grid; place-items: center; background: var(--panel) }
+.admin dialog { color: var(--ink); padding: 32px; width: 440px }
+.admin dialog::backdrop { background: #000a; backdrop-filter: blur(6px) }
+.admin dialog .actions { margin-top: 28px; justify-content: end; gap: 22px }
+.admin-settings { padding: 24px; align-items: end; margin-bottom: 40px }
+.admin-settings .field { flex: 1 }
+.admin-settings > label { display: flex; gap: 10px; padding: 12px 20px }
+.admin-settings input[type=checkbox] { accent-color: var(--accent); width: 18px; height: 18px }
+.admin-settings + p { margin: -20px 0 32px }
+.admin-photos { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 22px }
+.admin-photos article { overflow: hidden }
+.admin-photos img { width: 100%; aspect-ratio: 4/3; display: block; object-fit: contain; background: #0e0e11 }
+.admin-tools { padding: 16px }
+.admin-tools form, .admin-tools .actions { gap: 8px }
+.admin-tools .actions { margin-top: 14px }
+.admin-tools small { margin-right: auto }
+.admin-tools .circle { width: 36px; height: 36px }
+.admin-tools .circle:disabled { opacity: .3 }
+.admin-delete, .admin [role=alert], .admin-tools .circle:last-child:hover { color: var(--error) }
+.admin-delete { margin-top: 40px }
+.admin-empty { text-align: center; border: 1px dashed var(--line); padding: 64px }
+.admin-upload { text-align: right }
