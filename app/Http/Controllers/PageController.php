@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\GalleryPhoto;
+use App\Models\PortfolioGallery;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -23,15 +25,12 @@ class PageController extends Controller
     public function gallery(Request $request): Response
     {
         $category = $request->query('category');
-        $active = in_array($category, config('portfolio.categories'), true) ? $category : null;
-        $items = collect(config('portfolio.collections'))
-            ->when($active, fn ($collections) => $collections->where('title', $active))
-            ->flatMap(fn (array $collection) => collect($collection['images'])->map(
-                fn (string $image, int $index): array => [
-                    'image' => $image,
-                    'preview' => $collection['previews'][$index],
-                    'title' => config('portfolio.captions.'.$collection['title'].'.'.$index)
-                        ?? $collection['title'].' — '.($index + 1),
+        $albums = PortfolioGallery::live()->get();
+        $active = $albums->firstWhere('title', '===', $category)?->title;
+        $items = $albums->when($active !== null, fn ($list) => $list->whereStrict('title', $active))
+            ->load('photos')->flatMap(fn (PortfolioGallery $album) => $album->photos->map(
+                fn (GalleryPhoto $photo): array => [
+                    'image' => $photo->image, 'preview' => $photo->preview, 'title' => $photo->caption,
                 ]
             ));
 
@@ -44,6 +43,7 @@ class PageController extends Controller
 
     public function apex(): Response
     {
+        $next = PortfolioGallery::live()->with('cover')->where('source', 'Interiors')->first();
         $collections = collect(config('portfolio.collections'))->keyBy('title');
         $industrial = $collections['Industrial'];
         $captions = config('portfolio.captions.Industrial');
@@ -59,10 +59,11 @@ class PageController extends Controller
                 'preview' => $industrial['previews'][$index],
                 'title' => $captions[$index],
             ]),
-            'nextProject' => [
-                'image' => $collections['Interiors']['thumbnail'],
-                'url' => route('gallery', ['category' => 'Interiors']),
-            ],
+            'nextProject' => $next ? [
+                'image' => $next->cover->preview,
+                'url' => route('gallery', ['category' => $next->title]),
+                'title' => $next->title,
+            ] : null,
         ]);
     }
 }

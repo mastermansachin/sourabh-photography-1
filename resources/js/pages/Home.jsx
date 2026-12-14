@@ -10,7 +10,7 @@ function Collections({ collections }) {
     return <section className="wrap" id="portfolio">
         <div className="intro">
             <h2>Portfolio Collections</h2>
-            <p>Nine specialized disciplines across commercial, architectural, and editorial commissions.</p>
+            <p>Commercial, architectural, and editorial commissions.</p>
         </div>
         <div ref={filters} id="categories" role="group" aria-label="Filter collections">
             {['All', ...collections.map(item => item.title)].map(title =>
@@ -62,7 +62,7 @@ export default function Home({ collections, contact }) {
             <section className="stats desktop">
                 <div className="wrap">
                     <p><strong>10+ Years</strong>Commercial Experience</p>
-                    <p><strong>9 Specialized</strong>Photography Verticals</p>
+                    <p><strong>{collections.length} Specialized</strong>Photography Verticals</p>
                     <p><strong>End-to-End</strong>Studio &amp; On-Location</p>
                     <p><strong>48-Hour</strong>Fast Editorial Delivery</p>
                 </div>

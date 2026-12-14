@@ -58,14 +58,14 @@ export default function Apex({ hero, photos, nextProject }) {
                     <Plate photo={photos[3]} number={4} />
                     <Plate photo={photos[4]} number={5} />
                 </div>
-                <SiteLink variant="plain" className="next-project" href={nextProject.url}>
+                {nextProject && <SiteLink variant="plain" className="next-project" href={nextProject.url}>
                     <img src={nextProject.image} alt="" loading="lazy" />
                     <div>
                         <small>Next Project</small>
-                        <h2>Architectural Interiors<span className="desktop"> — Studio Residence</span></h2>
+                        <h2>{nextProject.title === 'Interiors' ? 'Architectural Interiors — Studio Residence' : nextProject.title}</h2>
                     </div>
                     <span className="circle"><ArrowRight /></span>
-                </SiteLink>
+                </SiteLink>}
             </div>
         </main>
     </PortfolioLayout>;

@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\PortfolioGallery;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Middleware;
@@ -46,17 +47,26 @@ class HandleInertiaRequests extends Middleware
             ];
         }
 
+        if ($request->routeIs('gallery.media')) {
+            return [];
+        }
+
+        $albums = PortfolioGallery::live();
+        if ($request->routeIs('home')) {
+            $albums->with('cover')->withCount('photos');
+        }
+
         return [
             ...parent::share($request),
-            'collections' => collect(config('portfolio.collections'))->map(fn (array $collection): array => [
-                'title' => $collection['title'],
+            'collections' => $albums->get()->map(fn (PortfolioGallery $collection): array => [
+                'title' => $collection->title,
                 ...($request->routeIs('home') ? [
-                    'count' => count($collection['images']),
-                    'cover' => $collection['images'][0],
-                    'thumbnail' => $collection['thumbnail'],
+                    'count' => $collection->photos_count,
+                    'cover' => $collection->cover->image,
+                    'thumbnail' => $collection->cover->preview,
                 ] : []),
-                'project' => $collection['title'] === 'Industrial' ? route('case-study.apex') : null,
-                'url' => route('gallery', ['category' => $collection['title']]),
+                'project' => $collection->source === 'Industrial' ? route('case-study.apex') : null,
+                'url' => route('gallery', ['category' => $collection->title]),
             ]),
             'phone' => config('portfolio.phone'),
             'address' => config('portfolio.location'),
