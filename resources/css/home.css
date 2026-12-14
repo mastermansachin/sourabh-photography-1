@@ -30,7 +30,7 @@ header { position: sticky; top: 0; z-index: 5; background: var(--bg); backdrop-f
 nav, footer { font-size: 14px; letter-spacing: .025em }
 nav { gap: clamp(14px, 2.5vw, 36px) }
 nav a, footer a:not(.brand) { color: var(--muted) }
-nav .text-link:first-child, nav .text-link:hover, footer a:hover { color: var(--ink) }
+nav .text-link[aria-current=page], .quick .text-link, nav .text-link:hover, footer a:hover { color: var(--ink) }
 .actions { justify-content: flex-start }
 .card:is(:hover, :focus-visible) .circle { background: #dfbf91; color: #0b0b0d }
 @keyframes category-arrow { from { opacity: 0 } to { opacity: 1 } }
@@ -97,9 +97,11 @@ footer h3 { font-size: 22px; margin-bottom: 12px }
     *, *::before, *::after { transition: none !important; animation: none !important }
 }
 
-@media (max-width: 1000px) {
+@media (max-width: 1100px) {
     .bar nav { gap: 12px }
     .bar .pill { padding-inline: 16px }
+}
+@media (max-width: 1000px) {
     .card { padding: 18px }
     .card h3 { font-size: 25px }
     .grid { gap: 14px }

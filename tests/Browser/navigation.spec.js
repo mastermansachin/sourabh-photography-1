@@ -5,7 +5,7 @@ test('the same desktop navigation and footer appear on every page', async ({ pag
     for (const path of ['/', '/gallery', '/about', '/contact', '/case-study/apex-manufacturing']) {
         await page.goto(path);
         await expect(page.getByRole('navigation', { name: 'Primary' }).getByRole('link'))
-            .toHaveText(['Work', 'Categories', 'About', 'Services', 'Contact']);
+            .toHaveText(['Home', 'Work', 'Categories', 'About', 'Services', 'Contact']);
         await expect(page.locator('footer .links a')).toHaveCount(6);
         await expect(page.locator('footer a[href^="mailto:"]')).toBeVisible();
         const studio = path === '/about' || path === '/contact';
@@ -36,4 +36,18 @@ test('drawer toggles collections, preserves appearance and links to services', a
     await open.click();
     await drawer.getByText('Services').click();
     await expect(page.locator('#services')).toBeInViewport();
+});
+
+test('Home returns to the homepage from the desktop menu and the mobile drawer', async ({ page }) => {
+    for (const width of [861, 1024, 390]) {
+        await page.setViewportSize({ width, height: 820 });
+        await page.goto('/gallery');
+        if (width === 390) await page.getByRole('button', { name: 'Open menu' }).click();
+        const home = page.getByRole('link', { name: 'Home', exact: true });
+        await expect(home).toHaveCount(1);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+        await home.click();
+        await expect(page.locator('.hero')).toBeVisible();
+        await expect(page.getByRole('dialog')).toHaveCount(0);
+    }
 });

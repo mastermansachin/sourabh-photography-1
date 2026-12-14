@@ -15,6 +15,8 @@ function Brand() {
 }
 
 function Header({ light, toggle, collections, about, contact, studio }) {
+    const { component } = usePage();
+    const home = <SiteLink href="/" aria-current={component === 'Home' ? 'page' : undefined}>Home</SiteLink>;
     const [expanded, setExpanded] = useState(true);
     const menu = useRef(null);
     const links = <>
@@ -27,6 +29,7 @@ function Header({ light, toggle, collections, about, contact, studio }) {
         <div className="wrap bar">
             <Brand />
             <nav aria-label="Primary">
+                {home}
                 <SiteLink href="/#portfolio">Work</SiteLink>
                 <SiteLink href="/#categories">Categories</SiteLink>
                 {links}
@@ -45,7 +48,7 @@ function Header({ light, toggle, collections, about, contact, studio }) {
                 <IconButton label="Close menu" onClick={() => menu.current.close()}><X /></IconButton>
             </div>
             <nav aria-label="Mobile navigation">
-                <SiteLink href="/">Home</SiteLink>
+                {home}
                 <div className="drawer-row">
                     <SiteLink href="/#categories">Portfolio</SiteLink>
                     <IconButton label="Toggle categories" aria-expanded={expanded}
