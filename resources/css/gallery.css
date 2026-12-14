@@ -12,7 +12,7 @@
 .masonry.paired { columns: 2 }
 .masonry figure { margin: 0; padding-bottom: 20px; break-inside: avoid }
 .photo { -webkit-tap-highlight-color: transparent; display: block; position: relative; width: 100%; border: none; overflow: hidden; border-radius: 5px; background: var(--panel) }
-.photo img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; object-position: 50% 32%; transition: transform .45s }
+.photo img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; object-position: 50% 32%; transition: transform 450ms ease-out }
 .gallery[data-category="Business Portraits"] figure:nth-child(1) img,
 .gallery[data-category="Business Portraits"] figure:nth-child(3) img,
 .gallery[data-category="Business Portraits"] figure:nth-child(6) img,
@@ -26,7 +26,9 @@
 }
 .caption small { display: block; font: 14px Alata, sans-serif; color: #e2c298; margin-top: 9px }
 .photo:is(:hover,:focus-visible) .caption { opacity: 1 }
-.photo:is(:hover,:focus-visible) img { transform: scale(1.05) }
+@media (prefers-reduced-motion: no-preference) {
+    .photo:is(:hover,:focus-visible) img { transform: scale(1.04) }
+}
 .preview, .viewer-top, .viewer-bottom, .gallery button:not(.photo) { display: flex; align-items: center; justify-content: center }
 .preview {
     position: fixed; z-index: 3; bottom: 24px; left: 50%; transform: translateX(-50%);

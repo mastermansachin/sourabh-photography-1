@@ -32,7 +32,11 @@ nav { gap: clamp(14px, 2.5vw, 36px) }
 nav a, footer a:not(.brand) { color: var(--muted) }
 nav .text-link:first-child, nav .text-link:hover, footer a:hover { color: var(--ink) }
 .actions { justify-content: flex-start }
-.card:hover .circle { background: #dfbf91; color: #0b0b0d }
+.card:is(:hover, :focus-visible) .circle { background: #dfbf91; color: #0b0b0d }
+.card .circle svg { transition: opacity 250ms ease-out }
+@media (hover: hover) {
+    .card:not(:hover, :focus-visible) .circle svg { opacity: .7 }
+}
 .hero, .card { position: relative; isolation: isolate; color: #f5f5f2; background: #0b0b0d; overflow: hidden }
 .hero { --highlight: #c8a97e; display: flex; align-items: center; min-height: clamp(660px, 88svh, 760px); border-bottom: 1px solid #26262c; padding-block: 80px 104px; --accent: #c8a97e }
 .hero img, .hero::before, .card img, .card::before { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2 }
@@ -54,10 +58,29 @@ h1 { max-width: min(670px, 55%); text-wrap: balance; font-size: clamp(48px,5vw,6
 .card { min-height: clamp(325px,32vw,420px); padding: 30px; border-radius: 5px; align-items: end }
 .card:is(:first-child,:nth-child(4),:nth-child(8)) { grid-column: span 2 }
 .card:only-child { grid-column: 1 / -1; max-width: 840px }
-.card img { transition: transform .6s; object-position: 50% 32% }
-.card:hover img { transform: scale(1.045) }
+.card img { transition: transform 450ms ease-out; object-position: 50% 32% }
+@media (prefers-reduced-motion: no-preference) {
+    .card:is(:hover, :focus-visible, .fashion-preview) img { transform: scale(1.04) }
+}
 .card::before { background: linear-gradient(0deg,#0b0b0df5, #0b0b0d22 55%,transparent) }
 .card .circle { border-color: #ffffff66 }
+.card h3, .explore { position: relative; width: fit-content }
+.card:not(.fashion-preview) h3::after, .explore::after {
+    content: ''; position: absolute; inset: auto 0 -2px; height: 1px;
+    background: #c8a97e; opacity: 0; transition: opacity 250ms ease-out;
+}
+.card:is(:hover, :focus-visible) h3::after, .fashion-preview .explore::after { opacity: 1 }
+.fashion-preview::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    border: 1px solid #c8a97e; border-radius: inherit;
+}
+.fashion-preview::before { background: linear-gradient(0deg, #08080bed, #0b0b0d88 26%, transparent 65%) }
+.fashion-preview img { object-position: 50% 15% }
+.explore {
+    display: flex; align-items: center; gap: 8px; margin-top: 8px; padding-bottom: 3px;
+    font-size: 15px; line-height: 22px; letter-spacing: .02em; color: #f5f5f2;
+}
+.explore svg { color: #c8a97e }
 h3, strong { font-size: 29px }
 .card small { font: 14px 'Source Code Pro', monospace; color: #ccc }
 .stats, footer { background: var(--panel); border-top: 1px solid var(--line); padding-block: 52px }
@@ -72,7 +95,9 @@ footer h3 { font-size: 22px; margin-bottom: 12px }
 .links { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
 .mobile { display: none }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth } }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important } }
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important }
+}
 
 @media (max-width: 1000px) {
     .bar nav { gap: 12px }

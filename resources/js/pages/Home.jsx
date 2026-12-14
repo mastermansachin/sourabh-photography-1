@@ -17,14 +17,16 @@ function Collections({ collections }) {
         </div>
         <div className="grid" aria-live="polite">
             {collections.filter(item => filter === 'All' || item.title === filter).map(item =>
-                <SiteLink variant="plain" className="card" key={item.title} href={item.project ?? item.url}>
+                <SiteLink variant="plain" className={item.title === 'Fashion' ? 'card fashion-preview' : 'card'} key={item.title} href={item.project ?? item.url}>
                     <img src={item.cover} srcSet={item.thumbnail + ' 720w, ' + item.cover + ' 1440w'}
                         sizes="(max-width: 760px) 100vw, 60vw" loading="lazy" alt="" />
                     <div>
                         <h3>{item.title}</h3>
-                        <small>{item.count} {item.count === 1 ? 'Shot' : 'Shots'}</small>
+                        {item.title === 'Fashion'
+                            ? <span className="explore">Explore 24 Photos <ArrowRight size={18} aria-hidden="true" /></span>
+                            : <small>{item.count} {item.count === 1 ? 'Shot' : 'Shots'}</small>}
                     </div>
-                    <span className="circle"><ArrowRight /></span>
+                    {item.title !== 'Fashion' && <span className="circle"><ArrowRight /></span>}
                 </SiteLink>
             )}
         </div>
