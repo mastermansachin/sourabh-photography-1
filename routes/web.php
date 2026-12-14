@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\CaseStudyController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\EnquiryController;
 use App\Http\Controllers\GalleryAdminController;
@@ -26,6 +27,14 @@ Route::prefix('fffzzz/administration')->name('admin.')->group(function (): void 
     Route::middleware(RequireAdmin::class)->group(function (): void {
         Route::get('/enquiries', [EnquiryController::class, 'index'])->name('enquiries.index');
         Route::patch('/enquiries/{id}', [EnquiryController::class, 'update'])->whereNumber('id')->name('enquiries.update');
+        Route::prefix('case-studies')->name('studies.')->controller(CaseStudyController::class)->group(function (): void {
+            Route::get('/', 'index')->name('index');
+            Route::get('/create', 'edit')->name('create');
+            Route::post('/', 'save')->name('store');
+            Route::get('/{study}', 'edit')->whereNumber('study')->name('edit');
+            Route::patch('/{study}', 'save')->whereNumber('study')->name('update');
+            Route::delete('/{study}', 'destroy')->whereNumber('study')->name('destroy');
+        });
         Route::get('/categories', [AdminController::class, 'categories'])->name('categories');
         Route::prefix('galleries')->name('galleries.')->controller(GalleryAdminController::class)->group(function (): void {
             Route::post('/', 'store')->name('store');

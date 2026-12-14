@@ -1,5 +1,5 @@
 import { Head, router, usePage } from '@inertiajs/react';
-import { ArrowUpRight, LogOut, LayoutDashboard, Layers, Mail } from 'lucide-react';
+import { ArrowUpRight, LogOut, LayoutDashboard, Layers, Mail, BookOpen } from 'lucide-react';
 import { Button, SiteLink } from './Actions';
 import '@fontsource/alata/latin-400.css';
 import '@fontsource/playfair/latin-500.css';
@@ -18,6 +18,9 @@ export default function AdminLayout({ title, login, children }) {
                 {!login && <SiteLink href={adminUrl} aria-current={component === 'Admin/Dashboard' ? 'page' : undefined}><LayoutDashboard size={16} />Dashboard</SiteLink>}
                 {!login && <SiteLink href={adminUrl + '/categories'} aria-current={['Admin/Categories', 'Admin/Gallery'].includes(component) ? 'page' : undefined}>
                     <Layers size={16} />Categories
+                </SiteLink>}
+                {!login && <SiteLink href={adminUrl + '/case-studies'} aria-current={component.startsWith('Admin/Stud') ? 'page' : undefined}>
+                    <BookOpen size={16} />Case studies
                 </SiteLink>}
                 {!login && <SiteLink href={adminUrl + '/enquiries'} aria-current={component === 'Admin/Enquiries' ? 'page' : undefined}>
                     <Mail size={16} />Enquiries

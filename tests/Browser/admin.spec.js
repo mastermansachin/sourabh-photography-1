@@ -68,6 +68,7 @@ test('first login, gallery publishing, ordering and logout', async ({ page }) =>
     await page.getByText('Delete collection').click();
     await expect(page.locator('h1')).toHaveText('Dashboard');
     await expect(page.getByText('Studio tests')).toHaveCount(0);
+    await test.step('Case study publication', () => checkStudies(page, base));
     await test.step('Enquiry inbox and archive', () => checkEnquiries(page, base, url));
 });
 
@@ -111,4 +112,48 @@ async function checkEnquiries(page, base, url) {
     await expect(details).toContainText('Kabir Shah');
     await page.setViewportSize({ width: 1024, height: 768 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(1024);
+}
+
+async function checkStudies(page, base) {
+    await page.getByRole('link', { name: 'Case studies', exact: true }).click();
+    await expect(page.locator('.study-row')).toContainText('Apex Manufacturing');
+    await page.getByText('New case study').click();
+    await page.getByLabel('Project title').fill('Winter Campaign');
+    await page.getByLabel('Category', { exact: true }).selectOption({ label: 'Fashion' });
+    await page.getByLabel('Client').fill('Studio test');
+    await page.getByLabel('Location').fill('New Delhi');
+    await page.getByLabel('Deliverables').fill('Three portraits');
+    await page.getByLabel('The brief').fill('A winter fashion campaign.');
+    await page.getByLabel('Lighting & creative approach').fill('Soft light against a dark backdrop.');
+    const choices = page.locator('.study-picker button');
+    await choices.nth(1).click();
+    await choices.nth(0).click();
+    await choices.nth(2).click();
+    await page.getByLabel('Move earlier').nth(1).click();
+    await page.getByText('Save draft').click();
+    await expect(page.getByRole('status')).toHaveText('Draft saved.');
+    await page.reload();
+    await expect(page.locator('.study-photos .admin-row')).toHaveCount(3);
+    await page.getByLabel('Published', { exact: true }).check();
+    await page.getByLabel('Open this study').check();
+    await page.getByText('Save & publish').click();
+    await expect(page.getByRole('status')).toHaveText('Case study published.');
+    await page.setViewportSize({ width: 1024, height: 768 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(1024);
+    await page.setViewportSize({ width: 1440, height: 940 });
+    await page.screenshot({ path: test.info().outputPath('study.jpg'), fullPage: true });
+    const editor = page.url();
+    await page.goto(base);
+    await page.locator('.card[data-category="Fashion"]').click();
+    await expect(page).toHaveURL(base + '/case-study/winter-campaign');
+    await expect(page.locator('h1')).toHaveText('Winter Campaign');
+    await expect(page.locator('.apex-hero img')).toHaveAttribute('src', '/images/portfolio/fashion-1.webp');
+    await expect(page.locator('figure')).toHaveCount(2);
+    await page.getByText('View Fashion gallery').click();
+    await expect(page.getByText('View case study — Winter Campaign', { exact: false })).toBeVisible();
+    await page.goto(editor);
+    page.once('dialog', dialog => dialog.accept());
+    await page.getByText('Delete case study').click();
+    await expect(page.getByRole('status')).toContainText('Case study deleted');
+    await page.getByRole('link', { name: 'Dashboard' }).click();
 }

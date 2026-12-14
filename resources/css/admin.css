@@ -58,3 +58,27 @@
 .category-list .admin-row > small:nth-of-type(2) { width: 112px; text-align: center }
 .category-list .admin-row > span, .category-list .pill { flex: none }
 .category-list .circle:disabled { opacity: .28 }
+.study-row > small { width: 165px; text-align: center }
+.study-row p { white-space: normal }
+.study-row > svg, .study-editor .actions { flex: none }
+.study-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: start; gap: 26px }
+.study-columns .admin-panel { padding: 26px }
+.study-fields, .study-options { display: grid; gap: 16px; margin-bottom: 24px }
+.study-editor h2 { margin: 0 }
+.study-editor p { font-size: 14px }
+.study-editor textarea { min-height: 160px }
+.study-options input { accent-color: var(--accent); width: 17px; height: 17px; vertical-align: middle; margin-right: 8px }
+.study-picker { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 20px 0; max-height: 340px; overflow: auto; padding: 4px }
+.study-picker button { position: relative; border-radius: 4px; overflow: hidden; border: 2px solid transparent }
+.study-picker button[aria-pressed=true] { border-color: var(--highlight) }
+.study-picker img { width: 100%; display: block; aspect-ratio: 1; object-fit: cover }
+.study-picker span { position: absolute; top: 4px; right: 4px; border-radius: 50%; background: var(--highlight); color: var(--bg); width: 24px; line-height: 24px; font-size: 14px }
+.study-photos .admin-row { font-size: 14px; gap: 8px }
+.study-photos .admin-row div { margin-right: auto }
+.study-photos .admin-row small { flex: 0 0 55px }
+.study-photos .admin-row img { width: 52px; height: 52px }
+@media (max-width: 1130px) {
+    .admin header nav { gap: 12px }
+    .admin header nav a svg { display: none }
+    .study-columns .admin-panel { padding: 18px }
+}
