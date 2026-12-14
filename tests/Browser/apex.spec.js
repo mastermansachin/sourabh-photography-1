@@ -1,5 +1,8 @@
 import { test, expect } from '@playwright/test';
 
+// Read the row in one frame so an in-progress scroll reveal moves both measurements equally.
+const rowPositions = locator => locator.evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().top));
+
 test('Industrial opens the full case study and continues to Interiors', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
@@ -17,8 +20,8 @@ test('Industrial opens the full case study and continues to Interiors', async ({
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
     await page.screenshot({ path: test.info().outputPath('apex.jpg') });
     await page.screenshot({ path: test.info().outputPath('story.jpg'), fullPage: true });
-    const pair = page.locator('.project-pair figure');
-    expect((await pair.first().boundingBox()).y).toBe((await pair.last().boundingBox()).y);
+    const pair = await rowPositions(page.locator('.project-pair figure'));
+    expect(pair[0]).toBe(pair[1]);
     await page.getByRole('link', { name: /Next Project/ }).click();
     await expect(page.locator('h1')).toHaveText('Interiors');
 });
@@ -35,9 +38,10 @@ test.describe('mobile case study', () => {
             'http://localhost:8102/images/portfolio/industrial-small.webp');
         await page.evaluate(() => document.fonts.ready);
         await page.screenshot({ path: test.info().outputPath('apex-mobile.jpg') });
-        const details = page.locator('dt');
-        expect((await details.nth(0).boundingBox()).y).toBe((await details.nth(1).boundingBox()).y);
-        expect((await details.nth(2).boundingBox()).y).toBeGreaterThan((await details.nth(1).boundingBox()).y);
+        const details = await rowPositions(page.locator('dt'));
+        expect(details[0]).toBe(details[1]);
+        expect(details[2]).toBeGreaterThan(details[1]);
+        expect(details[2]).toBe(details[3]);
         const images = page.locator('figure img');
         await expect(images).toHaveCount(5);
         let bottom = 0;

@@ -1,25 +1,38 @@
+import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 
-test('Fashion previews the hover treatment without changing sibling counts', async ({ page }) => {
+test('all cards reveal the correct photo count on hover and keyboard focus', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
-    const fashion = page.locator('.card').filter({ hasText: 'Fashion' });
-    await fashion.scrollIntoViewIfNeeded();
-    await fashion.locator('img').evaluate(image => image.decode());
-    await expect(fashion).toContainText('Explore 24 Photos');
-    await expect(page.locator('.card small')).toHaveCount(8);
-    await expect(page.locator('.card').first()).toContainText('10 Shots');
-    expect(await fashion.evaluate(el => getComputedStyle(el, '::after').border)).toBe('1px solid rgb(200, 169, 126)');
-    await expect(fashion.locator('img')).toHaveCSS('transform', 'matrix(1.04, 0, 0, 1.04, 0, 0)');
+    const cards = page.locator('.card');
+    const collections = JSON.parse(readFileSync('config/photos.json', 'utf8'));
+    await expect(cards).toHaveCount(collections.length);
+    for (const [index, { title, images }] of collections.entries()) {
+        const card = cards.nth(index);
+        await expect(card.locator('h3')).toHaveText(title);
+        const label = card.locator('.explore');
+        await expect(label).toHaveText('Explore ' + images.length + (images.length === 1 ? ' Photo' : ' Photos'));
+        await card.hover();
+        await expect(label).toHaveCSS('opacity', '1');
+        await expect(card.locator('small')).toHaveCSS('opacity', '0');
+        expect(await card.evaluate(el => getComputedStyle(el, '::after').border)).toBe('1px solid rgb(200, 169, 126)');
+        expect(await card.evaluate(el => getComputedStyle(el, '::after').opacity)).toBe('1');
+        await expect(card.locator('img')).toHaveCSS('transform', 'matrix(1.04, 0, 0, 1.04, 0, 0)');
+    }
+    const fashion = page.locator('.card[data-category="Fashion"]');
+    await expect(fashion.locator('.explore')).toHaveCSS('opacity', '0');
+    await expect(fashion.locator('img')).toHaveCSS('transform', 'none');
+    await page.mouse.move(0, 0);
+    await cards.nth(1).focus();
+    await page.keyboard.press('Tab');
+    await expect(fashion).toBeFocused();
+    await expect(fashion.locator('.explore')).toHaveCSS('opacity', '1');
+    await expect(fashion.locator('.explore')).toHaveCSS('transition-duration', '0.25s');
+    await expect(fashion.locator('img')).toHaveCSS('transition-duration', '0.45s');
     await fashion.screenshot({ path: test.info().outputPath('fashion.jpg') });
-    const other = page.locator('.card').first();
-    await expect(other.locator('img')).toHaveCSS('transform', 'none');
-    await other.hover();
-    await expect(other.locator('img')).toHaveCSS('transform', 'matrix(1.04, 0, 0, 1.04, 0, 0)');
-    await expect(other.locator('img')).toHaveCSS('transition-duration', '0.45s');
-    await expect(other.locator('svg')).toHaveCSS('animation-duration', '0.25s');
-    await fashion.click();
+    await page.keyboard.press('Enter');
     await expect(page.locator('h1')).toHaveText('Fashion');
+    await expect(page.locator('figure')).toHaveCount(3);
 });
 
 test('sections reveal once and filters slide without delaying selection', async ({ page }) => {
@@ -53,7 +66,7 @@ test('sections reveal once and filters slide without delaying selection', async 
     await fashion.click();
     await expect(cards).toHaveCount(1);
     await expect.poll(() => page.evaluate(() => window.starts.some(([name]) => name === 'slide-filter'))).toBe(true);
-    await expect(page.locator('.fashion-preview')).toBeVisible();
+    await expect(page.locator('.card[data-category="Fashion"]')).toBeVisible();
     await cards.first().click();
     await expect(page.locator('h1')).toHaveText('Fashion');
     await expect.poll(() => page.evaluate(() => window.starts.filter(([name]) => name === 'page-enter').length)).toBe(2);
@@ -73,7 +86,7 @@ test('the palette crossfades, and reduced motion immediately disables movement',
     await expect(page.locator('main')).toHaveCSS('animation-name', 'none');
     await expect(page.locator('.reveal-pending')).toHaveCount(0);
     await page.getByRole('button', { name: 'Fashion' }).click();
-    const card = page.locator('.fashion-preview');
+    const card = page.locator('.card[data-category="Fashion"]');
     await card.hover();
     await expect(card).toHaveCSS('opacity', '1');
     await expect(card.locator('img')).toHaveCSS('transform', 'none');
@@ -95,9 +108,12 @@ test.describe('phone motion', () => {
         await page.getByRole('button', { name: 'Fashion' }).tap();
         await expect(page.locator('#categories [aria-pressed=true]')).toHaveText('Fashion');
         await expect(page.locator('.sliding')).toHaveCount(0);
-        const fashion = page.locator('.fashion-preview');
+        const fashion = page.locator('.card[data-category="Fashion"]');
         await expect(fashion).toHaveCSS('opacity', '1');
         await expect(fashion).toBeInViewport();
+        await expect(fashion.locator('.explore')).toHaveText('Explore 3 Photos');
+        await expect(fashion.locator('.explore')).toHaveCSS('opacity', '1');
+        await fashion.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
         await fashion.locator('img').evaluate(img => img.decode());
         await page.screenshot({ path: test.info().outputPath('fashion-mobile.jpg') });
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
