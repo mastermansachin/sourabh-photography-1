@@ -2,9 +2,13 @@
 
 namespace Tests\Feature;
 
+use App\Services\PhpMail;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Exceptions;
+use Illuminate\Support\Facades\Mail;
 use Inertia\Inertia;
 use Inertia\Testing\AssertableInertia;
+use RuntimeException;
 use Tests\TestCase;
 
 class PortfolioTest extends TestCase
@@ -96,8 +100,15 @@ class PortfolioTest extends TestCase
             );
     }
 
-    public function test_contact_form_stores_message(): void
+    public function test_contact_form_stores_message_and_sends_via_configured_smtp(): void
     {
+        config([
+            'mail.default' => 'smtp',
+            'mail.mailers.smtp.host' => 'smtp.example.test',
+            'mail.mailers.smtp.transport' => 'array',
+        ]);
+        $this->mock(PhpMail::class)->shouldNotReceive('send');
+
         $this->post('/contact', [
             'name' => 'Asha',
             'email' => 'asha@example.com',
@@ -106,6 +117,47 @@ class PortfolioTest extends TestCase
         ])->assertRedirect('/contact')->assertSessionHas('status');
 
         $this->assertDatabaseHas('contact_messages', ['email' => 'asha@example.com']);
+        $mail = Mail::mailer('smtp')->getSymfonyTransport()->messages()->sole()->getOriginalMessage();
+        $this->assertSame(config('portfolio.email'), $mail->getTo()[0]->getAddress());
+        $this->assertSame('asha@example.com', $mail->getReplyTo()[0]->getAddress());
+        $this->assertStringContainsString('Need a product shoot.', $mail->getTextBody());
+    }
+
+    public function test_missing_smtp_uses_php_mail_with_the_studio_as_recipient(): void
+    {
+        config([
+            'mail.default' => 'smtp',
+            'mail.mailers.smtp.host' => '',
+            'mail.mailers.smtp.url' => null,
+            'mail.from.address' => 'studio@example.test',
+        ]);
+        $this->mock(PhpMail::class)->shouldReceive('send')->once()->with(
+            config('portfolio.email'),
+            \Mockery::pattern('/^New studio enquiry #[0-9]+$/'),
+            \Mockery::on(fn (string $body): bool => str_contains($body, 'Podcast Shoots') && str_contains($body, 'Record our show.')),
+            'studio@example.test',
+            'asha@example.com',
+        );
+        $this->post('/contact', [
+            'name' => 'Asha',
+            'email' => 'asha@example.com',
+            'project_type' => 'Podcast Shoots',
+            'message' => 'Record our show.',
+        ])->assertSessionHas('status');
+    }
+
+    public function test_notification_failure_is_reported_without_losing_the_enquiry(): void
+    {
+        Exceptions::fake();
+        config(['mail.default' => 'log', 'mail.mailers.smtp.url' => null]);
+        $this->mock(PhpMail::class)->shouldReceive('send')->once()->andThrow(new RuntimeException('Mail unavailable'));
+        $this->post('/contact', [
+            'name' => 'Meera',
+            'phone' => '9876543210',
+            'message' => 'Please call.',
+        ])->assertSessionHas('status');
+        Exceptions::assertReported(RuntimeException::class);
+        $this->assertDatabaseHas('contact_messages', ['phone' => '9876543210']);
     }
 
     public function test_phone_only_enquiry_saves_requested_shoot_date(): void
@@ -120,6 +172,10 @@ class PortfolioTest extends TestCase
             'message' => 'Photograph our new office.',
         ])->assertRedirect('/contact')->assertSessionHas('status');
 
+        $mail = Mail::mailer('array')->getSymfonyTransport()->messages()->sole()->getOriginalMessage();
+        $this->assertSame([], $mail->getReplyTo());
+        $this->assertStringContainsString($date, $mail->getTextBody());
+        $this->assertStringContainsString('+91 98765 43210', $mail->getTextBody());
         $this->assertDatabaseHas('contact_messages', [
             'phone' => '+91 98765 43210',
             'email' => null,
@@ -139,6 +195,7 @@ class PortfolioTest extends TestCase
         ])->assertSessionHasErrors(['email', 'phone', 'shoot_date']);
 
         $this->assertDatabaseCount('contact_messages', 0);
+        $this->assertCount(0, Mail::mailer('array')->getSymfonyTransport()->messages());
     }
 
     public function test_contact_form_validates(): void
