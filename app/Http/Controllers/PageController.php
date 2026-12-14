@@ -44,14 +44,12 @@ class PageController extends Controller
 
     public function study(Request $request, string $slug): Response|\Symfony\Component\HttpFoundation\Response
     {
-        $study = CaseStudy::whereSlug($slug)->where('published', true)
-            ->whereHas('gallery', fn ($query) => $query->where('published', true))
-            ->with(['gallery', 'photos'])->first();
+        $study = CaseStudy::live()->whereSlug($slug)->with(['gallery', 'photos'])->first();
         if (! $study || $study->photos->isEmpty()) {
             return $this->notFound($request);
         }
 
-        $next = $study->next_gallery_id ? PortfolioGallery::live()->with('cover')->find($study->next_gallery_id) : null;
+        $next = $study->nextProject();
         $hero = $study->photos->first();
 
         return Inertia::render('Apex', [

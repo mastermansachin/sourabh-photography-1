@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -29,6 +30,17 @@ class CaseStudy extends Model
     public function photos(): BelongsToMany
     {
         return $this->belongsToMany(GalleryPhoto::class)->withPivot('wide_image')->orderByPivot('position');
+    }
+
+    public static function live(): Builder
+    {
+        return static::query()->where('published', true)->has('photos')
+            ->whereHas('gallery', fn (Builder $query) => $query->where('published', true));
+    }
+
+    public function nextProject(): ?PortfolioGallery
+    {
+        return $this->next_gallery_id ? PortfolioGallery::live()->with('cover')->find($this->next_gallery_id) : null;
     }
 
     public function publicUrl(): string

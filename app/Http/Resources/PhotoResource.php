@@ -15,7 +15,7 @@ class PhotoResource extends JsonResource
         return [
             'id' => $this->id,
             'caption' => $this->caption,
-            'image' => url($this->image),
+            'image' => url($this->pivot->wide_image ?? $this->image),
             'preview' => url($this->preview),
         ];
     }

@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\CaseStudy;
 use App\Models\GalleryPhoto;
 use App\Models\PortfolioGallery;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -60,5 +61,43 @@ class PortfolioApiTest extends TestCase
         $id = PortfolioGallery::live()->firstOrFail()->id;
         $this->get("/api/v1/galleries/$id/photos?page=0&per_page=61")
             ->assertUnprocessable()->assertJsonValidationErrors(['page', 'per_page']);
+    }
+
+    public function test_case_study_details_keep_the_wide_hero_and_editorial_order_and_hide_withdrawn_next_projects(): void
+    {
+        $this->getJson('/api/v1/case-studies')->assertOk()
+            ->assertJsonPath('data.0.slug', 'apex-manufacturing')
+            ->assertJsonPath('data.0.featured', true)->assertJsonMissingPath('data.0.brief');
+        $url = '/api/v1/case-studies/apex-manufacturing';
+        $this->getJson($url)->assertOk()->assertJsonPath('data.category', 'Industrial')
+            ->assertJsonPath('data.hero.image', url('/images/portfolio/apex-hero.webp'))
+            ->assertJsonCount(5, 'data.photos')
+            ->assertJsonPath('data.photos.0.image', url('/images/portfolio/industrial-3.webp'))
+            ->assertJsonPath('data.next_project.title', 'Interiors');
+        PortfolioGallery::whereTitle('Interiors')->update(['published' => false]);
+        $this->getJson($url)->assertOk()->assertJsonPath('data.next_project', null);
+    }
+
+    public function test_drafts_empty_studies_and_studies_in_hidden_galleries_are_omitted_and_return_404(): void
+    {
+        $gallery = PortfolioGallery::whereTitle('Fashion')->firstOrFail();
+        $draft = CaseStudy::factory()->for($gallery, 'gallery')->create();
+        $draft->photos()->attach($gallery->photos->first(), ['position' => 0]);
+        $empty = CaseStudy::factory()->for($gallery, 'gallery')->create(['published' => true]);
+        PortfolioGallery::whereTitle('Industrial')->update(['published' => false]);
+
+        $this->getJson('/api/v1/case-studies')->assertExactJson(['data' => []]);
+        foreach ([$draft->slug, $empty->slug, 'apex-manufacturing'] as $slug) {
+            $this->getJson('/api/v1/case-studies/'.$slug)->assertNotFound();
+        }
+    }
+
+    public function test_studio_and_service_directory_follow_public_configuration(): void
+    {
+        config(['portfolio.phone' => '011 12345678']);
+        $this->getJson('/api/v1/studio')->assertOk()->assertJsonPath('data.phone', '011 12345678')
+            ->assertJsonPath('data.address', config('portfolio.location'))
+            ->assertJsonMissingPath('data.collections');
+        $this->getJson('/api/v1/services')->assertExactJson(['data' => config('portfolio.services')]);
     }
 }
