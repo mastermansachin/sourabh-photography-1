@@ -7,6 +7,7 @@ use App\Models\PortfolioGallery;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Validation\ValidationException;
@@ -26,20 +27,30 @@ class AdminController extends Controller
             return Inertia::render('Admin/Login', ['setup' => $this->setupAvailable()]);
         }
 
-        $albums = PortfolioGallery::with('cover')->withCount('photos')->orderBy('id')->get();
-
         return Inertia::render('Admin/Dashboard', [
-            'galleries' => $albums->map(fn (PortfolioGallery $album): array => [
-                'title' => $album->title,
-                'published' => $album->published,
-                'thumbnail' => $album->cover?->preview,
-                'count' => $album->photos_count,
-                'url' => route('admin.galleries.edit', $album),
-            ]),
+            'galleries' => $this->galleries(),
             'enquiries' => ContactMessage::count(),
             'unread' => ContactMessage::whereNull('archived_at')->whereNull('read_at')->count(),
             'recent' => ContactMessage::whereNull('archived_at')->latest('id')->limit(5)
                 ->get(['id', 'name', 'project_type', 'created_at', 'read_at']),
+        ]);
+    }
+
+    public function categories(): Response
+    {
+        return Inertia::render('Admin/Categories', ['galleries' => $this->galleries()]);
+    }
+
+    private function galleries(): Collection
+    {
+        $albums = PortfolioGallery::ordered()->with('cover')->withCount('photos')->get();
+
+        return $albums->map(fn (PortfolioGallery $album): array => [
+            'title' => $album->title,
+            'published' => $album->published,
+            'thumbnail' => $album->cover?->preview,
+            'count' => $album->photos_count,
+            'url' => route('admin.galleries.edit', $album),
         ]);
     }
 

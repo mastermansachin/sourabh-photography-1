@@ -26,9 +26,11 @@ Route::prefix('fffzzz/administration')->name('admin.')->group(function (): void 
     Route::middleware(RequireAdmin::class)->group(function (): void {
         Route::get('/enquiries', [EnquiryController::class, 'index'])->name('enquiries.index');
         Route::patch('/enquiries/{id}', [EnquiryController::class, 'update'])->whereNumber('id')->name('enquiries.update');
+        Route::get('/categories', [AdminController::class, 'categories'])->name('categories');
         Route::prefix('galleries')->name('galleries.')->controller(GalleryAdminController::class)->group(function (): void {
             Route::post('/', 'store')->name('store');
             Route::get('/{gallery}', 'edit')->name('edit');
+            Route::patch('/{gallery}/position', 'move')->name('move');
             Route::patch('/{gallery}', 'update')->name('update');
             Route::delete('/{gallery}', 'destroy')->name('destroy');
             Route::post('/{gallery}/photos', 'upload')->name('upload');

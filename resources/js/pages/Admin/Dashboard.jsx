@@ -1,33 +1,18 @@
-import { useForm } from '@inertiajs/react';
-import { useRef } from 'react';
-import { TextField } from '../../components/Fields';
-import { Plus, ArrowUpRight, Images, Layers, Mail } from 'lucide-react';
+import NewCollection from '../../components/NewCollection';
+import { ArrowUpRight, Images, Layers, Mail } from 'lucide-react';
 import AdminLayout from '../../components/AdminLayout';
-import { Button, SiteLink } from '../../components/Actions';
+import { SiteLink } from '../../components/Actions';
 
 export default function Dashboard({ galleries, enquiries, unread, recent, adminUrl }) {
     const inbox = adminUrl + '/enquiries';
-    const modal = useRef(null);
-    const form = useForm({ title: '' });
     const photos = galleries.reduce((total, album) => total + album.count, 0);
     return <AdminLayout title="Dashboard">
         <div className="admin-heading">
             <div><small>Studio overview</small><h1>Dashboard</h1></div>
-            <Button onClick={() => modal.current.showModal()}><Plus size={18} />New collection</Button>
+            <NewCollection adminUrl={adminUrl} />
         </div>
-        <dialog className="admin-panel" ref={modal} aria-label="New collection" onClose={() => form.resetAndClearErrors()}>
-            <form onSubmit={event => { event.preventDefault(); form.post(adminUrl + '/galleries'); }}>
-                <h2>New collection</h2>
-                <TextField label="Collection name" name="title" value={form.data.title} required maxLength={60}
-                    error={form.errors.title} onChange={event => form.setData('title', event.target.value)} />
-                <div className="actions">
-                    <Button variant="text" onClick={() => modal.current.close()}>Cancel</Button>
-                    <Button type="submit" busy={form.processing}>Create draft</Button>
-                </div>
-            </form>
-        </dialog>
         <div className="admin-stats">
-            <div><Layers />Collections<strong>{galleries.length}</strong></div>
+            <SiteLink variant="plain" href={adminUrl + '/categories'}><Layers />Collections<strong>{galleries.length}</strong></SiteLink>
             <div><Images />Photographs<strong>{photos}</strong></div>
             <SiteLink variant="plain" href={inbox}><Mail />Enquiries<strong>{enquiries}</strong></SiteLink>
         </div>

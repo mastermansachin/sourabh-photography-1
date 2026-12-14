@@ -82,6 +82,20 @@ class GalleryAdminTest extends TestCase
         $this->get('/gallery?category=Fashion')->assertInertia(fn (AssertableInertia $page) => $page->where('items.0.title', 'Editorial portrait'));
     }
 
+    public function test_category_order_is_shared_by_the_homepage_and_admin(): void
+    {
+        $album = PortfolioGallery::whereTitle('Fashion')->firstOrFail();
+        $url = self::URL.'/'.$album->id.'/position';
+        $this->patch($url, ['direction' => 'up'])->assertRedirect(route('admin.index'));
+        $this->actingAs(User::factory()->create(['is_admin' => true]));
+        $this->patch($url, ['direction' => 'left'])->assertSessionHasErrors('direction');
+        $this->patch($url, ['direction' => 'up'])->assertSessionHasNoErrors();
+        $this->get('/')->assertInertia(fn (AssertableInertia $page) => $page->where('collections.1.title', 'Fashion'));
+        $this->get(route('admin.categories'))->assertInertia(fn (AssertableInertia $page) => $page->where('galleries.1.title', 'Fashion'));
+        $this->patch($url, ['direction' => 'down']);
+        $this->get('/gallery')->assertInertia(fn (AssertableInertia $page) => $page->where('collections.2.title', 'Fashion'));
+    }
+
     public function test_invalid_images_and_duplicate_or_reserved_titles_are_rejected(): void
     {
         $this->actingAs(User::factory()->create(['is_admin' => true]));

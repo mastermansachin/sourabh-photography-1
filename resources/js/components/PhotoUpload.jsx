@@ -29,7 +29,7 @@ async function prepare(file) {
 
 export default function PhotoUpload({ url }) {
     const input = useRef(null);
-    const [busy, setBusy] = useState(false);
+    const [progress, setProgress] = useState('');
     const [error, setError] = useState('');
     async function upload(event) {
         const files = Array.from(event.target.files);
@@ -37,23 +37,28 @@ export default function PhotoUpload({ url }) {
         if (!files.length) return;
         if (files.length > 6) return setError('Select up to six photos at a time.');
         setError('');
-        setBusy(true);
+
         try {
             const photos = [];
-            for (const file of files) photos.push(await prepare(file));
+            for (const file of files) {
+                setProgress('Compressing ' + (photos.length + 1) + ' of ' + files.length);
+                photos.push(await prepare(file));
+            }
+            setProgress('Uploading…');
             router.post(url, { photos }, {
                 preserveScroll: true,
+                onProgress: event => setProgress(event.percentage === 100 ? 'Saving photos…' : 'Uploading ' + event.percentage + '%'),
                 onError: errors => setError(Object.values(errors)[0]),
-                onFinish: () => setBusy(false),
+                onFinish: () => setProgress(''),
             });
         } catch (reason) {
             setError(reason.message || 'Could not read the selected file.');
-            setBusy(false);
+            setProgress('');
         }
     }
     return <div className="admin-upload">
         <input hidden type="file" ref={input} multiple accept="image/jpeg,image/png,image/webp" onChange={upload} />
-        <Button busy={busy} onClick={() => input.current.click()}><Upload size={16} />{busy ? 'Preparing photos…' : 'Add photos'}</Button>
+        <Button busy={!!progress} onClick={() => input.current.click()}><Upload size={16} />{progress || 'Add photos'}</Button>
         {error && <p role="alert">{error}</p>}
     </div>;
 }

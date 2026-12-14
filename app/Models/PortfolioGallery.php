@@ -31,8 +31,13 @@ class PortfolioGallery extends Model
         return $this->hasOne(GalleryPhoto::class)->ofMany(['position' => 'min', 'id' => 'min']);
     }
 
+    public static function ordered(): Builder
+    {
+        return static::query()->orderByRaw('position IS NULL')->orderBy('position')->orderBy('id');
+    }
+
     public static function live(): Builder
     {
-        return static::query()->where('published', true)->has('photos')->orderBy('id');
+        return static::ordered()->where('published', true)->has('photos');
     }
 }

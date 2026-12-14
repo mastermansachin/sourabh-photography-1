@@ -28,6 +28,11 @@ test('first login, gallery publishing, ordering and logout', async ({ page }) =>
     await expect(page.locator('h1')).toHaveText('Dashboard');
     await expect(page.locator('.admin-row img')).toHaveCount(9);
     await page.screenshot({ path: test.info().outputPath('dashboard.jpg') });
+    await page.getByRole('link', { name: 'Categories', exact: true }).click();
+    await page.getByLabel('Move Fashion up').click();
+    await expect(page.locator('.category-list .admin-row').nth(1)).toContainText('Fashion');
+    await page.getByLabel('Move Fashion down').click();
+    await expect(page.locator('.category-list .admin-row').nth(2)).toContainText('Fashion');
     await page.getByRole('button', { name: 'New collection' }).click();
     await page.getByLabel('Collection name').fill('Studio tests');
     await page.getByText('Create draft').click();

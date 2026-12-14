@@ -52,3 +52,9 @@
 .recent-enquiries .text-link { color: var(--highlight); font-size: 14px; white-space: nowrap }
 .recent-enquiries i { display: inline-block; width: 6px; height: 6px; margin: 0 8px 3px 0; background: var(--highlight); border-radius: 50% }
 .recent-enquiries .admin-row p { white-space: normal }
+.admin header nav { gap: clamp(14px, 1.8vw, 30px) }
+.admin header .pill { padding-inline: 16px }
+.category-list { margin-top: 28px }
+.category-list .admin-row > small:nth-of-type(2) { width: 112px; text-align: center }
+.category-list .admin-row > span, .category-list .pill { flex: none }
+.category-list .circle:disabled { opacity: .28 }

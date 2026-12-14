@@ -72,6 +72,32 @@ class GalleryAdminController extends Controller
         return redirect()->route('admin.index')->with('status', 'Collection deleted.');
     }
 
+    public function move(Request $request, PortfolioGallery $gallery): RedirectResponse
+    {
+        $direction = $request->validate(['direction' => ['required', Rule::in(['up', 'down'])]])['direction'];
+        DB::transaction(function () use ($gallery, $direction): void {
+            $albums = PortfolioGallery::ordered()->lockForUpdate()->get();
+            $index = $albums->search(fn (PortfolioGallery $item): bool => $item->is($gallery));
+            abort_if($index === false, 404);
+            $target = $index + ($direction === 'up' ? -1 : 1);
+            if (! isset($albums[$target])) {
+                return;
+            }
+            foreach ($albums as $i => $item) {
+                $item->position = match ($i) {
+                    $target => $index,
+                    $index => $target,
+                    default => $i,
+                };
+                if ($item->isDirty('position')) {
+                    $item->save();
+                }
+            }
+        });
+
+        return back()->with('status', 'Category order saved.');
+    }
+
     public function upload(Request $request, PortfolioGallery $gallery, GalleryImages $images): RedirectResponse
     {
         $request->validate([
