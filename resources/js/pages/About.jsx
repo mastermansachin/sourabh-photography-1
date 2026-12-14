@@ -1,7 +1,8 @@
+import StudioContact from '../components/StudioContact';
 import { SiteLink } from '../components/Actions';
 import { Head, useForm } from '@inertiajs/react';
 import { useEffect, useRef } from 'react';
-import { ArrowRight, ArrowUpRight, BriefcaseBusiness, Building2, Camera, Clock3, GraduationCap } from 'lucide-react';
+import { ArrowRight, BriefcaseBusiness, Building2, Camera, Clock3, GraduationCap } from 'lucide-react';
 import PortfolioLayout from './PortfolioLayout';
 import InquiryForm from './InquiryForm';
 import '../../css/studio.css';
@@ -47,7 +48,7 @@ function Services({ services, inquire }) {
     </section>;
 }
 
-export default function About({ clients, services, email, phone, address, directions, startAtInquiry, today, status, contact }) {
+export default function About({ clients, services, email, startAtInquiry, today, status, contact }) {
     const categories = services.flatMap(service => service.categories);
     const form = useForm({ name: '', reply: '', project_type: categories[0], shoot_date: '', message: '' });
     const inquiry = useRef(null);
@@ -72,17 +73,7 @@ export default function About({ clients, services, email, phone, address, direct
                     <div className="studio-info">
                         <small>Direct Email</small>
                         <SiteLink href={'mailto:' + email}>{email}</SiteLink>
-                        {phone && <>
-                            <small>Phone</small>
-                            <SiteLink href={'tel:' + phone.replace(/\s/g, '').replace(/^0(?=\d{10}$)/, '+91')}>{phone}</SiteLink>
-                        </>}
-                        <small>Studio Address</small>
-                        <address>
-                            {address}
-                            <SiteLink href={directions} target="_blank" rel="noopener noreferrer">
-                                Get directions <ArrowUpRight size={16} aria-hidden="true" />
-                            </SiteLink>
-                        </address>
+                        <StudioContact labels />
                         <small>Studio Hours</small>
                         <span>Mon – Sat, 09:00 – 19:00 IST</span>
                     </div>

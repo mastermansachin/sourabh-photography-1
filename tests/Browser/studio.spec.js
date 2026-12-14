@@ -6,7 +6,7 @@ async function checkContact(page) {
     const email = 'contact@commercialphotographybysaurabh.com';
     const info = page.locator('.studio-info');
     await expect(info.getByText(email)).toHaveAttribute('href', 'mailto:' + email);
-    await expect(page.locator('footer a[href^="mailto:"]')).toHaveAttribute('href', 'mailto:' + email);
+    await expect(page.locator('a[href^="mailto:"]')).toHaveCount(1);
     await expect(info.getByText('096509 39399')).toHaveAttribute('href', 'tel:+919650939399');
     const address = info.locator('address');
     await expect(address).toContainText('140 A, Pocket C, Mayur Vihar Phase II, Mayur Vihar, New Delhi, Delhi, 110091');

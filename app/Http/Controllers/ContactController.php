@@ -19,9 +19,7 @@ class ContactController extends Controller
             'services' => config('portfolio.services'),
             'clients' => config('portfolio.clients'),
             'today' => now('Asia/Kolkata')->toDateString(),
-            'phone' => config('portfolio.phone'),
-            'address' => config('portfolio.location'),
-            'directions' => config('portfolio.directions'),
+            'email' => config('portfolio.email'),
             'status' => $request->session()->get('status'),
         ]);
     }

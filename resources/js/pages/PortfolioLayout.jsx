@@ -1,3 +1,4 @@
+import StudioContact from '../components/StudioContact';
 import { Button, IconButton, SiteLink } from '../components/Actions';
 import { useRef, useState } from 'react';
 import { usePage } from '@inertiajs/react';
@@ -72,7 +73,7 @@ function Header({ light, toggle, collections, about, contact, studio }) {
 }
 
 export default function PortfolioLayout({ children, studio = false }) {
-    const { collections, contact, about, email } = usePage().props;
+    const { collections, contact, about } = usePage().props;
     const root = usePageMotion();
     const [light, setLight] = useState(() => localStorage.getItem('theme') === 'light');
     function toggle() {
@@ -97,9 +98,9 @@ export default function PortfolioLayout({ children, studio = false }) {
                             {collections.slice(0, 6).map(item => <SiteLink key={item.title} href={item.project ?? item.url}>{item.title}</SiteLink>)}
                         </div>
                     </div>
-                    <div className="desktop">
+                    <div className="footer-contact">
                         <h3>Connect</h3>
-                        <SiteLink href={'mailto:' + email}>{email}</SiteLink>
+                        <StudioContact />
                     </div>
                 </div>
                 <small>© {new Date().getFullYear()} Commercial Photography by Saurabh.</small>

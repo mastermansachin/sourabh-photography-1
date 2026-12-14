@@ -1,5 +1,27 @@
 import { test, expect } from '@playwright/test';
 
+async function checkFooter(page) {
+    const footer = page.locator('footer');
+    await expect(footer.locator('a[href^="mailto:"]')).toHaveCount(0);
+    const phone = footer.getByText('096509 39399');
+    await expect(phone).toBeVisible();
+    await expect(phone).toHaveAttribute('href', 'tel:+919650939399');
+    await expect(footer.locator('address')).toContainText('140 A, Pocket C, Mayur Vihar Phase II, Mayur Vihar, New Delhi, Delhi, 110091');
+    const directions = footer.getByRole('link', { name: 'Get directions' });
+    await expect(directions).toBeVisible();
+    await expect(directions).toHaveAttribute('href', /^https:\/\/www\.google\.com\/maps\/dir\/\/Glittering\+Shots,/);
+}
+
+test('footer contact links stay accessible on phones and tablets', async ({ page }) => {
+    await page.goto('/');
+    for (const width of [320, 390, 768, 1024]) {
+        await page.setViewportSize({ width, height: 800 });
+        await page.locator('footer').scrollIntoViewIfNeeded();
+        await checkFooter(page);
+        expect(await page.locator('footer').evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+    }
+});
+
 test('the same desktop navigation and footer appear on every page', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 850 });
     for (const path of ['/', '/gallery', '/about', '/contact', '/case-study/apex-manufacturing']) {
@@ -7,7 +29,7 @@ test('the same desktop navigation and footer appear on every page', async ({ pag
         await expect(page.getByRole('navigation', { name: 'Primary' }).getByRole('link'))
             .toHaveText(['Home', 'Work', 'Categories', 'About', 'Services', 'Contact']);
         await expect(page.locator('footer .links a')).toHaveCount(6);
-        await expect(page.locator('footer a[href^="mailto:"]')).toBeVisible();
+        await checkFooter(page);
         const studio = path === '/about' || path === '/contact';
         await expect(page.locator('header .pill.desktop')).toHaveAttribute('href', studio ? '#inquiry' : /\/contact$/);
     }

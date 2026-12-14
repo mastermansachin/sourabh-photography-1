@@ -47,7 +47,9 @@ class HandleInertiaRequests extends Middleware
                 'project' => $collection['title'] === 'Industrial' ? route('case-study.apex') : null,
                 'url' => route('gallery', ['category' => $collection['title']]),
             ]),
-            'email' => config('portfolio.email'),
+            'phone' => config('portfolio.phone'),
+            'address' => config('portfolio.location'),
+            'directions' => config('portfolio.directions'),
             'contact' => route('contact'),
             'about' => route('about'),
         ];
