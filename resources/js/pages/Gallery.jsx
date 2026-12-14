@@ -7,8 +7,8 @@ import PortfolioLayout from './PortfolioLayout';
 import '../../css/gallery.css';
 
 function PhotoViewer({ items }) {
-    const [index, select] = useState(Math.min(2, items.length - 1));
-    const [preview, showPreview] = useState(true);
+    const [index, select] = useState(0);
+    const [preview, showPreview] = useState(false);
     const [open, setOpen] = useState(false);
     const [twoColumns, setTwoColumns] = useState(false);
     const modal = useRef(null);
@@ -38,7 +38,6 @@ function PhotoViewer({ items }) {
 
     function view(i) {
         select(i);
-        showPreview(true);
         setOpen(true);
     }
 
@@ -70,7 +69,7 @@ function PhotoViewer({ items }) {
             <IconButton label="Close preview" onClick={() => showPreview(false)}><X /></IconButton>
         </aside>}
         <dialog ref={modal} className="lightbox" aria-label="Photo viewer"
-            onClose={() => setOpen(false)}
+            onClose={() => { setOpen(false); showPreview(true); }}
             onKeyDown={event => {
                 if (event.key === 'ArrowLeft') move(-1);
                 if (event.key === 'ArrowRight') move(1);

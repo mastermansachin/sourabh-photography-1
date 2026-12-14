@@ -31,7 +31,7 @@
 }
 .preview, .viewer-top, .viewer-bottom, .gallery button:not(.photo) { display: flex; align-items: center; justify-content: center }
 .preview {
-    position: fixed; z-index: 3; bottom: 24px; left: 50%; transform: translateX(-50%);
+    width: fit-content; max-width: 100%; margin: 12px auto 0;
     border-radius: 60px; border: 1px solid var(--line); background: var(--panel);
     padding: 9px 13px; box-shadow: 0 10px 35px #0004; white-space: nowrap;
 }

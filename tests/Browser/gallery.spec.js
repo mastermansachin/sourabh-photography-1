@@ -14,7 +14,13 @@ test('desktop masonry, preview and keyboard viewer stay in sync', async ({ page 
     await page.getByRole('button', { name: 'Two-column layout' }).click();
     await expect(grid).toHaveCSS('column-count', '2');
     const preview = page.getByRole('complementary');
+    await expect(preview).toHaveCount(0);
+    await grid.getByRole('button', { name: 'View Reviewing the brief' }).click();
+    await expect(page.getByRole('dialog')).toContainText('03 / 10');
+    await page.keyboard.press('Escape');
     await expect(preview).toContainText('03 / 10');
+    const photos = await grid.boundingBox();
+    expect((await preview.boundingBox()).y).toBeGreaterThanOrEqual(photos.y + photos.height);
     await preview.getByRole('button', { name: 'Previous photo' }).click();
     await preview.getByText('Office portrait in window light').click();
     const dialog = page.getByRole('dialog');
