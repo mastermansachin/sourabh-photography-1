@@ -34,12 +34,11 @@ function Services({ services, inquire }) {
                 const Icon = icons[index];
                 return <article key={service.title}>
                     <Icon size={27} strokeWidth={1.5} aria-hidden="true" />
-                    <div>
-                        <h3>{service.title}</h3>
-                        <p>{service.categories.join(', ')}</p>
-                    </div>
-                    <ul>{service.details.map(detail => <li key={detail}>{detail}</li>)}</ul>
-                    <SiteLink href="#inquiry" onClick={() => inquire(service.categories[0])}>
+                    <h3>{service.title}</h3>
+                    <ul>{service.categories.map(category => <li key={category}>
+                        <SiteLink href="#booking-form" onClick={() => inquire(category)}>{category}</SiteLink>
+                    </li>)}</ul>
+                    <SiteLink href="#booking-form" onClick={() => inquire(service.categories[0])}>
                         Inquire <ArrowRight size={17} aria-hidden="true" />
                     </SiteLink>
                 </article>;
@@ -48,8 +47,9 @@ function Services({ services, inquire }) {
     </section>;
 }
 
-export default function About({ clients, services, email, phone, address, directions, startAtInquiry, collections, today, status, contact }) {
-    const form = useForm({ name: '', reply: '', project_type: collections[0].title, shoot_date: '', message: '' });
+export default function About({ clients, services, email, phone, address, directions, startAtInquiry, today, status, contact }) {
+    const categories = services.flatMap(service => service.categories);
+    const form = useForm({ name: '', reply: '', project_type: categories[0], shoot_date: '', message: '' });
     const inquiry = useRef(null);
 
     useEffect(() => {
@@ -87,7 +87,7 @@ export default function About({ clients, services, email, phone, address, direct
                         <span>Mon – Sat, 09:00 – 19:00 IST</span>
                     </div>
                 </div>
-                <InquiryForm {...{ form, collections, today, status, contact }} />
+                <InquiryForm {...{ form, categories, today, status, contact }} />
             </section>
         </main>
     </PortfolioLayout>;

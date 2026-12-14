@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { Button } from '../components/Actions';
 import { DateField, SelectField, TextField } from '../components/Fields';
 
-export default function InquiryForm({ form, collections, today, status, contact }) {
+export default function InquiryForm({ form, categories, today, status, contact }) {
     const errors = { ...form.errors, reply: form.errors.email || form.errors.phone };
     useEffect(() => {
         if (form.hasErrors) {
@@ -32,8 +32,8 @@ export default function InquiryForm({ form, collections, today, status, contact 
     return <form id="booking-form" onSubmit={submit}>
         <TextField {...field('name', 'Full Name')} autoComplete="name" placeholder="Aarav Mehta" required maxLength={120} />
         <TextField {...field('reply', 'Email / Phone')} autoCapitalize="none" placeholder="aarav@company.com" required maxLength={190} />
-        <SelectField {...field('project_type', 'Photography Category')}>
-            {collections.map(({ title }) => <option key={title} value={title}>{title}</option>)}
+        <SelectField {...field('project_type', 'Service')}>
+            {categories.map(title => <option key={title} value={title}>{title}</option>)}
         </SelectField>
         <DateField name="shoot_date" label="Estimated Shoot Date" min={today} value={form.data.shoot_date}
             error={errors.shoot_date} onValueChange={date => form.setData('shoot_date', date)} />

@@ -1,5 +1,7 @@
 import { test, expect } from '@playwright/test';
 
+test.use({ reducedMotion: 'reduce' });
+
 async function checkContact(page) {
     const email = 'contact@commercialphotographybysaurabh.com';
     const info = page.locator('.studio-info');
@@ -21,11 +23,20 @@ test('desktop studio links each service to a prefilled inquiry', async ({ page }
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({ path: test.info().outputPath('studio.jpg'), fullPage: true });
     await expect(page.locator('#services article')).toHaveCount(4);
-    await expect(page.locator('select option')).toHaveCount(9);
-    const categories = ['Business Portraits', 'Fashion', 'Interiors', 'School & College'];
+    const services = [
+        'Business Portrait Photography', 'Corporate Event Photography', 'Corporate Films', 'Interview Bytes', 'Podcast Shoots',
+        'Fashion Photography', 'Food Photography', 'Blog Photography', 'Art Photography',
+        'Interior & Exterior Photography', 'Architectural Photography', 'Industrial Photography',
+        'School & College Photography', 'Sports Photography', 'Kids Photography',
+    ];
+    await expect(page.locator('#services li a')).toHaveText(services);
+    await expect(page.locator('#project_type option')).toHaveText(services);
+    await page.getByRole('link', { name: 'Podcast Shoots' }).click();
+    await expect(page.locator('#project_type')).toHaveValue('Podcast Shoots');
+    const categories = ['Business Portrait Photography', 'Fashion Photography', 'Interior & Exterior Photography', 'School & College Photography'];
     for (const [index, title] of categories.entries()) {
         await page.getByRole('link', { name: 'Inquire', exact: true }).nth(index).click();
-        await expect(page.getByLabel('Photography Category')).toHaveValue(title);
+        await expect(page.getByLabel('Service', { exact: true })).toHaveValue(title);
     }
     await expect(page.locator('#booking-form')).toBeInViewport();
 });
@@ -60,8 +71,8 @@ test.describe('mobile studio', () => {
         await checkContact(page);
         const cards = page.locator('#services article');
         expect((await cards.nth(1).boundingBox()).y).toBeGreaterThan((await cards.first().boundingBox()).y);
-        await cards.nth(2).getByText('Inquire').tap();
-        await expect(page.getByLabel('Photography Category')).toHaveValue('Interiors');
+        await cards.nth(2).getByText('Interior & Exterior Photography').tap();
+        await expect(page.getByLabel('Service', { exact: true })).toHaveValue('Interior & Exterior Photography');
         await expect(page.locator('#inquiry')).toBeInViewport();
         await page.getByLabel('Full Name').tap();
         await expect(page.getByRole('navigation', { name: 'Quick navigation' })).toBeHidden();

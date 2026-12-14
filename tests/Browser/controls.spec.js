@@ -56,20 +56,20 @@ test('calendar handles keyboard selection, month changes, cancellation and clear
 
 test('dropdown selection and field styling follow the active palette', async ({ page }) => {
     await page.goto('/contact');
-    const category = page.getByLabel('Photography Category');
+    const category = page.getByLabel('Service', { exact: true });
     await category.click();
     await page.screenshot({ path: test.info().outputPath('dropdown.jpg') });
     await page.keyboard.press('End');
     await page.keyboard.press('Enter');
-    await expect(category).toHaveValue('Kids');
+    await expect(category).toHaveValue('Kids Photography');
     await page.getByRole('button', { name: 'Use light theme' }).click();
-    for (const label of ['Full Name', 'Email / Phone', 'Project Brief', 'Photography Category', 'Estimated Shoot Date']) {
+    for (const label of ['Full Name', 'Email / Phone', 'Project Brief', 'Service', 'Estimated Shoot Date']) {
         const control = page.getByLabel(label);
         await control.focus();
         await expect(control).toHaveCSS('border-color', 'rgb(128, 92, 46)');
         await expect(control).toHaveCSS('font-size', '16px');
     }
-    await expect(category).toHaveValue('Kids');
+    await expect(category).toHaveValue('Kids Photography');
 });
 
 test.describe('phone controls', () => {
@@ -78,8 +78,8 @@ test.describe('phone controls', () => {
     test('date sheet and long categories fit narrow screens in light mode', async ({ page }) => {
         await page.goto('/contact');
         await page.getByLabel('Use light theme').tap();
-        const category = page.getByLabel('Photography Category');
-        await category.selectOption('School & College');
+        const category = page.getByLabel('Service', { exact: true });
+        await category.selectOption('School & College Photography');
         const open = page.getByRole('button', { name: 'Open calendar' });
         const sheet = page.getByRole('dialog', { name: 'Choose date' });
         const date = page.getByLabel('Estimated Shoot Date');
@@ -88,7 +88,7 @@ test.describe('phone controls', () => {
             await page.setViewportSize({ width, height: width === 320 ? 568 : 844 });
             await open.scrollIntoViewIfNeeded();
             await expect(open).toHaveCSS('height', '44px');
-            await expect(category).toHaveValue('School & College');
+            await expect(category).toHaveValue('School & College Photography');
             await page.screenshot({ path: test.info().outputPath('fields-' + width + '.jpg') });
             await open.tap();
             await expect(sheet).toBeVisible();

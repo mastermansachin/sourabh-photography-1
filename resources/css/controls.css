@@ -58,7 +58,7 @@ select.control { appearance: none; cursor: pointer; text-overflow: ellipsis }
 select.control:open + .select-icon { transform: translateY(-50%) rotate(180deg) }
 @supports (appearance: base-select) {
     select.control, select.control::picker(select) { appearance: base-select }
-    select.control { display: block; overflow: hidden; white-space: nowrap }
+    select.control { display: block; min-height: 50px; height: auto; white-space: normal }
     select.control::picker-icon { display: none }
     select.control::picker(select) {
         padding: 5px; margin-block: 6px; border-radius: 6px; border: 1px solid var(--line);

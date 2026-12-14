@@ -39,24 +39,39 @@ return [
     'clients' => ['Apex', 'Meridian', 'Kensington', 'Vanguard', 'Northstar'],
     'services' => [
         [
-            'title' => 'Corporate & Executive',
-            'categories' => ['Business Portraits', 'Corporate Events'],
-            'details' => ['Studio & on-site executive headshots', 'Keynote & summit coverage', 'Consistent team branding sets'],
+            'title' => 'Corporate & Film',
+            'categories' => [
+                'Business Portrait Photography',
+                'Corporate Event Photography',
+                'Corporate Films',
+                'Interview Bytes',
+                'Podcast Shoots',
+            ],
         ],
         [
             'title' => 'Brand & Editorial',
-            'categories' => ['Fashion', 'Art Photography'],
-            'details' => ['Lookbooks & campaign editorials', 'Conceptual still-life & fine art', 'Custom set lighting & art direction'],
+            'categories' => [
+                'Fashion Photography',
+                'Food Photography',
+                'Blog Photography',
+                'Art Photography',
+            ],
         ],
         [
             'title' => 'Spaces & Industry',
-            'categories' => ['Interiors', 'Industrial'],
-            'details' => ['Architectural & commercial interiors', 'Manufacturing floors & robotics', 'Perspective-corrected print plates'],
+            'categories' => [
+                'Interior & Exterior Photography',
+                'Architectural Photography',
+                'Industrial Photography',
+            ],
         ],
         [
             'title' => 'Institutional & Lifestyle',
-            'categories' => ['School & College', 'Sports', 'Kids'],
-            'details' => ['Campus architecture & prospectus', 'High-speed sports photography', 'Natural-light youth portraits'],
+            'categories' => [
+                'School & College Photography',
+                'Sports Photography',
+                'Kids Photography',
+            ],
         ],
     ],
 ];
