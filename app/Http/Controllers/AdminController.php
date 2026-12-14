@@ -37,7 +37,9 @@ class AdminController extends Controller
                 'url' => route('admin.galleries.edit', $album),
             ]),
             'enquiries' => ContactMessage::count(),
-            'recent' => ContactMessage::latest('id')->limit(5)->get(['id', 'name', 'project_type', 'created_at']),
+            'unread' => ContactMessage::whereNull('archived_at')->whereNull('read_at')->count(),
+            'recent' => ContactMessage::whereNull('archived_at')->latest('id')->limit(5)
+                ->get(['id', 'name', 'project_type', 'created_at', 'read_at']),
         ]);
     }
 

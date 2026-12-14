@@ -1,0 +1,25 @@
+.enquiry-tabs { justify-content: start; gap: 10px; margin-bottom: 32px }
+.enquiry-tabs span { font-variant-numeric: tabular-nums; opacity: .82 }
+.enquiry-columns { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 32px; align-items: start }
+.enquiry-row { display: grid; gap: 8px; padding: 18px 16px; border-bottom: 1px solid var(--line); border-left: 2px solid transparent }
+.enquiry-row:hover { background: var(--panel) }
+.enquiry-row[aria-current] { background: color-mix(in srgb, var(--accent) 9%, var(--bg)); border-left-color: var(--accent) }
+.enquiry-row > div, .brief-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px }
+.enquiry-row > div:first-child span, .enquiry-row p { overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+.enquiry-row time, .enquiry-row p, .enquiry-state, .enquiry-brief p, .brief-heading span { font-size: 14px; color: var(--muted) }
+.enquiry-row time, .enquiry-state, .brief-contact svg { flex: none }
+.enquiry-state.Unread { color: var(--highlight) }
+.enquiry-state.Unread::before { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: currentColor; margin: 0 6px 2px 0 }
+.enquiry-pages { padding: 18px; color: var(--muted) }
+.enquiry-brief { position: sticky; top: 102px; padding: clamp(24px, 3vw, 44px); overflow-wrap: anywhere }
+.enquiry-brief h2 { margin: 20px 0 4px; font-size: 36px }
+.brief-contact, .enquiry-brief .actions { display: flex; flex-wrap: wrap; gap: 14px 24px; margin-top: 24px }
+.brief-contact a { display: inline-flex; align-items: center; gap: 9px; color: var(--highlight); min-width: 0 }
+.enquiry-brief dl { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; border-block: 1px solid var(--line); margin: 26px 0; padding: 22px 0 }
+.enquiry-brief dt { color: var(--muted); font-size: 14px }
+.enquiry-brief dd { margin: 6px 0 0 }
+.brief-message { margin-top: 10px; line-height: 1.7; white-space: pre-wrap }
+.enquiry-brief .actions { border-top: 1px solid var(--line); padding-top: 24px; gap: 12px }
+.enquiry-brief .pill { padding-inline: 18px }
+.enquiry-brief .text-link:is(button) { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); margin-left: auto; padding: 10px 0 }
+.brief-history:not(:empty) { margin-top: 22px }

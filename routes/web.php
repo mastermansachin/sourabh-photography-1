@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\EnquiryController;
 use App\Http\Controllers\GalleryAdminController;
 use App\Http\Controllers\PageController;
 use App\Http\Middleware\RequireAdmin;
@@ -23,6 +24,8 @@ Route::prefix('fffzzz/administration')->name('admin.')->group(function (): void 
     Route::get('/', [AdminController::class, 'index'])->name('index');
     Route::post('/login', [AdminController::class, 'login'])->middleware('throttle:5,1')->name('login');
     Route::middleware(RequireAdmin::class)->group(function (): void {
+        Route::get('/enquiries', [EnquiryController::class, 'index'])->name('enquiries.index');
+        Route::patch('/enquiries/{id}', [EnquiryController::class, 'update'])->whereNumber('id')->name('enquiries.update');
         Route::prefix('galleries')->name('galleries.')->controller(GalleryAdminController::class)->group(function (): void {
             Route::post('/', 'store')->name('store');
             Route::get('/{gallery}', 'edit')->name('edit');
