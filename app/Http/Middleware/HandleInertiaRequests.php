@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\CaseStudy;
 use App\Models\PortfolioGallery;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -51,7 +52,8 @@ class HandleInertiaRequests extends Middleware
             return [];
         }
 
-        $albums = PortfolioGallery::live();
+        $albums = PortfolioGallery::live()->with(['studies' => fn ($query) => $query->where('published', true)
+            ->has('photos')->select('id', 'portfolio_gallery_id', 'title', 'slug', 'featured')]);
         if ($request->routeIs('home')) {
             $albums->with('cover')->withCount('photos');
         }
@@ -65,7 +67,10 @@ class HandleInertiaRequests extends Middleware
                     'cover' => $collection->cover->image,
                     'thumbnail' => $collection->cover->preview,
                 ] : []),
-                'project' => $collection->source === 'Industrial' ? route('case-study.apex') : null,
+                'project' => $collection->studies->firstWhere('featured', true)?->publicUrl(),
+                'studies' => $collection->studies->map(fn (CaseStudy $study): array => [
+                    'title' => $study->title, 'url' => $study->publicUrl(),
+                ]),
                 'url' => route('gallery', ['category' => $collection->title]),
             ]),
             'phone' => config('portfolio.phone'),

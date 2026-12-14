@@ -93,7 +93,7 @@ class PortfolioTest extends TestCase
             ->assertDontSee('/sample/')
             ->assertInertia(fn (AssertableInertia $page) => $page
                 ->component('Apex')
-                ->where('collections.3.project', route('case-study.apex'))
+                ->where('collections.3.project', route('case-study.show', 'apex-manufacturing'))
                 ->where('hero.image', '/images/portfolio/apex-hero.webp')
                 ->has('photos', 5)
                 ->where('nextProject.url', route('gallery', ['category' => 'Interiors']))

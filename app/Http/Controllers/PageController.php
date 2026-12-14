@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\CaseStudy;
 use App\Models\GalleryPhoto;
 use App\Models\PortfolioGallery;
 use Illuminate\Http\Request;
@@ -41,23 +42,28 @@ class PageController extends Controller
         ]);
     }
 
-    public function apex(): Response
+    public function study(Request $request, string $slug): Response|\Symfony\Component\HttpFoundation\Response
     {
-        $next = PortfolioGallery::live()->with('cover')->where('source', 'Interiors')->first();
-        $collections = collect(config('portfolio.collections'))->keyBy('title');
-        $industrial = $collections['Industrial'];
-        $captions = config('portfolio.captions.Industrial');
+        $study = CaseStudy::whereSlug($slug)->where('published', true)
+            ->whereHas('gallery', fn ($query) => $query->where('published', true))
+            ->with(['gallery', 'photos'])->first();
+        if (! $study || $study->photos->isEmpty()) {
+            return $this->notFound($request);
+        }
+
+        $next = $study->next_gallery_id ? PortfolioGallery::live()->with('cover')->find($study->next_gallery_id) : null;
+        $hero = $study->photos->first();
 
         return Inertia::render('Apex', [
+            'study' => $study->only('title', 'client', 'location', 'deliverables', 'brief', 'approach'),
+            'category' => $study->gallery->title,
             'hero' => [
-                'image' => '/images/portfolio/apex-hero.webp',
-                'preview' => $industrial['previews'][0],
-                'title' => $captions[0],
+                'image' => $hero->pivot->wide_image ?? $hero->image,
+                'preview' => $hero->preview,
+                'title' => $hero->caption,
             ],
-            'photos' => collect([2, 1, 3, 4, 5])->map(fn (int $index): array => [
-                'image' => $industrial['images'][$index],
-                'preview' => $industrial['previews'][$index],
-                'title' => $captions[$index],
+            'photos' => $study->photos->slice(1)->values()->map(fn (GalleryPhoto $photo): array => [
+                'image' => $photo->image, 'preview' => $photo->preview, 'title' => $photo->caption,
             ]),
             'nextProject' => $next ? [
                 'image' => $next->cover->preview,

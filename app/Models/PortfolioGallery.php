@@ -26,6 +26,11 @@ class PortfolioGallery extends Model
         return $this->hasMany(GalleryPhoto::class)->orderBy('position')->orderBy('id');
     }
 
+    public function studies(): HasMany
+    {
+        return $this->hasMany(CaseStudy::class);
+    }
+
     public function cover(): HasOne
     {
         return $this->hasOne(GalleryPhoto::class)->ofMany(['position' => 'min', 'id' => 'min']);

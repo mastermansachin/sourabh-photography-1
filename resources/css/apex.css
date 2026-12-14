@@ -74,3 +74,6 @@
     .next-project h2 { font-size: 21px; overflow-wrap: anywhere }
     .next-project .circle { width: 36px; height: 36px }
 }
+.apex { overflow-wrap: anywhere }
+.apex .project-text p { white-space: pre-line }
+.story > .text-link { color: var(--highlight); justify-self: start }

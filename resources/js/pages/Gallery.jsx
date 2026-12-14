@@ -96,7 +96,7 @@ function PhotoViewer({ items }) {
 export default function Gallery({ active, items, gallery, collections }) {
     const title = active || 'All Photography';
     const categories = [{ title: 'All', url: gallery }, ...collections];
-    const project = collections.find(item => item.title === active)?.project;
+    const studies = collections.find(item => item.title === active)?.studies || [];
     const filters = useFilterMotion(active);
     const selected = useRef(null);
 
@@ -109,7 +109,7 @@ export default function Gallery({ active, items, gallery, collections }) {
         <main className="wrap gallery" data-category={active}>
             <div className="gallery-heading">
                 <h1>{title}</h1>
-                {project && <p><SiteLink inertia href={project}>View case study — Apex Manufacturing ↗</SiteLink></p>}
+                {studies.map(study => <p key={study.url}><SiteLink inertia href={study.url}>View case study — {study.title} ↗</SiteLink></p>)}
                 {active === 'Business Portraits' && <>
                     <p className="desktop">Refined executive headshots, leadership branding, and cohesive corporate team imagery crafted for annual reports, press features, and modern digital presence.</p>
                     <p className="mobile">Executive headshots, leadership branding, and cohesive corporate team imagery crafted for annual reports and press.</p>

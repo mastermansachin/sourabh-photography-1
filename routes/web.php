@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PageController::class, 'home'])->name('home');
 Route::get('/gallery', [PageController::class, 'gallery'])->name('gallery');
-Route::get('/case-study/apex-manufacturing', [PageController::class, 'apex'])->name('case-study.apex');
+Route::get('/case-study/{slug}', [PageController::class, 'study'])->name('case-study.show');
 Route::get('/about', [ContactController::class, 'show'])->name('about');
 Route::get('/contact', [ContactController::class, 'show'])->name('contact');
 Route::post('/contact', [ContactController::class, 'store'])

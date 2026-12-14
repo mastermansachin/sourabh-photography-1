@@ -60,6 +60,9 @@ class GalleryAdminController extends Controller
     {
         $uploads = DB::transaction(function () use ($gallery) {
             $album = PortfolioGallery::lockForUpdate()->findOrFail($gallery->id);
+            if ($album->studies()->exists()) {
+                throw ValidationException::withMessages(['gallery' => 'Move or delete the linked case studies before deleting this collection.']);
+            }
             $ids = $album->photos()->whereNotNull('upload')->pluck('upload');
             $album->delete();
 
@@ -146,6 +149,9 @@ class GalleryAdminController extends Controller
             $index = array_search($photo, $ids, true);
             array_splice($ids, $index, 1);
             if ($action === 'remove') {
+                if ($item->studies()->exists()) {
+                    throw ValidationException::withMessages(['photo' => 'Remove this photograph from its case studies first.']);
+                }
                 $item->delete();
                 if (! $ids) {
                     $album->update(['published' => false]);

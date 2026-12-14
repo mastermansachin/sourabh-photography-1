@@ -48,6 +48,7 @@ function Photo({ item, index, last, url }) {
 }
 
 export default function Gallery({ adminUrl, gallery, photos, publicUrl }) {
+    const [deleteError, setDeleteError] = useState('');
     const url = adminUrl + '/galleries/' + gallery.id;
     const form = useForm({ title: gallery.title, published: gallery.published });
     function save(event) {
@@ -56,7 +57,7 @@ export default function Gallery({ adminUrl, gallery, photos, publicUrl }) {
     }
     function remove() {
         if (window.confirm('Delete “' + gallery.title + '” and all its uploaded photos? This cannot be undone.')) {
-            router.delete(url);
+            router.delete(url, { onError: errors => setDeleteError(errors.gallery), preserveScroll: true });
         }
     }
     return <AdminLayout title={gallery.title}>
@@ -74,7 +75,6 @@ export default function Gallery({ adminUrl, gallery, photos, publicUrl }) {
             <Button type="submit" busy={form.processing}>Save collection</Button>
             {form.errors.published && <p role="alert">{form.errors.published}</p>}
         </form>
-        {gallery.source === 'Industrial' && <p>The Industrial card opens the separate Apex case study. This gallery appears in the photography filters.</p>}
         <div className="admin-heading">
             <div><h2>Photographs</h2><p>The first photo is the cover. Add up to six JPEG, PNG or WebP images at a time.</p></div>
             <PhotoUpload url={url + '/photos'} />
@@ -83,6 +83,7 @@ export default function Gallery({ adminUrl, gallery, photos, publicUrl }) {
         <div className="admin-photos">
             {photos.map((item, index) => <Photo key={item.id} {...{ item, index }} last={index === photos.length - 1} url={url + '/photos'} />)}
         </div>
+        {deleteError && <p role="alert">{deleteError}</p>}
         <Button variant="text" className="admin-delete" onClick={remove}>Delete collection</Button>
     </AdminLayout>;
 }
