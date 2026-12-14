@@ -14,7 +14,7 @@ class PortfolioGallery extends Model
     /** @use HasFactory<PortfolioGalleryFactory> */
     use HasFactory;
 
-    protected $fillable = ['title', 'published'];
+    protected $fillable = ['title', 'published', 'introduction', 'mobile_introduction'];
 
     protected function casts(): array
     {

@@ -93,7 +93,7 @@ function PhotoViewer({ items }) {
     </>;
 }
 
-export default function Gallery({ active, items, gallery, collections }) {
+export default function Gallery({ introduction, mobileIntroduction, active, items, gallery, collections }) {
     const title = active || 'All Photography';
     const categories = [{ title: 'All', url: gallery }, ...collections];
     const studies = collections.find(item => item.title === active)?.studies || [];
@@ -110,10 +110,8 @@ export default function Gallery({ active, items, gallery, collections }) {
             <div className="gallery-heading">
                 <h1>{title}</h1>
                 {studies.map(study => <p key={study.url}><SiteLink inertia href={study.url}>View case study — {study.title} ↗</SiteLink></p>)}
-                {active === 'Business Portraits' && <>
-                    <p className="desktop">Refined executive headshots, leadership branding, and cohesive corporate team imagery crafted for annual reports, press features, and modern digital presence.</p>
-                    <p className="mobile">Executive headshots, leadership branding, and cohesive corporate team imagery crafted for annual reports and press.</p>
-                </>}
+                {introduction && <p className="desktop">{introduction}</p>}
+                {(mobileIntroduction || introduction) && <p className="mobile">{mobileIntroduction || introduction}</p>}
             </div>
             <div className="gallery-body">
                 <nav ref={filters} aria-label="Photography categories" className="switcher">

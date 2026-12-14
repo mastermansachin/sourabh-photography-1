@@ -35,7 +35,7 @@ class GalleryAdminController extends Controller
     public function edit(PortfolioGallery $gallery): Response
     {
         return Inertia::render('Admin/Gallery', [
-            'gallery' => $gallery->only('id', 'title', 'published', 'source'),
+            'gallery' => $gallery->only('id', 'title', 'published', 'source', 'introduction', 'mobile_introduction'),
             'photos' => $gallery->photos()->get(['id', 'preview', 'caption']),
             'publicUrl' => route('gallery', ['category' => $gallery->title]),
         ]);
@@ -44,13 +44,17 @@ class GalleryAdminController extends Controller
     public function update(Request $request, PortfolioGallery $gallery): RedirectResponse
     {
         $title = $this->title($request, $gallery);
-        $request->validate(['published' => ['required', 'boolean']]);
-        DB::transaction(function () use ($request, $gallery, $title): void {
+        $details = $request->validate([
+            'published' => ['required', 'boolean'],
+            'introduction' => ['nullable', 'string', 'max:800'],
+            'mobile_introduction' => ['nullable', 'string', 'max:400'],
+        ]);
+        DB::transaction(function () use ($request, $gallery, $title, $details): void {
             $album = PortfolioGallery::lockForUpdate()->findOrFail($gallery->id);
             if ($request->boolean('published') && ! $album->photos()->exists()) {
                 throw ValidationException::withMessages(['published' => 'Add at least one photo before publishing.']);
             }
-            $album->update(['title' => $title, 'published' => $request->boolean('published')]);
+            $album->update(['title' => $title, ...$details]);
         });
 
         return back()->with('status', 'Collection saved.');

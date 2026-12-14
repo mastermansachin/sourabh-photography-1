@@ -27,7 +27,8 @@ class PageController extends Controller
     {
         $category = $request->query('category');
         $albums = PortfolioGallery::live()->get();
-        $active = $albums->firstWhere('title', '===', $category)?->title;
+        $selected = $albums->firstWhere('title', '===', $category);
+        $active = $selected?->title;
         $items = $albums->when($active !== null, fn ($list) => $list->whereStrict('title', $active))
             ->load('photos')->flatMap(fn (PortfolioGallery $album) => $album->photos->map(
                 fn (GalleryPhoto $photo): array => [
@@ -37,6 +38,8 @@ class PageController extends Controller
 
         return Inertia::render('Gallery', [
             'active' => $active,
+            'introduction' => $selected?->introduction,
+            'mobileIntroduction' => $selected?->mobile_introduction,
             'items' => $items,
             'gallery' => route('gallery'),
         ]);

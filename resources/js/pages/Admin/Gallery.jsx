@@ -50,7 +50,8 @@ function Photo({ item, index, last, url }) {
 export default function Gallery({ adminUrl, gallery, photos, publicUrl }) {
     const [deleteError, setDeleteError] = useState('');
     const url = adminUrl + '/galleries/' + gallery.id;
-    const form = useForm({ title: gallery.title, published: gallery.published });
+    const form = useForm({ title: gallery.title, published: gallery.published,
+        introduction: gallery.introduction ?? '', mobile_introduction: gallery.mobile_introduction ?? '' });
     function save(event) {
         event.preventDefault();
         form.patch(url, { preserveScroll: true, onSuccess: () => form.setData('title', form.data.title.trim()) });
@@ -70,6 +71,11 @@ export default function Gallery({ adminUrl, gallery, photos, publicUrl }) {
         <form className="admin-settings admin-panel" onSubmit={save}>
             <TextField name="title" label="Collection name" required maxLength={60} value={form.data.title}
                 error={form.errors.title} onChange={event => form.setData('title', event.target.value)} />
+            <TextField name="introduction" label="Gallery introduction" multiline rows={3} maxLength={800}
+                value={form.data.introduction} error={form.errors.introduction} onChange={event => form.setData('introduction', event.target.value)} />
+            <TextField name="mobile_introduction" label="Mobile introduction" multiline rows={3} maxLength={400}
+                placeholder="Leave blank to use the gallery introduction" value={form.data.mobile_introduction}
+                error={form.errors.mobile_introduction} onChange={event => form.setData('mobile_introduction', event.target.value)} />
             <label><input type="checkbox" checked={photos.length > 0 && form.data.published}
                 disabled={!photos.length} onChange={event => form.setData('published', event.target.checked)} /> Published</label>
             <Button type="submit" busy={form.processing}>Save collection</Button>

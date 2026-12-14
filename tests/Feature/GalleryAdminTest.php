@@ -24,6 +24,20 @@ class GalleryAdminTest extends TestCase
         Storage::fake('local');
     }
 
+    public function test_gallery_introductions_follow_a_renamed_collection_and_can_be_cleared(): void
+    {
+        $gallery = PortfolioGallery::whereTitle('Business Portraits')->firstOrFail();
+        $this->actingAs(User::factory()->create(['is_admin' => true]));
+        $url = self::URL.'/'.$gallery->id;
+        $details = ['title' => 'Portraits', 'published' => true];
+        $this->patch($url, $details + ['introduction' => 'Long copy', 'mobile_introduction' => 'Short copy'])->assertSessionHasNoErrors();
+        $this->get('/gallery?category=Portraits')->assertInertia(fn (AssertableInertia $page) => $page
+            ->where('introduction', 'Long copy')->where('mobileIntroduction', 'Short copy'));
+        $this->getJson('/api/v1/galleries/'.$gallery->id)->assertJsonPath('data.introduction', 'Long copy');
+        $this->patch($url, $details + ['introduction' => '', 'mobile_introduction' => ''])->assertSessionHasNoErrors();
+        $this->get('/gallery?category=Portraits')->assertInertia(fn (AssertableInertia $page) => $page->where('introduction', null));
+    }
+
     public function test_guests_and_non_admins_cannot_edit_collections(): void
     {
         $album = PortfolioGallery::firstOrFail();

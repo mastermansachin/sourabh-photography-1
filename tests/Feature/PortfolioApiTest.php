@@ -21,6 +21,7 @@ class PortfolioApiTest extends TestCase
         $expected = [
             'id' => $gallery->id,
             'title' => $gallery->title,
+            'introduction' => null, 'mobile_introduction' => null,
             'photo_count' => 2,
             'cover' => [
                 'id' => $cover->id, 'caption' => $cover->caption,

@@ -15,6 +15,8 @@ class GalleryResource extends JsonResource
         return [
             'id' => $this->id,
             'title' => $this->title,
+            'introduction' => $this->introduction,
+            'mobile_introduction' => $this->mobile_introduction,
             'photo_count' => $this->photos_count,
             'cover' => new PhotoResource($this->cover),
             'url' => route('gallery', ['category' => $this->title]),
