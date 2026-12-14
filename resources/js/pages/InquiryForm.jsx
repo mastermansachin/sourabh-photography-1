@@ -1,8 +1,15 @@
+import { useEffect } from 'react';
 import { Button } from '../components/Actions';
 import { DateField, SelectField, TextField } from '../components/Fields';
 
 export default function InquiryForm({ form, collections, today, status, contact }) {
     const errors = { ...form.errors, reply: form.errors.email || form.errors.phone };
+    useEffect(() => {
+        if (form.hasErrors) {
+            document.querySelector('#booking-form [aria-invalid=true]')?.focus();
+        }
+    }, [form.hasErrors, form.errors]);
+
     function field(name, label) {
         return {
             name, label, error: errors[name], value: form.data[name],
@@ -19,7 +26,6 @@ export default function InquiryForm({ form, collections, today, status, contact 
         form.post(contact, {
             preserveScroll: true,
             onSuccess: () => form.reset(),
-            onError: () => requestAnimationFrame(() => document.querySelector('#booking-form [aria-invalid=true]')?.focus()),
         });
     }
 

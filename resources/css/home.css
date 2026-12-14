@@ -89,6 +89,7 @@ strong { display: block; color: var(--ink); margin-bottom: 6px }
 #contact { text-align: center }
 #contact p { margin: 14px auto 28px }
 .columns { display: grid; grid-template-columns: 1.15fr 1fr auto; gap: 40px; border-bottom: 1px solid var(--line); padding-bottom: 36px; margin-bottom: 24px }
+footer a[href^="mailto:"] { overflow-wrap: anywhere }
 footer p { max-width: 345px; margin-top: 14px }
 footer h3 { font-size: 22px; margin-bottom: 12px }
 .links { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }

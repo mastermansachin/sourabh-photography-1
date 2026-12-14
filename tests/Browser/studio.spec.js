@@ -1,5 +1,18 @@
 import { test, expect } from '@playwright/test';
 
+async function checkContact(page) {
+    const email = 'contact@commercialphotographybysaurabh.com';
+    const info = page.locator('.studio-info');
+    await expect(info.getByText(email)).toHaveAttribute('href', 'mailto:' + email);
+    await expect(page.locator('footer a[href^="mailto:"]')).toHaveAttribute('href', 'mailto:' + email);
+    await expect(info.getByText('096509 39399')).toHaveAttribute('href', 'tel:+919650939399');
+    const address = info.locator('address');
+    await expect(address).toContainText('140 A, Pocket C, Mayur Vihar Phase II, Mayur Vihar, New Delhi, Delhi, 110091');
+    const directions = address.getByRole('link', { name: 'Get directions' });
+    await expect(directions).toBeVisible();
+    await expect(directions).toHaveAttribute('href', /^https:\/\/www\.google\.com\/maps\/dir\/\/Glittering\+Shots,.*!1d77\.3057906!2d28\.61757/);
+}
+
 test('desktop studio links each service to a prefilled inquiry', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/about');
@@ -19,6 +32,7 @@ test('desktop studio links each service to a prefilled inquiry', async ({ page }
 
 test('contact opens at the inquiry and retains the brief on validation errors', async ({ page }) => {
     await page.goto('/contact');
+    await checkContact(page);
     await expect(page.getByRole('button', { name: 'Send Inquiry' })).toBeInViewport();
     await page.getByLabel('Full Name').fill('Test visitor');
     await page.getByLabel('Email / Phone').fill('invalid@');
@@ -43,6 +57,7 @@ test.describe('mobile studio', () => {
             expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
         }
         await page.setViewportSize({ width: 390, height: 844 });
+        await checkContact(page);
         const cards = page.locator('#services article');
         expect((await cards.nth(1).boundingBox()).y).toBeGreaterThan((await cards.first().boundingBox()).y);
         await cards.nth(2).getByText('Inquire').tap();

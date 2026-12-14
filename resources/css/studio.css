@@ -40,6 +40,9 @@
 .studio-info { display: grid; gap: 6px; overflow-wrap: anywhere }
 .studio-info small:not(:first-child) { margin-top: 12px }
 .studio-info a { font-size: 18px; justify-self: start }
+.studio-info a[href^="mailto:"] { font-size: clamp(14px, 1.15vw, 17px) }
+.studio-info address { font-style: normal; max-width: 36ch; display: grid }
+.studio-info address a { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; font-size: 15px; color: var(--highlight) }
 #booking-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding: 32px }
 #booking-form :is(.brief, .send) { grid-column: 1 / -1 }
 #booking-form .send { display: flex; gap: 16px; align-items: center; font-size: 14px }

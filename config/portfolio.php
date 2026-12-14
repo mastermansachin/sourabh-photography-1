@@ -5,9 +5,10 @@ $collections = json_decode(file_get_contents(__DIR__.'/photos.json'), true, flag
 return [
     'name' => 'Saurabh Photography',
     'tagline' => 'Commercial photography for brands, products and people.',
-    'email' => env('PORTFOLIO_EMAIL', 'conceptsandcameras@gmail.com'),
-    'phone' => env('PORTFOLIO_PHONE', ''),
-    'location' => env('PORTFOLIO_LOCATION', 'India'),
+    'email' => env('PORTFOLIO_EMAIL', 'contact@commercialphotographybysaurabh.com'),
+    'phone' => env('PORTFOLIO_PHONE', '096509 39399'),
+    'location' => env('PORTFOLIO_LOCATION', '140 A, Pocket C, Mayur Vihar Phase II, Mayur Vihar, New Delhi, Delhi, 110091'),
+    'directions' => env('PORTFOLIO_DIRECTIONS', 'https://www.google.com/maps/dir//Glittering+Shots,+140+A,+Pocket+C,+Mayur+Vihar+Phase+II,+Mayur+Vihar,+New+Delhi,+Delhi,+110091/@28.5779959,77.343917,14z/data=!4m8!4m7!1m0!1m5!1m1!1s0x390ce4b8f736bae3:0x8e011afc3656aa70!2m2!1d77.3057906!2d28.61757?hl=en-in&entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D'),
 
     'collections' => $collections,
     'categories' => array_column($collections, 'title'),
