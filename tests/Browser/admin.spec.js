@@ -63,4 +63,47 @@ test('first login, gallery publishing, ordering and logout', async ({ page }) =>
     await page.getByText('Delete collection').click();
     await expect(page.locator('h1')).toHaveText('Dashboard');
     await expect(page.getByText('Studio tests')).toHaveCount(0);
+    await test.step('Enquiry inbox and archive', () => checkEnquiries(page, base, url));
 });
+
+async function checkEnquiries(page, base, url) {
+    for (const [name, reply, service, message] of [
+        ['Asha Mehta', 'asha@example.test', 'Business Portrait Photography', 'We need portraits of our leadership team.\nCould you photograph eight people in our Delhi office?'],
+        ['Kabir Shah', '+91 98765 43210', 'Corporate Films', 'Please call about our upcoming brand film.'],
+    ]) {
+        await page.goto(base + '/contact');
+        await page.getByLabel('Full Name').fill(name);
+        await page.getByLabel('Email / Phone').fill(reply);
+        await page.getByLabel('Service', { exact: true }).selectOption(service);
+        await page.getByLabel('Project Brief').fill(message);
+        await page.getByRole('button', { name: 'Send Inquiry' }).click();
+        await expect(page.getByRole('status')).toContainText('Inquiry received');
+    }
+    await page.goto(url);
+    await expect(page.getByText('2 unread')).toBeVisible();
+    await page.locator('.recent-enquiries').getByText('Asha Mehta').click();
+    const details = page.getByRole('article', { name: 'Enquiry details' });
+    await expect(details).toContainText('eight people');
+    await expect(details.getByText('asha@example.test')).toHaveAttribute('href', 'mailto:asha@example.test');
+    await page.getByText('Mark as read').click();
+    await expect(page.getByRole('status')).toHaveText('Marked as read.');
+    await page.getByText('Mark as replied').click();
+    await expect(page.getByRole('status')).toHaveText('Marked as replied.');
+    await page.reload();
+    await expect(details.getByText('Replied', { exact: true })).toBeVisible();
+    await page.screenshot({ path: test.info().outputPath('enquiries.jpg') });
+    await page.getByRole('button', { name: 'Archive', exact: true }).click();
+    await expect(details.getByText('+91 98765 43210')).toHaveAttribute('href', 'tel:+919876543210');
+    await page.getByRole('link', { name: 'Archived 1' }).click();
+    await expect(details).toContainText('Archived · Replied');
+    await page.getByText('Restore to inbox').click();
+    await expect(page.getByText('No archived enquiries')).toBeVisible();
+    await page.getByRole('link', { name: 'Replied 1' }).click();
+    await expect(details).toContainText('Asha Mehta');
+    await page.getByRole('link', { name: 'Dashboard' }).click();
+    await expect(page.getByText('1 unread')).toBeVisible();
+    await page.getByText('1 unread').click();
+    await expect(details).toContainText('Kabir Shah');
+    await page.setViewportSize({ width: 1024, height: 768 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(1024);
+}

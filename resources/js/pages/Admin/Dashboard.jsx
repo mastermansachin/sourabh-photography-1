@@ -5,7 +5,8 @@ import { Plus, ArrowUpRight, Images, Layers, Mail } from 'lucide-react';
 import AdminLayout from '../../components/AdminLayout';
 import { Button, SiteLink } from '../../components/Actions';
 
-export default function Dashboard({ galleries, enquiries, recent, adminUrl }) {
+export default function Dashboard({ galleries, enquiries, unread, recent, adminUrl }) {
+    const inbox = adminUrl + '/enquiries';
     const modal = useRef(null);
     const form = useForm({ title: '' });
     const photos = galleries.reduce((total, album) => total + album.count, 0);
@@ -28,7 +29,7 @@ export default function Dashboard({ galleries, enquiries, recent, adminUrl }) {
         <div className="admin-stats">
             <div><Layers />Collections<strong>{galleries.length}</strong></div>
             <div><Images />Photographs<strong>{photos}</strong></div>
-            <div><Mail />Enquiries<strong>{enquiries}</strong></div>
+            <SiteLink variant="plain" href={inbox}><Mail />Enquiries<strong>{enquiries}</strong></SiteLink>
         </div>
         <div className="admin-split">
             <section><h2>Portfolio collections</h2>
@@ -38,12 +39,15 @@ export default function Dashboard({ galleries, enquiries, recent, adminUrl }) {
                     <span>{album.count} {album.count === 1 ? 'photo' : 'photos'}</span><ArrowUpRight size={18} />
                 </SiteLink>)}
             </section>
-            <section><h2>Latest enquiries</h2>
-                {!recent.length && <p>No enquiries yet.</p>}
-                {recent.map(item => <div className="admin-row" key={item.id}>
-                    <div>{item.name}<p>{item.project_type || 'General enquiry'}</p></div>
-                    <span>{new Date(item.created_at).toLocaleDateString('en-IN', { month: 'short', day: 'numeric' })}</span>
-                </div>)}
+            <section className="recent-enquiries">
+                <div><h2>Latest enquiries</h2>
+                    <SiteLink href={inbox + '?folder=unread'}>{unread} unread</SiteLink>
+                </div>
+                {!recent.length && <p>Your inbox is empty.</p>}
+                {recent.map(item => <SiteLink variant="plain" className="admin-row" key={item.id} href={inbox + '?view=' + item.id}>
+                    <div>{!item.read_at && <i aria-label="Unread" />}{item.name}<p>{item.project_type || 'General enquiry'}</p></div>
+                    <span>{new Date(item.created_at).toLocaleDateString('en-IN', { month: 'short', day: 'numeric', timeZone: 'Asia/Kolkata' })}</span>
+                </SiteLink>)}
             </section>
         </div>
     </AdminLayout>;

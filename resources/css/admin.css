@@ -6,14 +6,14 @@
 .admin nav a { display: inline-flex; align-items: center; gap: 7px }
 .admin [role=status] { color: var(--highlight); margin-bottom: 16px }
 .studio-login { max-width: 990px; min-height: 550px; margin: 2vh auto; display: grid; grid-template-columns: 45% 1fr; overflow: hidden }
-.studio-login, .admin-stats > div, .admin-panel { border-radius: 8px; background: var(--panel); border: 1px solid var(--line) }
+.studio-login, .admin-stats > *, .admin-panel { border-radius: 8px; background: var(--panel); border: 1px solid var(--line) }
 .studio-login img { width: 100%; height: 100%; min-height: 0; object-fit: cover; filter: grayscale(1) }
 .studio-login form { align-self: center; display: grid; gap: 18px; padding: 40px 62px }
 .studio-login h1 { font-size: 40px; margin-bottom: 0 }
 .studio-login .pill { margin-top: 8px }
 .admin-stats, .admin-split { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-block: 32px 52px }
-.admin-stats > div, .admin-row { display: flex; align-items: center; gap: 16px }
-.admin-stats > div { padding: 20px 26px; color: var(--muted) }
+.admin-stats > *, .admin-row { display: flex; align-items: center; gap: 16px }
+.admin-stats > * { padding: 20px 26px; color: var(--muted) }
 .admin-stats strong { margin-left: auto; color: var(--ink) }
 .admin-stats svg, .admin-row:hover svg { color: var(--highlight) }
 .admin-split { grid-template-columns: 1.75fr 1fr; gap: 52px }
@@ -46,3 +46,9 @@
 .admin-delete { margin-top: 40px }
 .admin-empty { text-align: center; border: 1px dashed var(--line); padding: 64px }
 .admin-upload { text-align: right }
+
+.admin-stats > a:hover, .recent-enquiries .admin-row:hover { border-color: var(--highlight); color: var(--ink) }
+.recent-enquiries > div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px }
+.recent-enquiries .text-link { color: var(--highlight); font-size: 14px; white-space: nowrap }
+.recent-enquiries i { display: inline-block; width: 6px; height: 6px; margin: 0 8px 3px 0; background: var(--highlight); border-radius: 50% }
+.recent-enquiries .admin-row p { white-space: normal }
