@@ -180,12 +180,20 @@ async function checkWebsite(page, base) {
     await page.setViewportSize({ width: 1440, height: 940 });
     await page.getByLabel('Homepage heading').fill('Delhi studio');
     await page.getByLabel('Value 1').fill('18 years');
+    await page.getByLabel('Image alternative text').fill('Fashion portrait');
+    for (const slot of ['desktop', 'mobile']) {
+        const field = page.locator('.content-image.' + slot);
+        await field.locator('input').setInputFiles('public/images/portfolio/fashion-1.webp');
+        await expect(field.locator('img')).toHaveAttribute('src', /^blob:/);
+    }
     await save();
     await page.reload();
     await expect(page.getByLabel('Homepage heading')).toHaveValue('Delhi studio');
     await page.screenshot({ path: test.info().outputPath('content.jpg') });
     await page.getByRole('link', { name: 'About & clients' }).click();
     await page.getByLabel('Biography').fill('Working in Delhi.');
+    await page.getByLabel('About portrait').setInputFiles('public/images/portfolio/fashion-2.webp');
+    await expect(page.locator('.content-image img')).toHaveAttribute('src', /^blob:/);
     await page.getByLabel('Clients & collaborations').fill('Atlas\nVista');
     await save();
     await page.getByRole('link', { name: 'Services', exact: true }).click();
@@ -200,9 +208,19 @@ async function checkWebsite(page, base) {
     await page.goto(base);
     await expect(page.locator('h1')).toHaveText('Delhi studio');
     await expect(page.locator('.stats')).toContainText('18 years');
+    const hero = page.locator('.hero img');
+    await expect(hero).toHaveAttribute('alt', 'Fashion portrait');
+    await hero.evaluate(img => img.decode());
+    expect(await hero.evaluate(img => img.currentSrc)).toContain('/site-media/home/desktop/');
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect.poll(() => hero.evaluate(img => img.currentSrc)).toContain('/site-media/home/mobile/');
+    await hero.evaluate(img => img.decode());
+    await page.setViewportSize({ width: 1440, height: 940 });
     await expect(page.locator('footer')).toContainText('Our Delhi studio');
     await page.goto(base + '/about');
     await expect(page.locator('#bio')).toContainText('Working in Delhi.');
+    await expect(page.locator('#bio img')).toHaveAttribute('src', /site-media\/about\/portrait/);
+    await page.locator('#bio img').evaluate(img => img.decode());
     await expect(page.locator('.collaborations li')).toHaveText(['Atlas', 'Vista']);
     await page.getByRole('link', { name: 'Location portraits' }).click();
     await expect(page.getByLabel('Service', { exact: true })).toHaveValue('Location portraits');

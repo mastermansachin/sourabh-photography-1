@@ -5,8 +5,10 @@ namespace App\Http\Controllers;
 use App\Services\SiteContent;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 use Inertia\Response;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class SiteContentController extends Controller
 {
@@ -15,6 +17,18 @@ class SiteContentController extends Controller
         return Inertia::render('Admin/Content', [
             'section' => $section,
             'content' => $site->get($section),
+            'originals' => SiteContent::IMAGES[$section] ?? [],
+        ]);
+    }
+
+    public function media(SiteContent $site, string $section, string $slot, string $upload): StreamedResponse
+    {
+        abort_unless(isset(SiteContent::IMAGES[$section][$slot]), 404);
+        $current = $site->get($section)['images'][$slot];
+        abort_unless($current === route('site.media', [$section, $slot, $upload], false), 404);
+
+        return Storage::disk('local')->response("gallery/$upload/full.jpg", null, [
+            'Content-Type' => 'image/jpeg', 'Cache-Control' => 'public, max-age=3600',
         ]);
     }
 
@@ -34,7 +48,7 @@ class SiteContentController extends Controller
                 'heading' => 'required|string|max:120',
                 'bio' => 'required|string|max:3000',
                 'extra' => 'nullable|string|max:2000',
-                'clients' => 'present|array|list|max:40',
+                'clients' => 'sometimes|array|list|max:40',
                 'clients.*' => 'required|string|max:80|distinct:ignore_case',
             ],
             'services' => [
@@ -53,7 +67,17 @@ class SiteContentController extends Controller
                 'footer' => 'required|string|max:400',
             ],
         };
-        $site->save($section, $request->validate($rules));
+        foreach (SiteContent::IMAGES[$section] ?? [] as $slot => $default) {
+            $rules['image_alt'] = 'sometimes|required|string|max:180';
+            $rules[$slot] = ['sometimes', 'file', 'mimes:jpg,jpeg,png', 'max:2048', 'dimensions:max_width=3200,max_height=3200'];
+            $rules['reset_'.$slot] = 'sometimes|boolean';
+        }
+        $validated = $request->validate($rules);
+        if ($section === 'about') {
+            // Multipart requests omit empty arrays.
+            $validated['clients'] ??= [];
+        }
+        $site->save($section, $validated);
 
         return back()->with('status', 'Website content saved.');
     }

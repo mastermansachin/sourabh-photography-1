@@ -11,7 +11,7 @@ const icons = [BriefcaseBusiness, Camera, Building2, GraduationCap];
 
 function Biography({ clients, biography }) {
     return <section id="bio" className="studio-split">
-        <img className="studio-portrait" src="/images/portfolio/fashion-2.webp" alt="Monochrome editorial portrait in directional light" />
+        <img className="studio-portrait" src={biography.images.portrait} alt={biography.image_alt} />
         <div>
             <span className="eyebrow">About the Studio</span>
             <h1>{biography.heading}</h1>

@@ -1,3 +1,5 @@
+import { useEffect, useRef, useState } from 'react';
+import { preparePhoto } from '../../components/PhotoUpload';
 import { useForm } from '@inertiajs/react';
 import { ArrowDown, ArrowUp, Plus, Trash2 } from 'lucide-react';
 import AdminLayout from '../../components/AdminLayout';
@@ -51,8 +53,62 @@ function listError(errors, prefix) {
 
 const lines = items => items.map(item => item.trim()).filter(Boolean);
 
-function Editor({ section, content, adminUrl }) {
+const imageLabels = { desktop: 'Desktop hero', mobile: 'Mobile hero', portrait: 'About portrait' };
+
+function ImageField({ slot, original, current, pending, change, busy, setPreparing }) {
+    const input = useRef(null);
+    const [preview, setPreview] = useState();
+    const [error, setError] = useState('');
+    useEffect(() => {
+        if (!pending) return;
+        const url = URL.createObjectURL(pending);
+        setPreview(url);
+        return () => URL.revokeObjectURL(url);
+    }, [pending]);
+
+    async function choose(event) {
+        const file = event.target.files[0];
+        event.target.value = '';
+        if (!file) return;
+        setError('');
+        setPreparing(true);
+        try {
+            change(await preparePhoto(file));
+        } catch (exception) {
+            setError(exception.message || 'Could not prepare this image.');
+        } finally {
+            setPreparing(false);
+        }
+    }
+    const label = imageLabels[slot];
+    return <div className={'content-image ' + slot}>
+        <small>{label}</small>
+        <img src={pending ? preview : pending === null ? original : current} alt={label + ' preview'} />
+        <input hidden ref={input} aria-label={label} type="file" accept="image/jpeg,image/png,image/webp" onChange={choose} />
+        <div className="actions">
+            <Button variant="secondary" disabled={busy} onClick={() => input.current.click()}>Replace</Button>
+            {pending !== undefined
+                ? <Button variant="text" disabled={busy} onClick={() => change(undefined)}>Undo</Button>
+                : current !== original && <Button variant="text" disabled={busy} onClick={() => change(null)}>Restore original</Button>}
+        </div>
+        {error && <p role="alert">{error}</p>}
+    </div>;
+}
+
+function Editor({ section, content, adminUrl, originals }) {
     const form = useForm(content);
+    const [pending, setPending] = useState({});
+    const [preparing, setPreparing] = useState(false);
+    const busy = preparing || form.processing;
+    const dirty = form.isDirty || Object.keys(pending).length > 0;
+    function changeImage(slot, file) {
+        setPending(previous => {
+            const next = { ...previous };
+            if (file === undefined) delete next[slot];
+            else next[slot] = file;
+            return next;
+        });
+    }
     const { data, errors, setData } = form;
     function field(name, label, maxLength, rows, props = {}) {
         return <TextField {...{ name, label, maxLength, rows }} multiline={!!rows} required
@@ -60,14 +116,21 @@ function Editor({ section, content, adminUrl }) {
     }
     function save(event) {
         event.preventDefault();
-        form.transform(values => {
-            if (section === 'about') return { ...values, clients: lines(values.clients) };
-            if (section === 'services') return { groups: values.groups.map(group => ({ ...group, categories: lines(group.categories) })) };
-            return values;
+        if (busy || !dirty) return;
+        form.transform(({ images, ...values }) => {
+            const payload = { ...values, _method: 'patch' };
+            if (section === 'about') payload.clients = lines(values.clients);
+            if (section === 'services') payload.groups = values.groups.map(group => ({ ...group, categories: lines(group.categories) }));
+            for (const [slot, file] of Object.entries(pending)) {
+                if (file) payload[slot] = file;
+                else payload['reset_' + slot] = true;
+            }
+            return payload;
         });
-        form.patch(adminUrl + '/content/' + section, {
+        form.post(adminUrl + '/content/' + section, {
             preserveScroll: true,
             onSuccess: page => {
+                setPending({});
                 form.setData(page.props.content);
                 form.setDefaults(page.props.content);
             },
@@ -79,16 +142,25 @@ function Editor({ section, content, adminUrl }) {
             <nav aria-label="Website sections">
                 {Object.entries(sections).map(([key, title]) =>
                     <SiteLink key={key} href={adminUrl + '/content/' + key} aria-current={key === section ? 'page' : undefined}
-                        onBefore={() => !form.isDirty || window.confirm('Discard unsaved edits?')}>{title}</SiteLink>)}
+                        onBefore={() => !dirty || window.confirm('Discard unsaved edits?')}>{title}</SiteLink>)}
             </nav>
             <p>Edit each gallery introduction under <SiteLink href={adminUrl + '/categories'}>Categories</SiteLink>.</p>
         </aside>
         <div className="content-fields">
             <div className="admin-heading">
                 <h2>{sections[section]}</h2>
-                <Button type="submit" busy={form.processing} disabled={!form.isDirty}>Save changes</Button>
+                <Button type="submit" busy={busy} disabled={!dirty}>{preparing ? 'Compressing…' : 'Save changes'}</Button>
             </div>
             {form.hasErrors && <p role="alert">{Object.values(errors)[0]}</p>}
+            {data.images && <section className="admin-panel">
+                <div className="content-images">
+                    {Object.entries(originals).map(([slot, original]) =>
+                        <ImageField key={slot} {...{ slot, original, busy, setPreparing }} current={data.images[slot]} pending={pending[slot]}
+                            change={file => changeImage(slot, file)} />)}
+                </div>
+                {field('image_alt', 'Image alternative text', 180)}
+                <p>JPEG, PNG or WebP. Images are compressed automatically and published when you save.</p>
+            </section>}
             {section === 'home' && <>
                 <section className="admin-panel">
                     {field('heading', 'Homepage heading', 120)}

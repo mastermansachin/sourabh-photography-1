@@ -4,7 +4,9 @@ namespace Tests\Feature;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Testing\AssertableInertia;
 use Tests\TestCase;
 
@@ -63,6 +65,30 @@ class SiteContentTest extends TestCase
             ->assertSessionHasErrors('groups.1.categories.0');
         $this->get('/contact')->assertInertia(fn (AssertableInertia $page) => $page->where('services.0.title', 'Film'));
         $this->getJson('/api/v1/services')->assertExactJson(['data' => [$group]]);
+    }
+
+    public function test_hero_replacements_are_compressed_isolated_and_restorable(): void
+    {
+        $disk = Storage::fake('local');
+        $this->signIn();
+        $url = self::ROOT.'home';
+        $home = $this->get($url)->inertiaProps('content');
+        $this->post($url, $home + [
+            '_method' => 'patch', 'desktop' => UploadedFile::fake()->image('office.jpg', 2600, 1300),
+            'mobile' => UploadedFile::fake()->image('phone.png', 400, 800),
+        ])->assertSessionHasNoErrors();
+        $images = $this->get('/')->inertiaProps('home.images');
+        $this->assertNotSame($images['desktop'], $images['mobile']);
+        $response = $this->get($images['desktop'])->assertOk()->assertHeader('Content-Type', 'image/jpeg');
+        $this->assertSame(1920, getimagesizefromstring($response->streamedContent())[0]);
+        $this->get(str_replace('/desktop/', '/mobile/', $images['desktop']))->assertNotFound();
+        $this->patch($url, $home + ['mobile' => UploadedFile::fake()->create('bad.pdf')])->assertSessionHasErrors('mobile');
+        $this->assertSame($images, $this->get('/')->inertiaProps('home.images'));
+        $this->patch($url, $home + ['reset_desktop' => true])->assertSessionHasNoErrors();
+        $this->get($images['desktop'])->assertNotFound();
+        $this->get($images['mobile'])->assertOk();
+        $this->assertSame('/images/portfolio/hero.webp', $this->get('/')->inertiaProps('home.images.desktop'));
+        $this->assertCount(2, $disk->allFiles('gallery'));
     }
 
     public function test_contact_fields_are_shared_with_the_api_footer_and_enquiry_recipient(): void

@@ -19,6 +19,9 @@ Route::post('/contact', [ContactController::class, 'store'])
     ->middleware('throttle:5,1,enquiries-')
     ->name('contact.store');
 
+Route::get('/site-media/{section}/{slot}/{upload}.jpg', [SiteContentController::class, 'media'])
+    ->whereUuid('upload')->name('site.media');
+
 Route::get('/gallery-media/{upload}/{size}.jpg', [GalleryAdminController::class, 'media'])
     ->whereUuid('upload')->whereIn('size', ['preview', 'full'])->name('gallery.media');
 

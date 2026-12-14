@@ -3,7 +3,7 @@ import { useRef, useState } from 'react';
 import { Upload } from 'lucide-react';
 import { Button } from './Actions';
 
-async function prepare(file) {
+export async function preparePhoto(file) {
     if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
         throw new Error('Choose JPEG, PNG or WebP images.');
     }
@@ -42,7 +42,7 @@ export default function PhotoUpload({ url }) {
             const photos = [];
             for (const file of files) {
                 setProgress('Compressing ' + (photos.length + 1) + ' of ' + files.length);
-                photos.push(await prepare(file));
+                photos.push(await preparePhoto(file));
             }
             setProgress('Uploading…');
             router.post(url, { photos }, {

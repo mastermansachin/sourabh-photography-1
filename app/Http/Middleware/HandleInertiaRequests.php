@@ -49,7 +49,7 @@ class HandleInertiaRequests extends Middleware
             ];
         }
 
-        if ($request->routeIs('gallery.media')) {
+        if ($request->routeIs('gallery.media', 'site.media')) {
             return [];
         }
 

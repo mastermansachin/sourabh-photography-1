@@ -44,8 +44,8 @@ export default function Home({ collections, contact, home }) {
         <main>
             <section className="hero">
                 <picture>
-                    <source media="(max-width: 760px)" srcSet="/images/portfolio/hero-mobile.webp" />
-                    <img src="/images/portfolio/hero.webp" alt="Executive portrait in a sunlit office" fetchPriority="high" />
+                    <source media="(max-width: 760px)" srcSet={home.images.mobile} />
+                    <img src={home.images.desktop} alt={home.image_alt} fetchPriority="high" />
                 </picture>
                 <div className="wrap">
                     <h1>{home.heading}</h1>
