@@ -1,3 +1,4 @@
+import { useFilterMotion } from '../components/motion';
 import { Button, SiteLink } from '../components/Actions';
 import { useState } from 'react';
 import { ArrowDown, ArrowRight } from 'lucide-react';
@@ -5,12 +6,13 @@ import PortfolioLayout from './PortfolioLayout';
 
 function Collections({ collections }) {
     const [filter, select] = useState('All');
+    const filters = useFilterMotion(filter);
     return <section className="wrap" id="portfolio">
         <div className="intro">
             <h2>Portfolio Collections</h2>
             <p>Nine specialized disciplines across commercial, architectural, and editorial commissions.</p>
         </div>
-        <div id="categories" role="group" aria-label="Filter collections">
+        <div ref={filters} id="categories" role="group" aria-label="Filter collections">
             {['All', ...collections.map(item => item.title)].map(title =>
                 <Button variant="filter" key={title} aria-pressed={filter === title} onClick={() => select(title)}>{title}</Button>
             )}

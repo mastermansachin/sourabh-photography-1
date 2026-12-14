@@ -1,0 +1,37 @@
+/* Interpolate the inherited palette once, including surfaces inside dialogs. */
+@property --bg { syntax: "<color>"; inherits: true; initial-value: #0b0b0d }
+@property --panel { syntax: "<color>"; inherits: true; initial-value: #141418 }
+@property --ink { syntax: "<color>"; inherits: true; initial-value: #f5f5f2 }
+@property --muted { syntax: "<color>"; inherits: true; initial-value: #a5a5ae }
+@property --line { syntax: "<color>"; inherits: true; initial-value: #303038 }
+
+header.scrolled {
+    background: color-mix(in srgb, var(--bg) 90%, transparent);
+    backdrop-filter: blur(14px);
+}
+
+@keyframes portfolio-reveal {
+    from { opacity: 0; transform: translateY(16px) }
+    to { opacity: 1; transform: translateY(0) }
+}
+@keyframes page-enter { from { opacity: .75 } to { opacity: 1 } }
+@keyframes slide-filter {
+    from { transform: translate(var(--slide-x), var(--slide-y)) scaleX(var(--slide-width)) }
+    to { transform: none }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    #top { transition: --bg 300ms, --panel 300ms, --ink 300ms, --muted 300ms, --line 300ms }
+    header { transition: backdrop-filter 200ms ease-out, background-color 200ms ease-out }
+    main { animation: page-enter 180ms ease-out }
+    .reveal-pending:not(:focus-within) { opacity: 0 }
+    .reveal-once { animation: portfolio-reveal 500ms cubic-bezier(.22, 1, .36, 1) var(--delay, 0ms) backwards }
+    .reveal-once:focus-within { animation-duration: 0ms; animation-delay: 0ms }
+    .filter-chip { transition: color 200ms, border-color 200ms }
+    .filter-chip.sliding { position: relative; z-index: 1; isolation: isolate; background-color: transparent }
+    .filter-chip.sliding::before {
+        content: ''; position: absolute; inset: -1px; z-index: -1; border-radius: inherit;
+        background: var(--accent); transform-origin: left center;
+        animation: slide-filter 200ms cubic-bezier(.22, 1, .36, 1);
+    }
+}

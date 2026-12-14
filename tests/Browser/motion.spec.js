@@ -21,3 +21,61 @@ test('Fashion previews the hover treatment without changing sibling counts', asy
     await fashion.click();
     await expect(page.locator('h1')).toHaveText('Fashion');
 });
+
+test('sections reveal once and filters slide without delaying selection', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.addInitScript(() => {
+        window.starts = [];
+        document.addEventListener('animationstart', event => {
+            window.starts.push([event.animationName, event.target.className, event.pseudoElement]);
+        });
+    });
+    await page.goto('/');
+    const header = page.locator('header');
+    await expect(header).toHaveCSS('backdrop-filter', 'blur(0px)');
+    await page.evaluate(() => window.scrollTo({ top: 41, behavior: 'instant' }));
+    await expect(header).toHaveCSS('backdrop-filter', 'blur(14px)');
+    const grid = page.locator('#portfolio .grid');
+    await grid.evaluate(el => el.scrollIntoView({ behavior: 'instant' }));
+    const cards = grid.locator('.card');
+    await expect(cards.first()).toHaveCSS('animation-duration', '0.5s');
+    await expect(cards.nth(1)).toHaveCSS('animation-delay', '0.06s');
+    await expect(cards.first()).toHaveCSS('opacity', '1');
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+    await expect(header).toHaveCSS('backdrop-filter', 'blur(0px)');
+    await grid.evaluate(el => el.scrollIntoView({ behavior: 'instant' }));
+    await expect(cards.first()).toHaveCSS('opacity', '1');
+    const fashion = page.getByRole('button', { name: 'Fashion' });
+    await fashion.click();
+    await expect(cards).toHaveCount(1);
+    await expect.poll(() => page.evaluate(() => window.starts.some(([name]) => name === 'slide-filter'))).toBe(true);
+    await expect(page.locator('.fashion-preview')).toBeVisible();
+    await cards.first().click();
+    await expect(page.locator('h1')).toHaveText('Fashion');
+    await expect.poll(() => page.evaluate(() => window.starts.filter(([name]) => name === 'page-enter').length)).toBe(2);
+    await page.getByRole('navigation', { name: 'Photography categories' }).getByText('Kids').click();
+    await expect(page.locator('h1')).toHaveText('Kids');
+    await expect.poll(() => page.evaluate(() => window.starts.filter(([name]) => name === 'slide-filter').length)).toBe(2);
+});
+
+test('the palette crossfades, and reduced motion immediately disables movement', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('#top')).toHaveCSS('background-color', 'rgb(11, 11, 13)');
+    await page.getByLabel('Use light theme').click();
+    await expect(page.locator('#top')).toHaveCSS('background-color', 'rgb(249, 248, 246)');
+    expect(await page.locator('#top').evaluate(el => getComputedStyle(el).transitionDuration.split(', ')[0])).toBe('0.3s');
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await expect(page.locator('#top')).toHaveCSS('transition-duration', '0s');
+    await expect(page.locator('main')).toHaveCSS('animation-name', 'none');
+    await expect(page.locator('.reveal-pending')).toHaveCount(0);
+    await page.getByRole('button', { name: 'Fashion' }).click();
+    const card = page.locator('.fashion-preview');
+    await card.hover();
+    await expect(card).toHaveCSS('opacity', '1');
+    await expect(card.locator('img')).toHaveCSS('transform', 'none');
+    await expect(page.locator('.sliding')).toHaveCount(0);
+    await card.click();
+    await page.locator('figure').first().hover();
+    await expect(page.locator('figure img').first()).toHaveCSS('transform', 'none');
+    await expect(page.locator('.caption').first()).toHaveCSS('transition-duration', '0s');
+});

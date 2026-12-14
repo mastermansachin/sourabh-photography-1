@@ -26,7 +26,10 @@ export function IconButton({ label, ...props }) {
     return <Button {...props} variant="icon" aria-label={label} />;
 }
 
-export function SiteLink({ variant = 'text', className, inertia = false, ...props }) {
-    const Element = inertia ? Link : 'a';
-    return <Element {...props} className={classes(variant, className)} />;
+export function SiteLink({ variant = 'text', className, inertia, href, ...props }) {
+    const url = new URL(href, window.location.href);
+    const samePageAnchor = url.hash && url.pathname === location.pathname && url.search === location.search;
+    const internal = url.origin === window.location.origin && !samePageAnchor;
+    const Element = (inertia ?? internal) ? Link : 'a';
+    return <Element href={href} {...props} className={classes(variant, className)} />;
 }

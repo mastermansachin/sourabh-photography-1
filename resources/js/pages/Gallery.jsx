@@ -1,3 +1,4 @@
+import { useFilterMotion } from '../components/motion';
 import { Button, IconButton, SiteLink } from '../components/Actions';
 import { Head } from '@inertiajs/react';
 import { ArrowUpRight, ChevronLeft, ChevronRight, Grid2X2, X } from 'lucide-react';
@@ -97,6 +98,7 @@ export default function Gallery({ active, items, gallery, collections }) {
     const title = active || 'All Photography';
     const categories = [{ title: 'All', url: gallery }, ...collections];
     const project = collections.find(item => item.title === active)?.project;
+    const filters = useFilterMotion(active);
     const selected = useRef(null);
 
     useEffect(() => {
@@ -115,10 +117,10 @@ export default function Gallery({ active, items, gallery, collections }) {
                 </>}
             </div>
             <div className="gallery-body">
-                <nav aria-label="Photography categories" className="switcher">
+                <nav ref={filters} aria-label="Photography categories" className="switcher">
                     {categories.map(category => {
                         const isActive = category.title === (active || 'All');
-                        return <SiteLink inertia variant="filter" key={category.title} href={category.url} ref={isActive ? selected : null}
+                        return <SiteLink inertia preserveState variant="filter" key={category.title} href={category.url} ref={isActive ? selected : null}
                             aria-current={isActive ? 'page' : undefined}>{category.title}</SiteLink>;
                     })}
                 </nav>

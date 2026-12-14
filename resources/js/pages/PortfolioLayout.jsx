@@ -7,6 +7,8 @@ import '@fontsource/playfair/latin-500.css';
 import '@fontsource/source-code-pro/latin-400.css';
 import '../../css/controls.css';
 import '../../css/home.css';
+import '../../css/motion.css';
+import { usePageMotion } from '../components/motion';
 
 function Brand() {
     return <SiteLink variant="plain" className="brand" href="/#top">Saurabh<small>Commercial Photography</small></SiteLink>;
@@ -68,13 +70,14 @@ function Header({ light, toggle, collections, about, contact, studio }) {
 
 export default function PortfolioLayout({ children, studio = false }) {
     const { collections, contact, about, email } = usePage().props;
+    const root = usePageMotion();
     const [light, setLight] = useState(() => localStorage.getItem('theme') === 'light');
     function toggle() {
         localStorage.setItem('theme', light ? 'dark' : 'light');
         setLight(!light);
     }
 
-    return <div id="top" className={light ? 'light' : ''}>
+    return <div ref={root} id="top" className={light ? 'light' : ''}>
         <Header studio={studio} about={studio ? '#bio' : about} contact={studio ? '#inquiry' : contact}
             {...{ collections, light, toggle }} />
         {children}
