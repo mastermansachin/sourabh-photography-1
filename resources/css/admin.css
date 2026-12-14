@@ -82,3 +82,7 @@
     .admin header nav a svg { display: none }
     .study-columns .admin-panel { padding: 18px }
 }
+
+.study-upload { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-top: 20px }
+.study-upload .pill { white-space: nowrap; padding-inline: 16px }
+.study-upload [role=alert] { max-width: 220px; margin-top: 8px }

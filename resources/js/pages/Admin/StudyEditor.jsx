@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Button, IconButton, SiteLink } from '../../components/Actions';
 import { TextField, SelectField } from '../../components/Fields';
 import AdminLayout from '../../components/AdminLayout';
+import PhotoUpload from '../../components/PhotoUpload';
 
 function PhotoSequence({ album, ids, change, error, adminUrl }) {
     const photos = new Map(album.photos.map(photo => [photo.id, photo]));
@@ -22,7 +23,10 @@ function PhotoSequence({ album, ids, change, error, adminUrl }) {
         </div>
         <p>Choose photos in display order. The first is the cover. Captions come from the gallery.</p>
         {error && <p role="alert">{error}</p>}
-        {!photos.size && <p>Upload photos in the collection, then reload this editor after saving your draft.</p>}
+        <div className="study-upload">
+            <p>{album.published ? 'New uploads will appear in the live gallery immediately.' : 'New uploads will be added to this draft gallery.'}</p>
+            <PhotoUpload url={adminUrl + '/galleries/' + album.id + '/photos'} />
+        </div>
         <div className="study-picker">
             {album.photos.map(photo => <Button variant="plain" key={photo.id} aria-pressed={ids.includes(photo.id)}
                 title={photo.caption} onClick={() => ids.includes(photo.id) ? remove(photo.id) : change([...ids, photo.id])}>
@@ -54,7 +58,7 @@ export default function StudyEditor({ study, galleries, adminUrl }) {
     const { data, setData, errors } = form;
     const album = galleries.find(item => item.id === data.portfolio_gallery_id);
     function update(name, value) {
-        if (name === 'title' && !customSlug) {
+        if (name === 'title' && !study && !customSlug) {
             const slug = value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
             setData({ ...data, title: value, slug });
         } else {

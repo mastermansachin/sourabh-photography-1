@@ -126,9 +126,14 @@ async function checkStudies(page, base) {
     await page.getByLabel('The brief').fill('A winter fashion campaign.');
     await page.getByLabel('Lighting & creative approach').fill('Soft light against a dark backdrop.');
     const choices = page.locator('.study-picker button');
+    await expect(choices).toHaveCount(3);
+    await page.locator('.study-upload input[type=file]').setInputFiles('public/images/portfolio/hero.webp');
+    await expect(choices).toHaveCount(4);
+    await expect(page.getByLabel('Project title')).toHaveValue('Winter Campaign');
+    await expect(page.getByLabel('The brief')).toHaveValue('A winter fashion campaign.');
     await choices.nth(1).click();
     await choices.nth(0).click();
-    await choices.nth(2).click();
+    await choices.nth(3).click();
     await page.getByLabel('Move earlier').nth(1).click();
     await page.getByText('Save draft').click();
     await expect(page.getByRole('status')).toHaveText('Draft saved.');
@@ -149,6 +154,8 @@ async function checkStudies(page, base) {
     await expect(page.locator('h1')).toHaveText('Winter Campaign');
     await expect(page.locator('.apex-hero img')).toHaveAttribute('src', '/images/portfolio/fashion-1.webp');
     await expect(page.locator('figure')).toHaveCount(2);
+    await expect(page.locator('figure img').last()).toHaveAttribute('src', /gallery-media.*full.jpg/);
+    await page.locator('figure img').last().evaluate(img => img.decode());
     await page.getByText('View Fashion gallery').click();
     await expect(page.getByText('View case study — Winter Campaign', { exact: false })).toBeVisible();
     await page.goto(editor);
