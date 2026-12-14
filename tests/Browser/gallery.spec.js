@@ -87,3 +87,13 @@ test.describe('mobile gallery', () => {
         await expect(page).toHaveURL(/\/contact$/);
     });
 });
+
+test('gallery hover softens the preview and leaves the full photograph sharp', async ({page})=>{
+    await page.goto(portraits);
+    const photo = page.locator('.photo').first();
+    await photo.hover();
+    await expect(photo.locator('img')).toHaveCSS('filter', /blur\(3px\)/);
+    await expect(photo.locator('.caption > span')).toHaveCSS('opacity','1');
+    await photo.click();
+    await expect(page.locator('.lightbox img')).toHaveCSS('filter','none');
+});

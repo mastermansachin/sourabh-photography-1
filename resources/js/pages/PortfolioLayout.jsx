@@ -1,14 +1,16 @@
+import PortfolioCursor from '../components/PortfolioCursor';
 import StudioContact from '../components/StudioContact';
 import { Button, IconButton, SiteLink } from '../components/Actions';
 import { useRef, useState } from 'react';
 import { usePage } from '@inertiajs/react';
-import { ChevronDown, Menu, Moon, Sun, X } from 'lucide-react';
+import { ArrowUp, ChevronDown, Menu, Moon, Sun, X } from 'lucide-react';
 import '@fontsource/alata/latin-400.css';
 import '@fontsource/playfair/latin-500.css';
 import '@fontsource/source-code-pro/latin-400.css';
 import '../../css/controls.css';
 import '../../css/home.css';
 import '../../css/motion.css';
+import '../../css/cinema.css';
 import { usePageMotion } from '../components/motion';
 
 function Brand() {
@@ -85,6 +87,8 @@ export default function PortfolioLayout({ children, studio = false }) {
         <Header studio={studio} about={studio ? '#bio' : about} contact={studio ? '#inquiry' : contact}
             {...{ collections, light, toggle }} />
         {children}
+        <PortfolioCursor />
+        <SiteLink href="#top" aria-label="Back to top" variant="plain" className="to-top"><ArrowUp size={19}/></SiteLink>
         <footer>
             <div className="wrap">
                 <div className="columns">

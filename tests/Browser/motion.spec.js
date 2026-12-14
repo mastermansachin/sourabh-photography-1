@@ -17,7 +17,7 @@ test('all cards reveal the correct photo count on hover and keyboard focus', asy
         await expect(card.locator('small')).toHaveCSS('opacity', '0');
         expect(await card.evaluate(el => getComputedStyle(el, '::after').border)).toBe('1px solid rgb(200, 169, 126)');
         expect(await card.evaluate(el => getComputedStyle(el, '::after').opacity)).toBe('1');
-        await expect(card.locator('img')).toHaveCSS('transform', 'matrix(1.04, 0, 0, 1.04, 0, 0)');
+        await expect(card.locator('img')).toHaveCSS('transform', 'matrix(1.15, 0, 0, 1.15, 0, 0)');
     }
     const fashion = page.locator('.card[data-category="Fashion"]');
     await expect(fashion.locator('.explore')).toHaveCSS('opacity', '0');
@@ -27,8 +27,8 @@ test('all cards reveal the correct photo count on hover and keyboard focus', asy
     await page.keyboard.press('Tab');
     await expect(fashion).toBeFocused();
     await expect(fashion.locator('.explore')).toHaveCSS('opacity', '1');
-    await expect(fashion.locator('.explore')).toHaveCSS('transition-duration', '0.25s');
-    await expect(fashion.locator('img')).toHaveCSS('transition-duration', '0.45s');
+    await expect(fashion.locator('.explore')).toHaveCSS('transition-duration', '1s');
+    await expect(fashion.locator('img')).toHaveCSS('transition-duration', '0.5s, 0.5s');
     await fashion.screenshot({ path: test.info().outputPath('fashion.jpg') });
     await page.keyboard.press('Enter');
     await expect(page.locator('h1')).toHaveText('Fashion');
@@ -51,8 +51,8 @@ test('sections reveal once and filters slide without delaying selection', async 
     const grid = page.locator('#portfolio .grid');
     await grid.evaluate(el => el.scrollIntoView({ behavior: 'instant' }));
     const cards = grid.locator('.card');
-    await expect(cards.first()).toHaveCSS('animation-duration', '0.5s');
-    await expect(cards.nth(1)).toHaveCSS('animation-delay', '0.06s');
+    await expect(cards.first()).toHaveCSS('animation-duration', '0.75s');
+    await expect(cards.nth(1)).toHaveCSS('animation-delay', '0.08s');
     await expect(cards.first()).toHaveCSS('opacity', '1');
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
     await expect(header).toHaveCSS('backdrop-filter', 'blur(0px)');
@@ -64,12 +64,11 @@ test('sections reveal once and filters slide without delaying selection', async 
     expect(firstReveals).toHaveLength(1);
     const fashion = page.getByRole('button', { name: 'Fashion' });
     await fashion.click();
-    await expect(cards).toHaveCount(1);
+    await expect(page.locator('.album .photo')).toHaveCount(3);
     await expect.poll(() => page.evaluate(() => window.starts.some(([name]) => name === 'slide-filter'))).toBe(true);
-    await expect(page.locator('.card[data-category="Fashion"]')).toBeVisible();
-    await cards.first().click();
+    await page.getByRole('link', { name: 'View gallery' }).click();
     await expect(page.locator('h1')).toHaveText('Fashion');
-    await expect.poll(() => page.evaluate(() => window.starts.filter(([name]) => name === 'page-enter').length)).toBe(2);
+    await expect.poll(() => page.evaluate(() => window.starts.filter(([name]) => name === 'page-enter').length)).toBe(1);
     await page.getByRole('navigation', { name: 'Photography categories' }).getByText('Kids').click();
     await expect(page.locator('h1')).toHaveText('Kids');
     await expect.poll(() => page.evaluate(() => window.starts.filter(([name]) => name === 'slide-filter').length)).toBe(2);
@@ -86,12 +85,12 @@ test('the palette crossfades, and reduced motion immediately disables movement',
     await expect(page.locator('main')).toHaveCSS('animation-name', 'none');
     await expect(page.locator('.reveal-pending')).toHaveCount(0);
     await page.getByRole('button', { name: 'Fashion' }).click();
-    const card = page.locator('.card[data-category="Fashion"]');
+    const card = page.locator('.album .photo').first();
     await card.hover();
     await expect(card).toHaveCSS('opacity', '1');
     await expect(card.locator('img')).toHaveCSS('transform', 'none');
     await expect(page.locator('.sliding')).toHaveCount(0);
-    await card.click();
+    await page.getByRole('link', { name: 'View gallery' }).click();
     await page.locator('figure').first().hover();
     await expect(page.locator('figure img').first()).toHaveCSS('transform', 'none');
     await expect(page.locator('.caption').first()).toHaveCSS('transition-duration', '0s');
@@ -108,18 +107,70 @@ test.describe('phone motion', () => {
         await page.getByRole('button', { name: 'Fashion' }).tap();
         await expect(page.locator('#categories [aria-pressed=true]')).toHaveText('Fashion');
         await expect(page.locator('.sliding')).toHaveCount(0);
-        const fashion = page.locator('.card[data-category="Fashion"]');
-        await expect(fashion).toHaveCSS('opacity', '1');
+        const photos = page.locator('.album .photo');
+        await expect(photos).toHaveCount(3);
+        const fashion = photos.first();
         await expect(fashion).toBeInViewport();
-        await expect(fashion.locator('.explore')).toHaveText('Explore 3 Photos');
-        await expect(fashion.locator('.explore')).toHaveCSS('opacity', '1');
         await fashion.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
-        await fashion.locator('img').evaluate(img => img.decode());
+        await photos.locator('img').evaluateAll(images => Promise.all(images.map(img => img.decode())));
+        await expect(page.locator('.album figure').last()).toHaveCSS('opacity', '1');
         await page.screenshot({ path: test.info().outputPath('fashion-mobile.jpg') });
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
         await fashion.tap();
+        await expect(page.getByRole('dialog')).toContainText('01 / 03');
+        await page.getByLabel('Close viewer').tap();
+        await page.getByRole('link', { name: 'View gallery' }).tap();
         await expect(page.locator('h1')).toHaveText('Fashion');
         await page.getByRole('navigation', { name: 'Quick navigation' }).getByText('Portfolio').tap();
         await expect(page.locator('#portfolio h2')).toBeInViewport();
     });
+});
+
+test('desktop wheel folds and restores the header and stops on reduced motion', async ({page})=>{
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveClass(/lenis/);
+    await page.getByLabel('Pause slideshow').click();
+    await page.getByLabel('Next slide').click();
+    await expect(page.locator('.plate-label')).toHaveText('Industrial');
+    await expect(page.getByLabel('Play slideshow')).toBeVisible();
+    await page.mouse.move(510,470);
+    await page.mouse.wheel(0,1100);
+    await expect(page.locator('header')).toHaveClass(/folded/);
+    await expect(page.getByLabel('Back to top')).toBeVisible();
+    await page.mouse.wheel(0,-420);
+    await expect(page.locator('header')).not.toHaveClass(/folded/);
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await expect(page.locator('html')).not.toHaveClass(/lenis/);
+    await expect(page.locator('.ticker-track')).toHaveCSS('animation-name','none');
+});
+
+test('hero loads at high priority and controls stay stable during a transition', async ({page}, testInfo) => {
+    await page.setViewportSize({width:1440,height:900});
+    await page.addInitScript(() => {
+        window.metrics = { layoutShift:0, largestPaint:0, longestInteraction:0 };
+        for (const type of ['largest-contentful-paint','layout-shift','event']) {
+            new PerformanceObserver(list => {
+                for (const entry of list.getEntries()) {
+                    if (type==='largest-contentful-paint') window.metrics.largestPaint = entry.startTime;
+                    if (type==='layout-shift' && !entry.hadRecentInput) window.metrics.layoutShift += entry.value;
+                    if (type==='event' && entry.interactionId) window.metrics.longestInteraction = Math.max(window.metrics.longestInteraction,entry.duration);
+                }
+            }).observe({type,buffered:true,durationThreshold:16});
+        }
+    });
+    await page.goto('/');
+    await page.locator('.cinema img').evaluate(img=>img.decode());
+    await expect(page.locator('.cinema img')).toHaveAttribute('fetchpriority','high');
+    await page.evaluate(()=>document.fonts.ready);
+    await expect(page.locator('.plate-label')).toHaveCSS('opacity','1');
+    const button = page.getByLabel('Next slide');
+    const before = await button.boundingBox();
+    await button.click();
+    await expect(page.locator('.plate-label')).toHaveText('Industrial');
+    await expect(page.locator('.outgoing')).toHaveCount(0);
+    expect(await button.boundingBox()).toEqual(before);
+    const metrics = await page.evaluate(()=>window.metrics);
+    console.log('Local Chrome hero measurements',metrics);
+    await testInfo.attach('Local Chrome hero measurements',{body:JSON.stringify(metrics),contentType:'application/json'});
+    await page.screenshot({path:testInfo.outputPath('industrial.jpg')});
 });

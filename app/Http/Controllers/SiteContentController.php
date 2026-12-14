@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\HeroSlides;
 use App\Services\SiteContent;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -12,17 +13,23 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class SiteContentController extends Controller
 {
-    public function edit(string $section, SiteContent $site): Response
+    public function edit(string $section, SiteContent $site, HeroSlides $slides): Response
     {
         return Inertia::render('Admin/Content', [
             'section' => $section,
             'content' => $site->get($section),
+            'slideshow' => $section === 'home' ? $slides->resolve($site->get('home'), true) : null,
             'originals' => SiteContent::IMAGES[$section] ?? [],
         ]);
     }
 
-    public function media(SiteContent $site, string $section, string $slot, string $upload): StreamedResponse
+    public function media(Request $request, HeroSlides $slides, SiteContent $site, string $section, string $slot, string $upload): StreamedResponse
     {
+        if ($section === 'home_slides') {
+            abort_unless($slides->permits($slot, $upload, (bool) $request->user()?->is_admin), 404);
+
+            return Storage::disk('local')->response("gallery/$upload/full.jpg", null, ['Content-Type' => 'image/jpeg', 'Cache-Control' => 'private, no-cache']);
+        }
         abort_unless(isset(SiteContent::IMAGES[$section][$slot]), 404);
         $current = $site->get($section)['images'][$slot];
         abort_unless($current === route('site.media', [$section, $slot, $upload], false), 404);
@@ -30,6 +37,13 @@ class SiteContentController extends Controller
         return Storage::disk('local')->response("gallery/$upload/full.jpg", null, [
             'Content-Type' => 'image/jpeg', 'Cache-Control' => 'public, max-age=3600',
         ]);
+    }
+
+    public function slides(Request $request, HeroSlides $slides): RedirectResponse
+    {
+        $slides->save($request->all());
+
+        return back()->with('status', 'Hero slides saved.');
     }
 
     public function update(Request $request, string $section, SiteContent $site): RedirectResponse

@@ -15,7 +15,7 @@ test('links and filter buttons share focus and theme states across pages', async
     await expect(portraits).toHaveCSS('background-color', 'rgb(200, 169, 126)');
     await theme.click();
     await expect(portraits).toHaveCSS('background-color', 'rgb(182, 147, 98)');
-    await page.locator('.card').click();
+    await page.getByRole('link', { name: 'View gallery' }).click();
     const active = page.getByRole('link', { name: 'Business Portraits', exact: true }).first();
     await expect(active).toHaveAttribute('aria-current', 'page');
     await expect(active).toHaveCSS('background-color', 'rgb(182, 147, 98)');

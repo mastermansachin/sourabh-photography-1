@@ -46,6 +46,7 @@ class PortfolioTest extends TestCase
                 ->has('collections', 9)
                 ->where('collections.0.title', 'Business Portraits')
                 ->where('collections.0.count', 10)
+                ->where('collections.0.photosUrl', fn (string $url): bool => preg_match('~^/api/v1/galleries/[0-9]+/photos$~', $url) === 1)
                 ->where('contact', route('contact'))
             );
 

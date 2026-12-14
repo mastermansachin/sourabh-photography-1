@@ -13,7 +13,7 @@ function Biography({ clients, biography }) {
     return <section id="bio" className="studio-split">
         <img className="studio-portrait" src={biography.images.portrait} alt={biography.image_alt} />
         <div>
-            <span className="eyebrow">About the Studio</span>
+            <span className="eyebrow">01 // About the Studio</span>
             <h1>{biography.heading}</h1>
             <p>{biography.bio}{biography.extra && <span className="desktop"> {biography.extra}</span>}</p>
             {clients.length > 0 && <div className="collaborations">
@@ -27,7 +27,7 @@ function Biography({ clients, biography }) {
 function Services({ services, inquire }) {
     return <section id="services">
         <div className="service-heading">
-            <h2>Commercial Services</h2>
+            <div><span className="folio-label">02 // Expertise</span><h2>Commercial Services</h2></div>
             <p>Tailored production packages for brands, leadership teams, and institutions.</p>
         </div>
         <div className="service-list">
@@ -66,7 +66,7 @@ export default function About({ biography, hours, clients, services, email, star
             <Services services={services} inquire={category => form.setData('project_type', category)} />
             <section id="inquiry" className="studio-split" ref={inquiry}>
                 <div>
-                    <span className="eyebrow">Booking &amp; Commissions</span>
+                    <span className="eyebrow">03 // Booking &amp; Commissions</span>
                     <h2>Start a Conversation</h2>
                     <p>Share your project timeline, shoot location, and deliverables. Custom day rates<span className="desktop"> and estimates for projects spanning multiple categories</span> are prepared within one business day.</p>
                     <span className="response-time"><Clock3 size={16} /> Typically replies within 24 hours</span>

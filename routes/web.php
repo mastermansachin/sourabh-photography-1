@@ -31,6 +31,7 @@ Route::prefix('fffzzz/administration')->name('admin.')->group(function (): void 
     Route::middleware(RequireAdmin::class)->group(function (): void {
         Route::get('/content/{section}', [SiteContentController::class, 'edit'])
             ->whereIn('section', ['home', 'about', 'services', 'contact'])->name('content.edit');
+        Route::patch('/content/home/slides', [SiteContentController::class, 'slides'])->name('content.slides');
         Route::patch('/content/{section}', [SiteContentController::class, 'update'])
             ->whereIn('section', ['home', 'about', 'services', 'contact'])->name('content.update');
         Route::get('/enquiries', [EnquiryController::class, 'index'])->name('enquiries.index');

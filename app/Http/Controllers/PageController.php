@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\CaseStudy;
 use App\Models\GalleryPhoto;
 use App\Models\PortfolioGallery;
+use App\Services\HeroSlides;
 use App\Services\SiteContent;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -12,9 +13,11 @@ use Inertia\Response;
 
 class PageController extends Controller
 {
-    public function home(SiteContent $site): Response
+    public function home(SiteContent $site, HeroSlides $slides): Response
     {
-        return Inertia::render('Home', ['home' => $site->get('home')]);
+        $home = $site->get('home');
+
+        return Inertia::render('Home', ['home' => $home + ['slides' => $slides->resolve($home)]]);
     }
 
     public function notFound(Request $request): \Symfony\Component\HttpFoundation\Response

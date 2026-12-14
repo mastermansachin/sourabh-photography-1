@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\GalleryPhoto;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
@@ -108,5 +109,50 @@ class SiteContentTest extends TestCase
         $this->postJson('/api/v1/enquiries', ['name' => 'Asha', 'message' => 'Hello', 'phone' => '9876543210'])->assertCreated();
         $mail = Mail::mailer('array')->getSymfonyTransport()->messages()->sole()->getOriginalMessage();
         $this->assertSame($contact['email'], $mail->getTo()[0]->getAddress());
+    }
+
+    public function test_slides_follow_publication_order_and_preserve_the_original_hero(): void
+    {
+        $url = self::ROOT.'home/slides';
+        $this->patch($url)->assertRedirect(route('admin.index'));
+        $this->actingAs(User::factory()->create())->patch($url)->assertForbidden();
+        $this->signIn();
+        $slides = $this->get(self::ROOT.'home')->inertiaProps('slideshow.slides');
+        $this->assertSame(['Business Portraits', 'Industrial', 'Fashion', 'Interiors', 'Corporate Events'], array_column($slides, 'label'));
+        $payload = ['automatic' => 0, 'slides' => [$slides[2], $slides[0]]];
+        $payload['slides'][1]['enabled'] = false;
+        $this->patch($url, $payload)->assertSessionHasNoErrors();
+        $this->assertSame(['Fashion'], array_column($this->get('/')->inertiaProps('home.slides'), 'label'));
+        $payload['slides'][0]['destination'] = 'https://example.com';
+        $this->patch($url, $payload)->assertSessionHasErrors('slides.0.destination');
+        $photo = GalleryPhoto::findOrFail(explode(':', $slides[2]['source'])[1]);
+        $photo->gallery->update(['published' => false]);
+        $this->assertSame('fallback', $this->get('/')->inertiaProps('home.slides.0.id'));
+        $photo->delete();
+        $this->assertSame('fallback', $this->get('/')->inertiaProps('home.slides.0.id'));
+        $this->patch($url, ['automatic' => 1])->assertSessionHasNoErrors();
+        $this->assertSame('lead', $this->get('/')->inertiaProps('home.slides.0.id'));
+    }
+
+    public function test_custom_slide_media_is_replaced_and_cleaned_up_independently(): void
+    {
+        $disk = Storage::fake('local');
+        $this->signIn();
+        $url = self::ROOT.'home/slides';
+        $slide = $this->get(self::ROOT.'home')->inertiaProps('slideshow.slides.0');
+        $slide['source'] = 'upload';
+        $slide['desktopFile'] = UploadedFile::fake()->image('new.jpg');
+        $slide['mobileFile'] = UploadedFile::fake()->image('mobile.jpg');
+        $this->patch($url, ['automatic' => 0, 'slides' => [$slide]])->assertSessionHasNoErrors();
+        $original = $this->get('/')->inertiaProps('home.slides.0');
+        $this->get($original['desktop'])->assertOk();
+        unset($slide['mobileFile']);
+        $slide['desktopFile'] = UploadedFile::fake()->image('changed.jpg');
+        $this->patch($url, ['automatic' => 0, 'slides' => [$slide]])->assertSessionHasNoErrors();
+        $this->get($original['desktop'])->assertNotFound();
+        $this->get($original['mobile'])->assertOk();
+        $this->assertCount(4, $disk->allFiles('gallery'));
+        $this->patch($url, ['automatic' => 1])->assertSessionHasNoErrors();
+        $this->assertEmpty($disk->allFiles('gallery'));
     }
 }

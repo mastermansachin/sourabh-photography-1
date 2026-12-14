@@ -7,7 +7,7 @@ test('Industrial opens the full case study and continues to Interiors', async ({
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
     await page.getByRole('button', { name: 'Industrial' }).click();
-    await page.locator('.card').click();
+    await page.getByRole('link', { name: 'View case study' }).click();
     await expect(page).toHaveURL(/\/case-study\/apex-manufacturing$/);
     await expect(page.locator('h1')).toHaveText('Apex Manufacturing');
     await expect(page.locator('dd')).toHaveCount(4);

@@ -64,6 +64,7 @@ class HandleInertiaRequests extends Middleware
             'collections' => $albums->get()->map(fn (PortfolioGallery $collection): array => [
                 'title' => $collection->title,
                 ...($request->routeIs('home') ? [
+                    'photosUrl' => route('api.v1.galleries.photos', $collection->id, false),
                     'count' => $collection->photos_count,
                     'cover' => $collection->cover->image,
                     'thumbnail' => $collection->cover->preview,

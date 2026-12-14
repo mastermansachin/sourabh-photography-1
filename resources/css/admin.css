@@ -112,3 +112,17 @@
 .content-image.portrait img { height: 340px; filter: grayscale(1) }
 .content-image .pill { min-height: 38px; padding: 8px 18px }
 .content-image .actions { flex-wrap: wrap; gap: 12px; font-size: 14px }
+
+.slide-editor { margin-top: 28px; display: grid; gap: 16px; min-width: 0 }
+.slide-editor fieldset { border: 0; padding: 0; min-width: 0; margin: 0 }
+.slide-editor .pill { justify-self: start; margin-right: 16px }
+.slide-row { border-top: 1px solid var(--line); padding: 10px 0; display: flow-root }
+.slide-row .actions { float: right; gap: 4px }
+.slide-row summary { cursor: pointer; padding-block: 10px; overflow-wrap: anywhere }
+.slide-fields { display: grid; gap: 14px; padding: 18px 0; clear: both }
+.slide-fields label { display: block; font-size: 14px }
+.slide-fields :is(input:not([type=checkbox]),select) { display: block; width: 100%; background: var(--panel); color: inherit; padding: 10px; border: 1px solid var(--line); border-radius: 4px; accent-color: var(--accent) }
+.slide-crops { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 20px }
+.slide-crops img { display: block; width: 100%; height: clamp(180px,28vw,380px); object-fit: cover; margin: 12px 0 }
+.slide-crops input { margin-block: 8px }
+@media(max-width:600px) { .slide-crops { grid-template-columns: minmax(0,1fr) } .slide-crops div:last-child img { width: 55%; height: auto; aspect-ratio: 2/3 } }

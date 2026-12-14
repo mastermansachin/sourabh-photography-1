@@ -1,3 +1,4 @@
+import HeroSlidesEditor from '../../components/HeroSlidesEditor';
 import { useEffect, useRef, useState } from 'react';
 import { preparePhoto } from '../../components/PhotoUpload';
 import { useForm } from '@inertiajs/react';
@@ -206,5 +207,6 @@ export default function Content(props) {
     return <AdminLayout title="Website">
         <div className="admin-heading"><div><small>Studio administration</small><h1>Website</h1></div></div>
         <Editor key={props.section} {...props} />
+        {props.slideshow && <HeroSlidesEditor key={JSON.stringify(props.slideshow.slides)} {...props} />}
     </AdminLayout>;
 }
