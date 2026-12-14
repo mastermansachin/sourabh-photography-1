@@ -45,6 +45,7 @@ test('first login, gallery publishing, ordering and logout', async ({ page }) =>
     await expect(cards.last().locator('img')).toHaveAttribute('alt', 'Machine study');
     await cards.last().getByLabel('Make cover').click();
     await expect(cards.first().locator('img')).toHaveAttribute('alt', 'Machine study');
+    await page.getByLabel('Gallery introduction').fill('Inside the workshop.');
     await page.getByLabel('Published').check();
     await page.getByText('Save collection').click();
     await expect(page.getByText('View gallery')).toBeVisible();
@@ -55,6 +56,7 @@ test('first login, gallery publishing, ordering and logout', async ({ page }) =>
     await page.screenshot({ path: test.info().outputPath('login.jpg') });
     await page.goto(base);
     await page.locator('.card').filter({ hasText: 'Studio tests' }).click();
+    await expect(page.getByText('Inside the workshop.').first()).toBeVisible();
     await expect(page.locator('figure img').first()).toHaveAttribute('alt', 'Machine study');
     await page.locator('figure img').first().evaluate(img => img.decode());
     await page.goto(url);
@@ -70,6 +72,7 @@ test('first login, gallery publishing, ordering and logout', async ({ page }) =>
     await expect(page.getByText('Studio tests')).toHaveCount(0);
     await test.step('Case study publication', () => checkStudies(page, base));
     await test.step('Enquiry inbox and archive', () => checkEnquiries(page, base, url));
+    await test.step('Website content', () => checkWebsite(page, base));
 });
 
 async function checkEnquiries(page, base, url) {
@@ -163,4 +166,45 @@ async function checkStudies(page, base) {
     await page.getByText('Delete case study').click();
     await expect(page.getByRole('status')).toContainText('Case study deleted');
     await page.getByRole('link', { name: 'Dashboard' }).click();
+}
+
+async function checkWebsite(page, base) {
+    const save = async () => {
+        const button = page.getByRole('button', { name: 'Save changes' });
+        await button.click();
+        await expect(page.getByRole('status')).toContainText('Website content saved');
+        await expect(button).toBeDisabled();
+    };
+    await page.getByRole('link', { name: 'Website', exact: true }).click();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(1024);
+    await page.setViewportSize({ width: 1440, height: 940 });
+    await page.getByLabel('Homepage heading').fill('Delhi studio');
+    await page.getByLabel('Value 1').fill('18 years');
+    await save();
+    await page.reload();
+    await expect(page.getByLabel('Homepage heading')).toHaveValue('Delhi studio');
+    await page.screenshot({ path: test.info().outputPath('content.jpg') });
+    await page.getByRole('link', { name: 'About & clients' }).click();
+    await page.getByLabel('Biography').fill('Working in Delhi.');
+    await page.getByLabel('Clients & collaborations').fill('Atlas\nVista');
+    await save();
+    await page.getByRole('link', { name: 'Services', exact: true }).click();
+    await page.getByText('Add group').click();
+    await page.getByLabel('Group name').last().fill('Travel');
+    await page.locator('textarea').last().fill('Location portraits');
+    await save();
+    await page.getByRole('link', { name: 'Contact & footer' }).click();
+    await page.getByLabel('Studio hours').fill('Weekdays');
+    await page.getByLabel('Footer description').fill('Our Delhi studio');
+    await save();
+    await page.goto(base);
+    await expect(page.locator('h1')).toHaveText('Delhi studio');
+    await expect(page.locator('.stats')).toContainText('18 years');
+    await expect(page.locator('footer')).toContainText('Our Delhi studio');
+    await page.goto(base + '/about');
+    await expect(page.locator('#bio')).toContainText('Working in Delhi.');
+    await expect(page.locator('.collaborations li')).toHaveText(['Atlas', 'Vista']);
+    await page.getByRole('link', { name: 'Location portraits' }).click();
+    await expect(page.getByLabel('Service', { exact: true })).toHaveValue('Location portraits');
+    await expect(page.locator('.studio-info')).toContainText('Weekdays');
 }

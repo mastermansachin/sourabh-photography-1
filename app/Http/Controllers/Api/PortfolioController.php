@@ -8,6 +8,7 @@ use App\Http\Resources\GalleryResource;
 use App\Http\Resources\PhotoResource;
 use App\Models\CaseStudy;
 use App\Models\PortfolioGallery;
+use App\Services\SiteContent;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
@@ -47,21 +48,18 @@ class PortfolioController extends Controller
         return new CaseStudyResource(CaseStudy::live()->whereSlug($slug)->with(['gallery', 'photos'])->firstOrFail());
     }
 
-    public function studio(): JsonResponse
+    public function studio(SiteContent $site): JsonResponse
     {
         return response()->json(['data' => [
             'name' => config('portfolio.name'),
             'tagline' => config('portfolio.tagline'),
-            'email' => config('portfolio.email'),
-            'phone' => config('portfolio.phone'),
-            'address' => config('portfolio.location'),
-            'directions' => config('portfolio.directions'),
-            'clients' => config('portfolio.clients'),
+            ...$site->get('contact'),
+            'clients' => $site->get('about')['clients'],
         ]]);
     }
 
-    public function services(): JsonResponse
+    public function services(SiteContent $site): JsonResponse
     {
-        return response()->json(['data' => config('portfolio.services')]);
+        return response()->json(['data' => $site->get('services')['groups']]);
     }
 }

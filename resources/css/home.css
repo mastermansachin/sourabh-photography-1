@@ -39,6 +39,8 @@ nav .text-link[aria-current=page], .quick .text-link, nav .text-link:hover, foot
 .hero::before, .card::before { content: ''; z-index: -1 }
 .hero::before { background: linear-gradient(90deg,#0b0b0d 1%,rgba(11,11,13,.88) 31%,rgba(11,11,13,.66) 49%,rgba(11,11,13,.08) 74%),linear-gradient(0deg,#0b0b0d,transparent 38%,#0b0b0d33) }
 h1 { max-width: min(670px, 55%); text-wrap: balance; font-size: clamp(48px,5vw,64px); letter-spacing: -.019em; line-height: 1.095 }
+.hero, .stats, footer, .studio, .gallery-heading { overflow-wrap: anywhere }
+#bio p, .gallery-heading p { white-space: pre-line }
 .hero p { font-size: 18px; max-width: min(540px,48%); color: #c4c4ca; margin: 24px 0 34px }
 .hero .pill { padding-inline: 32px }
 .hero .outline { border-color: #ffffff66 }

@@ -5,15 +5,16 @@ namespace App\Http\Controllers;
 use App\Models\CaseStudy;
 use App\Models\GalleryPhoto;
 use App\Models\PortfolioGallery;
+use App\Services\SiteContent;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
 
 class PageController extends Controller
 {
-    public function home(): Response
+    public function home(SiteContent $site): Response
     {
-        return Inertia::render('Home');
+        return Inertia::render('Home', ['home' => $site->get('home')]);
     }
 
     public function notFound(Request $request): \Symfony\Component\HttpFoundation\Response

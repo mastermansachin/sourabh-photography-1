@@ -1,5 +1,5 @@
 import { Head, router, usePage } from '@inertiajs/react';
-import { ArrowUpRight, LogOut, LayoutDashboard, Layers, Mail, BookOpen } from 'lucide-react';
+import { ArrowUpRight, LogOut, LayoutDashboard, Layers, Mail, BookOpen, Settings } from 'lucide-react';
 import { Button, SiteLink } from './Actions';
 import '@fontsource/alata/latin-400.css';
 import '@fontsource/playfair/latin-500.css';
@@ -24,6 +24,9 @@ export default function AdminLayout({ title, login, children }) {
                 </SiteLink>}
                 {!login && <SiteLink href={adminUrl + '/enquiries'} aria-current={component === 'Admin/Enquiries' ? 'page' : undefined}>
                     <Mail size={16} />Enquiries
+                </SiteLink>}
+                {!login && <SiteLink href={adminUrl + '/content/home'} aria-current={component === 'Admin/Content' ? 'page' : undefined}>
+                    <Settings size={16} />Website
                 </SiteLink>}
                 <SiteLink href="/" target="_blank" rel="noopener" inertia={false}>View site <ArrowUpRight size={16} /></SiteLink>
                 {!login && <Button variant="secondary" onClick={() => router.post(adminUrl + '/logout')}>Sign out <LogOut size={16} /></Button>}

@@ -79,7 +79,7 @@
 .study-photos .admin-row div { margin-right: auto }
 .study-photos .admin-row small { flex: 0 0 55px }
 .study-photos .admin-row img { width: 52px; height: 52px }
-@media (max-width: 1130px) {
+@media (max-width: 1250px) {
     .admin header nav { gap: 12px }
     .admin header nav a svg { display: none }
     .study-columns .admin-panel { padding: 18px }
@@ -88,3 +88,17 @@
 .study-upload { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-top: 20px }
 .study-upload .pill { white-space: nowrap; padding-inline: 16px }
 .study-upload [role=alert] { max-width: 220px; margin-top: 8px }
+
+.content-editor { display: grid; grid-template-columns: 240px minmax(0, 840px); gap: clamp(30px, 5vw, 80px); align-items: start }
+.content-editor aside { position: sticky; top: 112px }
+.content-editor nav { display: grid; gap: 0; margin-bottom: 22px; justify-content: stretch }
+.content-editor nav a { padding: 15px 12px; border-bottom: 1px solid var(--line); font-size: 16px }
+.content-editor nav a[aria-current] { background: var(--panel); box-shadow: inset 2px 0 var(--accent); color: var(--highlight) }
+.content-editor p { font-size: 14px }
+.content-editor aside a, .content-editor code { color: var(--highlight) }
+.content-fields, .content-fields .admin-panel { display: grid; gap: 18px; min-width: 0; grid-template-columns: minmax(0, 1fr) }
+.content-fields .admin-panel { padding: 26px }
+.content-fields .admin-heading, .content-fields h2 { margin: 0 }
+.content-fields > .admin-heading { position: sticky; top: 80px; background: var(--bg); z-index: 2; padding-block: 10px }
+.content-fields > .pill { justify-self: start }
+.stat-pair { display: grid; grid-template-columns: 2fr 3fr; gap: 18px }

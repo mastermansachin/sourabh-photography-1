@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use App\Models\CaseStudy;
 use App\Models\PortfolioGallery;
+use App\Services\SiteContent;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Middleware;
@@ -73,9 +74,7 @@ class HandleInertiaRequests extends Middleware
                 ]),
                 'url' => route('gallery', ['category' => $collection->title]),
             ]),
-            'phone' => config('portfolio.phone'),
-            'address' => config('portfolio.location'),
-            'directions' => config('portfolio.directions'),
+            ...app(SiteContent::class)->get('contact'),
             'contact' => route('contact'),
             'about' => route('about'),
         ];

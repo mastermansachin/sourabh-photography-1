@@ -8,11 +8,11 @@ use Illuminate\Support\Facades\Mail;
 
 class InquiryNotifier
 {
-    public function __construct(private PhpMail $phpMail) {}
+    public function __construct(private PhpMail $phpMail, private SiteContent $site) {}
 
     public function send(ContactMessage $inquiry): void
     {
-        $to = config('portfolio.email');
+        $to = $this->site->get('contact')['email'];
         $from = config('mail.from.address');
         if (blank($from) || $from === 'hello@example.com') {
             $from = $to;

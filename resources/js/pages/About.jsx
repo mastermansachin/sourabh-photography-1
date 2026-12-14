@@ -9,17 +9,17 @@ import '../../css/studio.css';
 
 const icons = [BriefcaseBusiness, Camera, Building2, GraduationCap];
 
-function Biography({ clients }) {
+function Biography({ clients, biography }) {
     return <section id="bio" className="studio-split">
         <img className="studio-portrait" src="/images/portfolio/fashion-2.webp" alt="Monochrome editorial portrait in directional light" />
         <div>
             <span className="eyebrow">About the Studio</span>
-            <h1>Crafting Intentional Commercial Imagery</h1>
-            <p>Over the past decade, Saurabh has built a commercial practice around sculptural light, calm direction, and architectural precision. His work spans executive portraits, industrial facilities, fine art still lifes, and institutional campuses.<span className="desktop"> Saurabh oversees each commission from the first lighting setup through tethered capture, colour correction, and final retouching.</span></p>
-            <div className="collaborations">
+            <h1>{biography.heading}</h1>
+            <p>{biography.bio}{biography.extra && <span className="desktop"> {biography.extra}</span>}</p>
+            {clients.length > 0 && <div className="collaborations">
                 <small>Clients &amp; Collaborations</small>
                 <ul>{clients.map(client => <li key={client}>{client}</li>)}</ul>
-            </div>
+            </div>}
         </div>
     </section>;
 }
@@ -32,7 +32,7 @@ function Services({ services, inquire }) {
         </div>
         <div className="service-list">
             {services.map((service, index) => {
-                const Icon = icons[index];
+                const Icon = icons[index % icons.length];
                 return <article key={service.title}>
                     <Icon size={27} strokeWidth={1.5} aria-hidden="true" />
                     <h3>{service.title}</h3>
@@ -48,7 +48,7 @@ function Services({ services, inquire }) {
     </section>;
 }
 
-export default function About({ clients, services, email, startAtInquiry, today, status, contact }) {
+export default function About({ biography, hours, clients, services, email, startAtInquiry, today, status, contact }) {
     const categories = services.flatMap(service => service.categories);
     const form = useForm({ name: '', reply: '', project_type: categories[0], shoot_date: '', message: '' });
     const inquiry = useRef(null);
@@ -62,7 +62,7 @@ export default function About({ clients, services, email, startAtInquiry, today,
     return <PortfolioLayout studio>
         <Head title="About & Contact · Saurabh Photography" />
         <main className="wrap studio">
-            <Biography clients={clients} />
+            <Biography clients={clients} biography={biography} />
             <Services services={services} inquire={category => form.setData('project_type', category)} />
             <section id="inquiry" className="studio-split" ref={inquiry}>
                 <div>
@@ -75,7 +75,7 @@ export default function About({ clients, services, email, startAtInquiry, today,
                         <SiteLink href={'mailto:' + email}>{email}</SiteLink>
                         <StudioContact labels />
                         <small>Studio Hours</small>
-                        <span>Mon – Sat, 09:00 – 19:00 IST</span>
+                        <span>{hours}</span>
                     </div>
                 </div>
                 <InquiryForm {...{ form, categories, today, status, contact }} />

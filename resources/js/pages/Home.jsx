@@ -39,7 +39,7 @@ function Collections({ collections }) {
     </section>;
 }
 
-export default function Home({ collections, contact }) {
+export default function Home({ collections, contact, home }) {
     return <PortfolioLayout>
         <main>
             <section className="hero">
@@ -48,9 +48,9 @@ export default function Home({ collections, contact }) {
                     <img src="/images/portfolio/hero.webp" alt="Executive portrait in a sunlit office" fetchPriority="high" />
                 </picture>
                 <div className="wrap">
-                    <h1>Visuals Built for Brands, Leaders &amp; Spaces.</h1>
-                    <p className="desktop">Gallery-grade commercial, editorial, and institutional photography crafted with architectural precision, controlled studio lighting, and quiet confidence.</p>
-                    <p className="mobile">Gallery-grade commercial &amp; editorial photography.</p>
+                    <h1>{home.heading}</h1>
+                    <p className="desktop">{home.description}</p>
+                    <p className="mobile">{home.mobile_description || home.description}</p>
                     <div className="actions">
                         <SiteLink variant="primary" href="#portfolio">Explore Portfolio</SiteLink>
                         <SiteLink variant="secondary" className="desktop" href={contact}>Get in Touch</SiteLink>
@@ -61,10 +61,8 @@ export default function Home({ collections, contact }) {
             <Collections collections={collections} />
             <section className="stats desktop">
                 <div className="wrap">
-                    <p><strong>10+ Years</strong>Commercial Experience</p>
-                    <p><strong>{collections.length} Specialized</strong>Photography Verticals</p>
-                    <p><strong>End-to-End</strong>Studio &amp; On-Location</p>
-                    <p><strong>48-Hour</strong>Fast Editorial Delivery</p>
+                    {home.stats.map(({ value, label }, index) =>
+                        <p key={index}><strong>{value.replaceAll('{count}', collections.length)}</strong>{label}</p>)}
                 </div>
             </section>
             <section className="wrap desktop" id="contact">

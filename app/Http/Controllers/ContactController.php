@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\ContactMessage;
 use App\Services\InquiryNotifier;
+use App\Services\SiteContent;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -13,14 +14,16 @@ use Throwable;
 
 class ContactController extends Controller
 {
-    public function show(Request $request): Response
+    public function show(Request $request, SiteContent $site): Response
     {
+        $about = $site->get('about');
+
         return Inertia::render('About', [
+            'biography' => $about,
             'startAtInquiry' => $request->routeIs('contact'),
-            'services' => config('portfolio.services'),
-            'clients' => config('portfolio.clients'),
+            'services' => $site->get('services')['groups'],
+            'clients' => $about['clients'],
             'today' => now('Asia/Kolkata')->toDateString(),
-            'email' => config('portfolio.email'),
             'status' => $request->session()->get('status'),
         ]);
     }

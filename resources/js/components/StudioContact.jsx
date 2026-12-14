@@ -8,7 +8,7 @@ export default function StudioContact({ labels = false }) {
     return <>
         {phone && <>
             {labels && <small>Phone</small>}
-            <SiteLink href={'tel:' + phone.replace(/\s/g, '').replace(/^0(?=\d{10}$)/, '+91')}>{phone}</SiteLink>
+            <SiteLink href={'tel:' + phone.replace(/[^+0-9]/g, '').replace(/^0(?=\d{10}$)/, '+91')}>{phone}</SiteLink>
         </>}
         {labels && <small>Studio Address</small>}
         <address>

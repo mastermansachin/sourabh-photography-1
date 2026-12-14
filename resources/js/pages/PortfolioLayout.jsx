@@ -73,7 +73,7 @@ function Header({ light, toggle, collections, about, contact, studio }) {
 }
 
 export default function PortfolioLayout({ children, studio = false }) {
-    const { collections, contact, about } = usePage().props;
+    const { collections, contact, about, footer } = usePage().props;
     const root = usePageMotion();
     const [light, setLight] = useState(() => localStorage.getItem('theme') === 'light');
     function toggle() {
@@ -90,7 +90,7 @@ export default function PortfolioLayout({ children, studio = false }) {
                 <div className="columns">
                     <div>
                         <Brand />
-                        <p>Studio &amp; on-location visual production for brands, executives, architecture, and institutions.</p>
+                        <p>{footer}</p>
                     </div>
                     <div className="desktop">
                         <h3>Collections</h3>
