@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Log;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * Checks the per-IP lockout, both captchas, the deploy token and Turnstile.
+ * Checks the per-IP lockout, both captchas, the deploy token and, when configured, Turnstile.
  * Uses the file cache store so it works before the database is migrated.
  */
 class VerifyDeployRequest
@@ -32,7 +32,7 @@ class VerifyDeployRequest
             ], 429);
         }
 
-        if (app()->isProduction() && ! $this->turnstile->enabled()) {
+        if (app()->isProduction() && config('deploy.require_turnstile') && ! $this->turnstile->enabled()) {
             return response()->json([
                 'message' => 'Set TURNSTILE_SITE_KEY and TURNSTILE_SECRET_KEY: production deploys require Turnstile.',
             ], 503);

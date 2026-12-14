@@ -155,7 +155,7 @@ Production is Hostinger shared hosting and the process assumes **no SSH**: code 
 2. Back up the database (phpMyAdmin export) and `saurabh-app/.env`.
 3. In hPanel > File Manager, upload the zip to `public_html/`, extract it there with overwrite, then delete the zip.
 4. Delete `config.php`, `events.php` and `routes-v7.php` from `saurabh-app/bootstrap/cache/` if present. Stale caches hide new routes and settings.
-5. Open `https://YOUR-DOMAIN/ops/deploy`, enter `DEPLOY_TOKEN`, solve both captchas and Turnstile, then choose **Run migrations + refresh caches**. Do this even without new migrations, to rebuild the caches.
+5. Open `https://YOUR-DOMAIN/ops/deploy`, enter `DEPLOY_TOKEN`, solve both captchas (and Turnstile, once enabled), then choose **Run migrations + refresh caches**. Do this even without new migrations, to rebuild the caches.
 6. Delete the files listed in `DELETED-FILES.txt`, then check `/up`, the homepage and the contact form. `/saurabh-app/.env` must answer 403.
 7. **Mark it**: run `deploy/update.sh mark`, then commit `deploy/deployed-manifest.txt`.
 
@@ -175,7 +175,7 @@ Production is Hostinger shared hosting and the process assumes **no SSH**: code 
 3. Copy `saurabh-app/.env.example` to `saurabh-app/.env` (its source is `deploy/env.production.example`) and fill in:
    - `APP_KEY`: `./dk php artisan key:generate --show`. Never change it on a live site.
    - `DEPLOY_TOKEN`: `openssl rand -hex 32`
-   - `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY`: from the Cloudflare dashboard. `/ops` refuses to run in production without them.
+   - Turnstile is **off for now** (`DEPLOY_REQUIRE_TURNSTILE=false`), so `/ops` is protected by the token, captchas and lockout only. **TODO: enable it.** Create a widget in the Cloudflare dashboard, set `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY`, set `DEPLOY_REQUIRE_TURNSTILE=true`, then run **Refresh caches only**. Without the variable, production requires the keys.
    - `APP_URL`, `DB_*` and `PORTFOLIO_*`
 4. Continue from step 5 of the delta deploy.
 

@@ -29,7 +29,7 @@
 <body>
 <main>
     <h1>Deploy operations</h1>
-    <p class="sub">Runs database migrations that have not run yet on this server. Each request needs the deploy token, both captchas and the Turnstile check; captchas are single-use and reload after every request.</p>
+    <p class="sub">Runs database migrations that have not run yet on this server. Each request needs the deploy token, both captchas and, when enabled, the Turnstile check; captchas are single-use and reload after every request.</p>
 
     <section>
         <label for="token">Deploy token <small>(DEPLOY_TOKEN from .env)</small></label>
@@ -43,7 +43,7 @@
 
     <section>
         <div id="turnstile" data-sitekey="{{ $siteKey }}"></div>
-        @unless($siteKey)<small>Turnstile is not configured (TURNSTILE_SITE_KEY). Allowed only outside production.</small>@endunless
+        @unless($siteKey)<small class="bad">Reminder: Turnstile is off. To enable it, set TURNSTILE_SITE_KEY, TURNSTILE_SECRET_KEY and DEPLOY_REQUIRE_TURNSTILE=true in .env, then refresh the caches.</small>@endunless
     </section>
 
     <section>

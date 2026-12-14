@@ -16,6 +16,13 @@ return [
     'allowed_ips' => array_values(array_filter(array_map('trim', explode(',', (string) env('DEPLOY_ALLOWED_IPS', ''))))),
 
     /*
+    | Production refuses to run /ops without Turnstile keys unless this is false.
+    | When the keys are set, Turnstile is always checked, whatever this says.
+    */
+
+    'require_turnstile' => filter_var(env('DEPLOY_REQUIRE_TURNSTILE', true), FILTER_VALIDATE_BOOL),
+
+    /*
     | Failed attempts per IP before a lockout, and the lockout length in seconds.
     */
 

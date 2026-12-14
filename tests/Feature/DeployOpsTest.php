@@ -26,6 +26,7 @@ class DeployOpsTest extends TestCase
             'deploy.token' => self::TOKEN,
             'deploy.allowed_ips' => [],
             'deploy.max_failures' => 5,
+            'deploy.require_turnstile' => true,
             'services.turnstile.secret' => null,
         ]);
         Cache::forgetDriver('file');
@@ -97,6 +98,24 @@ class DeployOpsTest extends TestCase
         $this->app['env'] = 'production';
 
         $this->runAction('status')->assertStatus(503);
+    }
+
+    public function test_production_can_run_without_turnstile_when_it_is_not_required(): void
+    {
+        $this->app['env'] = 'production';
+        config(['deploy.require_turnstile' => false]);
+
+        $this->runAction('status', token: 'wrong')->assertStatus(422);
+        $this->runAction('status')->assertOk();
+    }
+
+    public function test_configured_turnstile_is_checked_even_when_not_required(): void
+    {
+        $this->app['env'] = 'production';
+        config(['deploy.require_turnstile' => false, 'services.turnstile.secret' => 'secret']);
+        Http::fake(['challenges.cloudflare.com/*' => Http::response(['success' => false])]);
+
+        $this->runAction('status')->assertStatus(422);
     }
 
     public function test_unknown_action_is_rejected(): void
